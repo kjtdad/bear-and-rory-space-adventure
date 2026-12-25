@@ -256,19 +256,25 @@ G.Screens.moon = function (root) {
     playSequence(false);
   }
 
-  // ---- PUZZLE 2: DIRECT PULL-BACK SLINGSHOT SOCCER (WIND + DIVING GOALIE + BONUS STAR!) ----
+  // ---- PUZZLE 2: 4-STAGE PULL-BACK SLINGSHOT SOCCER (WIND + DIVING GOALIE + BONUS STAR!) ----
   const soccerPacks = [
     [
-      { title: 'Slingshot Shot 1/2: Crater Wind Lob!', ballStart: { x: 165, y: 382 }, mound: { x: 430, y: 392, rx: 82, ry: 74 }, bumper: { x: 495, y: 145, r: 34 }, star: { x: 430, y: 205 }, goal: { x: 725, y: 255, w: 92, h: 122 }, goalie: { x: 682, baseY: 318, amp: 38, r: 22, speed: 1.7 }, windX: -28 },
-      { title: 'Slingshot Shot 2/2: Banana-Curve Goalie!', ballStart: { x: 155, y: 382 }, mound: { x: 370, y: 396, rx: 68, ry: 60 }, bumper: { x: 520, y: 120, r: 36 }, star: { x: 525, y: 215 }, goal: { x: 732, y: 230, w: 94, h: 132 }, goalie: { x: 678, baseY: 298, amp: 58, r: 25, speed: 2.4 }, windX: -48 }
+      { title: 'Slingshot Shot 1/4: Training Crater Lob!', ballStart: { x: 165, y: 382 }, mound: { x: 430, y: 392, rx: 78, ry: 66 }, bumper: { x: 495, y: 145, r: 34 }, star: { x: 430, y: 215 }, goal: { x: 725, y: 245, w: 96, h: 132 }, goalie: { x: 682, baseY: 318, amp: 30, r: 21, speed: 1.5 }, windX: -20 },
+      { title: 'Slingshot Shot 2/4: Headwind Curve!',      ballStart: { x: 160, y: 382 }, mound: { x: 445, y: 394, rx: 82, ry: 82 }, bumper: { x: 485, y: 130, r: 35 }, star: { x: 455, y: 195 }, goal: { x: 725, y: 245, w: 94, h: 126 }, goalie: { x: 682, baseY: 310, amp: 44, r: 23, speed: 1.9 }, windX: -36 },
+      { title: 'Slingshot Shot 3/4: Sky Net Volley!',      ballStart: { x: 155, y: 382 }, mound: { x: 410, y: 395, rx: 85, ry: 64 }, bumper: { x: 535, y: 112, r: 36 }, star: { x: 515, y: 195 }, goal: { x: 718, y: 170, w: 96, h: 126 }, goalie: { x: 668, baseY: 232, amp: 50, r: 24, speed: 2.2 }, windX: -42 },
+      { title: 'Slingshot Shot 4/4: Banana-Curve Finals!', ballStart: { x: 150, y: 382 }, mound: { x: 375, y: 396, rx: 72, ry: 78 }, bumper: { x: 520, y: 122, r: 36 }, star: { x: 525, y: 215 }, goal: { x: 732, y: 225, w: 92, h: 130 }, goalie: { x: 678, baseY: 295, amp: 58, r: 25, speed: 2.4 }, windX: -50 }
     ],
     [
-      { title: 'Slingshot Shot 1/2: High Peak Curve!', ballStart: { x: 160, y: 382 }, mound: { x: 465, y: 395, rx: 72, ry: 102 }, bumper: { x: 345, y: 138, r: 36 }, star: { x: 465, y: 185 }, goal: { x: 725, y: 245, w: 94, h: 130 }, goalie: { x: 682, baseY: 310, amp: 35, r: 22, speed: 1.8 }, windX: 30 },
-      { title: 'Slingshot Shot 2/2: Sky Net Volley!',   ballStart: { x: 155, y: 382 }, mound: { x: 410, y: 395, rx: 85, ry: 62 }, bumper: { x: 535, y: 112, r: 36 }, star: { x: 515, y: 195 }, goal: { x: 718, y: 165, w: 96, h: 126 }, goalie: { x: 668, baseY: 228, amp: 52, r: 24, speed: 2.3 }, windX: -42 }
+      { title: 'Slingshot Shot 1/4: Tailwind Warm-Up!',    ballStart: { x: 160, y: 382 }, mound: { x: 455, y: 395, rx: 72, ry: 76 }, bumper: { x: 345, y: 138, r: 36 }, star: { x: 465, y: 205 }, goal: { x: 725, y: 245, w: 96, h: 132 }, goalie: { x: 682, baseY: 312, amp: 32, r: 21, speed: 1.6 }, windX: 25 },
+      { title: 'Slingshot Shot 2/4: High Peak Curve!',     ballStart: { x: 160, y: 382 }, mound: { x: 465, y: 395, rx: 72, ry: 100 }, bumper: { x: 345, y: 135, r: 36 }, star: { x: 465, y: 185 }, goal: { x: 725, y: 245, w: 94, h: 130 }, goalie: { x: 682, baseY: 310, amp: 42, r: 23, speed: 1.9 }, windX: 32 },
+      { title: 'Slingshot Shot 3/4: Bouncy Bank Shot!',    ballStart: { x: 150, y: 382 }, mound: { x: 520, y: 394, rx: 78, ry: 90 }, bumper: { x: 430, y: 128, r: 38 }, star: { x: 435, y: 210 }, goal: { x: 725, y: 240, w: 94, h: 130 }, goalie: { x: 678, baseY: 305, amp: 54, r: 24, speed: 2.2 }, windX: 38 },
+      { title: 'Slingshot Shot 4/4: Top-Corner Rocket!',   ballStart: { x: 145, y: 382 }, mound: { x: 410, y: 395, rx: 85, ry: 68 }, bumper: { x: 535, y: 112, r: 36 }, star: { x: 515, y: 195 }, goal: { x: 718, y: 165, w: 94, h: 126 }, goalie: { x: 668, baseY: 228, amp: 55, r: 25, speed: 2.4 }, windX: -46 }
     ],
     [
-      { title: 'Slingshot Shot 1/2: Long Free Kick!',   ballStart: { x: 140, y: 382 }, mound: { x: 355, y: 396, rx: 76, ry: 68 }, bumper: { x: 530, y: 158, r: 36 }, star: { x: 470, y: 225 }, goal: { x: 738, y: 260, w: 92, h: 122 }, goalie: { x: 692, baseY: 320, amp: 42, r: 22, speed: 1.9 }, windX: -35 },
-      { title: 'Slingshot Shot 2/2: Bouncy Bank Shot!', ballStart: { x: 150, y: 382 }, mound: { x: 520, y: 394, rx: 78, ry: 94 }, bumper: { x: 430, y: 128, r: 38 }, star: { x: 435, y: 210 }, goal: { x: 725, y: 245, w: 94, h: 132 }, goalie: { x: 678, baseY: 308, amp: 56, r: 25, speed: 2.3 }, windX: 38 }
+      { title: 'Slingshot Shot 1/4: Long Free Kick!',      ballStart: { x: 145, y: 382 }, mound: { x: 360, y: 396, rx: 74, ry: 66 }, bumper: { x: 530, y: 158, r: 36 }, star: { x: 470, y: 225 }, goal: { x: 735, y: 255, w: 94, h: 128 }, goalie: { x: 690, baseY: 318, amp: 34, r: 21, speed: 1.6 }, windX: -28 },
+      { title: 'Slingshot Shot 2/4: Crater Wind Lob!',     ballStart: { x: 160, y: 382 }, mound: { x: 435, y: 392, rx: 80, ry: 78 }, bumper: { x: 495, y: 142, r: 34 }, star: { x: 435, y: 205 }, goal: { x: 725, y: 245, w: 94, h: 126 }, goalie: { x: 682, baseY: 310, amp: 45, r: 23, speed: 2.0 }, windX: 34 },
+      { title: 'Slingshot Shot 3/4: Bouncy Bank Shot!',    ballStart: { x: 150, y: 382 }, mound: { x: 520, y: 394, rx: 78, ry: 92 }, bumper: { x: 430, y: 128, r: 38 }, star: { x: 435, y: 210 }, goal: { x: 725, y: 245, w: 94, h: 130 }, goalie: { x: 678, baseY: 308, amp: 54, r: 24, speed: 2.2 }, windX: 38 },
+      { title: 'Slingshot Shot 4/4: #19 Champion Kick!',   ballStart: { x: 150, y: 382 }, mound: { x: 380, y: 396, rx: 74, ry: 72 }, bumper: { x: 515, y: 118, r: 36 }, star: { x: 510, y: 200 }, goal: { x: 728, y: 185, w: 92, h: 128 }, goalie: { x: 676, baseY: 250, amp: 56, r: 25, speed: 2.4 }, windX: -48 }
     ]
   ];
   const stages = soccerPacks[G.pickVariant('moon_soccer', soccerPacks.length)];
@@ -438,7 +444,7 @@ G.Screens.moon = function (root) {
           soccerMsg = pilot.id === 'rory' ? 'GOLAZO!! Curved past the goalie like Lamine Yamal!!' : 'GOOOAL!! Amazing banana-kick, Captain Bear!!';
           if (msgEl) msgEl.textContent = soccerMsg;
           setTimeout(() => {
-            if (soccerStage < stages.length - 1) { soccerStage++; soccerMsg = 'Woohoo! Ready for Shot #2 — watch the Moon wind!'; startSoccer(); }
+            if (soccerStage < stages.length - 1) { soccerStage++; soccerMsg = `Woohoo! Ready for Shot #${soccerStage + 1}/4 — watch the Moon wind!`; startSoccer(); }
             else completeMoon();
           }, 1450);
         }
@@ -561,14 +567,18 @@ G.Screens.moon = function (root) {
     const fact = G.FACTS.moon;
     root.innerHTML = `
       <div class="screen-shell moon-bg storybook-bg">
-        ${G.renderTopBar('Moon Complete!', { showMap: true })}
+        ${G.renderTopBar('Moon Training Complete!', { showMap: true })}
         <main class="planet-body" style="justify-content:center; align-items:center;">
           <section class="puzzle-card celebrate-card">
-            <div style="font-size:2.4rem;">🌙💎🎵⚽</div>
-            <h1 style="font-size:1.65rem; font-weight:900;">Moon Beacon Lit, Captain ${pilot.name}!</h1>
+            <div style="font-size:2.4rem;">🌙✨☀️🚀</div>
+            <h1 style="font-size:1.62rem; font-weight:900;">Moon Training Complete, Captain ${pilot.name}!</h1>
+            <p style="font-size:0.96rem; font-weight:800; color:var(--ink-soft);">
+              You awakened the <strong>Ancient Moon Solar-Warp Portal</strong> &amp; unlocked your Golden Sun-Shield! Ready to teleport to <strong>The Sun</strong> and explore the whole Solar System outward?!
+            </p>
             ${G.renderCoopPassBanner(nextCoopPilot)}
             <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
               <span class="stat-pill">💫 Moon Turbo Boosters!</span>
+              <span class="stat-pill">🛡️ Golden Sun-Shield Ready!</span>
               <span class="stat-pill">⭐ +${firstTime ? 50 : 20} Star Bolts!</span>
             </div>
             <div class="fact-card" style="width:100%; text-align:left; background:#FFF9E4;">
@@ -577,7 +587,7 @@ G.Screens.moon = function (root) {
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
               <button type="button" class="btn btn-primary" id="moon-hangar-btn">🔧 Visit Hangar</button>
-              <button type="button" class="btn btn-go" id="moon-next-btn" style="font-size:1.08rem;">🚀 Next: Ring Dash to Mars!</button>
+              <button type="button" class="btn btn-go" id="moon-next-btn" style="font-size:1.08rem;">✨ Warp to The Sun!</button>
             </div>
           </section>
         </main>
@@ -585,7 +595,7 @@ G.Screens.moon = function (root) {
     `;
     G.bindTopBar(root);
     root.querySelector('#moon-hangar-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('hangar'); });
-    root.querySelector('#moon-next-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('flight2'); });
+    root.querySelector('#moon-next-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('sun'); });
   }
 
   startChoir();

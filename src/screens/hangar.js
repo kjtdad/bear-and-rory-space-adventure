@@ -31,7 +31,8 @@ G.Screens.hangar = function (root) {
 
   function unlockLabel(part) {
     const names = {
-      moon: '🌙 Moon', mars: '🔴 Mars', belt: '☄️ Belt', europa: '🧊 Europa',
+      moon: '🌙 Moon', sun: '☀️ Sun', mercury: '🪨 Mercury', venus: '☁️ Venus',
+      mars: '🔴 Mars', belt: '☄️ Belt', europa: '🧊 Europa',
       saturn: '🪐 Saturn', uranus: '💠 Uranus', neptune: '🔵 Neptune',
       kuiper: '💜 Kuiper', oort: '🌌 Oort'
     };

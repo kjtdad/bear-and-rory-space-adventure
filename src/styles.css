@@ -1388,7 +1388,188 @@ dialog::backdrop {
 @media (max-width: 768px) {
   .slot-grid-3 { grid-template-columns: 1fr; }
   .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .memory-grid-16 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 5px; }
 }
 @media (max-height: 500px) {
   .slot-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+
+/* ---- New Inner Worlds & Game-Type Grids (Sun, Mercury, Venus, 16-Card Memory) ---- */
+.sun-bg {
+  background: linear-gradient(180deg, #4B1306 0%, #9E2A0E 48%, #E87A1E 86%, #FFCA3A 100%);
+}
+.mercury-bg {
+  background: linear-gradient(180deg, #1E1A2E 0%, #443B5C 52%, #7D7294 86%, #C2B9D1 100%);
+}
+.venus-bg {
+  background: linear-gradient(180deg, #3D210A 0%, #8C4A19 46%, #D98A2B 82%, #F6C86E 100%);
+}
+
+.memory-grid-16 {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  padding: 2px;
+}
+
+.matrix-grid {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 8px;
+  background: rgba(25, 12, 8, 0.45);
+  border: 3.5px solid var(--ink);
+  border-radius: 20px;
+}
+.matrix-cell {
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #3B2318;
+  color: #FFFBF2;
+  font-size: 1.45rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.12s ease, background-color 0.16s ease;
+}
+.matrix-cell.lit {
+  background: linear-gradient(180deg, #FFE066 0%, #FF9F1C 100%);
+  color: #2B241D;
+  transform: scale(1.03);
+}
+.matrix-cell.picked {
+  background: linear-gradient(180deg, #7EE0A3 0%, #3BB273 100%);
+  color: #102B1D;
+}
+.matrix-cell.wrong {
+  background: #FF6B6B;
+  color: #FFF;
+}
+
+.codebreaker-wrap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.cb-history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  background: #FFF9EB;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 8px 10px;
+  overflow: hidden;
+}
+.cb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: rgba(43, 36, 29, 0.05);
+}
+.cb-row.active {
+  background: #FFEFC2;
+  outline: 2.5px solid #E89900;
+}
+.cb-slots {
+  display: flex;
+  gap: 6px;
+}
+.cb-slot {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 2.5px solid var(--ink);
+  background: #FFFDF7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.cb-pegs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 66px;
+}
+.cb-peg {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+.cb-peg.exact { background: #38B000; }
+.cb-peg.close { background: #FFD166; }
+.cb-peg.miss  { background: #CBD5E1; }
+.cb-picker {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  background: #FFF9EB;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 10px;
+}
+.cb-palette {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.cb-sym-btn {
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #FFFDF7;
+  padding: 8px 4px;
+  font-size: 1.45rem;
+  box-shadow: 0 3px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.cb-sym-btn span.lbl {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+@media (max-width: 768px) {
+  .codebreaker-wrap { grid-template-columns: 1fr; gap: 8px; }
+  .cb-slot { width: 32px; height: 32px; font-size: 1.05rem; }
+  .cb-sym-btn { padding: 5px 2px; font-size: 1.2rem; }
+}
+
+.pilot-chip.guest {
+  background: #D8F7F0;
+  color: #103B36;
+}
+.copilot-avatar-btn.guest {
+  background: #D8F7F0;
+}
+.title-credit {
+  position: relative;
+  z-index: 2;
+  margin-top: -2px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: rgba(255, 251, 242, 0.9);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.02em;
+  text-align: center;
 }

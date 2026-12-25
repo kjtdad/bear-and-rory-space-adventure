@@ -1,7 +1,9 @@
 // ============================================================
-// Screen 3: Illustrated 2-Sector Zero-Scroll Solar System Map
-// All 16 Stops (Earth -> Moon -> Mars -> Belt -> Europa -> Saturn
-//               -> Uranus -> Neptune -> Kuiper Belt -> Oort Cloud!)
+// Screen 3: Illustrated 3-Sector Zero-Scroll Solar System Map
+// Full Sun-to-Oort Tour: 21 Stops, 12 Beacons!
+//   Sector 1: Earth Hangar -> Moon Training -> Warp to Sun -> Mercury
+//   Sector 2: Venus -> Earth Gravity Slingshot -> Mars -> Belt -> Europa
+//   Sector 3: Saturn -> Uranus -> Neptune -> Kuiper & Pluto -> Oort Cloud
 // ============================================================
 
 window.G = window.G || {};
@@ -12,26 +14,36 @@ G.Screens.map = function (root) {
   const copilot = G.getCopilot();
   const slot = G.getSlot();
 
-  const allStops = [
-    // Sector 1: Inner Solar System & Gas Giants (8 spacious nodes)
-    { sector: 0, id: 'hangar',  x: 105, y: 125, r: 34, emoji: '🌍', title: 'Earth Hangar',    type: 'Workshop',        typeClass: 'story',  color: '#5BB6E5', desc: 'Customize & upgrade your rocket!',                 unlocked: true,                    done: slot.completed.hangar,  btn: 'Visit Hangar' },
-    { sector: 0, id: 'flight1', x: 310, y: 88,  r: 28, emoji: '🛸', title: 'Launch to Moon',  type: 'Blaster Warm-Up', typeClass: 'arcade', color: '#4CC9F0', desc: 'Blast Photobomb UFO & collect bolts!',             unlocked: slot.completed.hangar,   done: slot.completed.flight1, btn: 'Blast Off!' },
-    { sector: 0, id: 'moon',    x: 525, y: 122, r: 35, emoji: '🌙', title: 'The Moon',        type: 'Story World',     typeClass: 'story',  color: '#B8B5E8', desc: '3x random Moon Choir songs & Soccer arenas!',      unlocked: slot.completed.flight1,  done: slot.completed.moon,    btn: 'Land on Moon!' },
-    { sector: 0, id: 'flight2', x: 740, y: 92,  r: 28, emoji: '💍', title: 'Ring Dash Mars',  type: 'Ring Dash!',      typeClass: 'arcade', color: '#C77DFF', desc: 'Surf golden speed rings & pop Jelly Saucers!',     unlocked: slot.completed.moon,     done: slot.completed.flight2, btn: 'Fly to Mars!' },
-    { sector: 0, id: 'mars',    x: 865, y: 215, r: 35, emoji: '🔴', title: 'Planet Mars',     type: 'Story World',     typeClass: 'story',  color: '#E76F51', desc: '3x random Solar Beams & Mars Mural themes!',       unlocked: slot.completed.flight2,  done: slot.completed.mars,    btn: 'Land on Mars!' },
-    { sector: 0, id: 'belt',    x: 660, y: 300, r: 32, emoji: '☄️', title: 'Asteroid Belt',   type: 'Pure Dodge!',     typeClass: 'arcade', color: '#F2B705', desc: 'Pure asteroid dodging + Captain Clank volley!',    unlocked: slot.completed.mars,     done: slot.completed.belt,    btn: 'Dodge Belt!' },
-    { sector: 0, id: 'europa',  x: 440, y: 310, r: 35, emoji: '🧊', title: 'Europa (Jupiter)',type: 'Story World',     typeClass: 'story',  color: '#7BDFF2', desc: '3x random Ice Rinks & Crystal Sculptures!',        unlocked: slot.completed.belt,     done: slot.completed.europa,  btn: 'Land on Europa!' },
-    { sector: 0, id: 'flight4', x: 225, y: 295, r: 28, emoji: '🎯', title: 'Comets → Saturn', type: 'Blaster Gallery', typeClass: 'arcade', color: '#FF758F', desc: 'Blast rainbow Ice Comets & Groovy Disco-Bot!',     unlocked: slot.completed.europa,   done: slot.completed.flight4, btn: 'Fly to Saturn!' },
+  // Preserve compatibility for existing saves that already reached Mars
+  const unlockedMarsRoute = Boolean(slot.completed.venus || slot.completed.flight2 || slot.completed.mars);
 
-    // Sector 2: Ringed Giant, Ice Giants & Deep Space Frontier (8 spacious nodes)
-    { sector: 1, id: 'saturn',  x: 110, y: 122, r: 37, emoji: '🪐', title: 'Planet Saturn',   type: 'Story World',     typeClass: 'story',  color: '#F2C166', desc: '3x random Musical DJ Ring Turntables!',            unlocked: slot.completed.flight4,  done: slot.completed.saturn,  btn: 'Land on Saturn!' },
-    { sector: 1, id: 'flight5', x: 320, y: 90,  r: 28, emoji: '🌀', title: 'Gusts → Uranus',  type: 'Wind Slalom',     typeClass: 'arcade', color: '#63D2FF', desc: 'Ride sideways wind gusts & boop Pinwheel UFO!',    unlocked: slot.completed.saturn,   done: slot.completed.flight5, btn: 'Fly to Uranus!' },
-    { sector: 1, id: 'uranus',  x: 535, y: 125, r: 35, emoji: '💠', title: 'Planet Uranus',   type: 'Story World',     typeClass: 'story',  color: '#72EFDD', desc: '3x random Sideways Gravity Soccer arenas!',        unlocked: slot.completed.flight5,  done: slot.completed.uranus,  btn: 'Land on Uranus!' },
-    { sector: 1, id: 'neptune', x: 755, y: 105, r: 36, emoji: '🔵', title: 'Planet Neptune',  type: 'Story World',     typeClass: 'story',  color: '#4785E6', desc: '3x random Wind Clues & Chime Symphonies!',         unlocked: slot.completed.uranus,   done: slot.completed.neptune, btn: 'Land on Neptune!' },
-    { sector: 1, id: 'flight6', x: 860, y: 245, r: 28, emoji: '🧊', title: 'Kuiper Dodge',    type: 'Pure Dodge!',     typeClass: 'arcade', color: '#9BF6FF', desc: 'Dodge frozen comet tails into the Kuiper Belt!',   unlocked: slot.completed.neptune,  done: slot.completed.flight6, btn: 'Enter Kuiper!' },
-    { sector: 1, id: 'kuiper',  x: 640, y: 308, r: 36, emoji: '💜', title: 'Kuiper & Pluto',  type: 'Story World',     typeClass: 'story',  color: '#A678DE', desc: '3x Constellations & Frozen Space Memory Decks!',   unlocked: slot.completed.flight6,  done: slot.completed.kuiper,  btn: 'Visit Pluto!' },
-    { sector: 1, id: 'flight7', x: 415, y: 315, r: 28, emoji: '🌟', title: 'Oort Star-Net',   type: 'Star-Catcher!',   typeClass: 'arcade', color: '#FFD166', desc: 'Catch glowing Wish-Comets with your Star-Net!',    unlocked: slot.completed.kuiper,   done: slot.completed.flight7, btn: 'Catch Stars!' },
-    { sector: 1, id: 'oort',    x: 185, y: 292, r: 38, emoji: '🌌', title: 'The Oort Cloud',  type: 'Grand Finale',    typeClass: 'story',  color: '#4A6FE3', desc: 'Launch Baby Comets & Ultimate Explorer Finale!',   unlocked: slot.completed.flight7,  done: slot.completed.oort,    btn: 'Grand Finale!' }
+  const allStops = [
+    // Sector 1: Training & Inner Sun (6 spacious nodes)
+    { sector: 0, id: 'hangar',      x: 115, y: 120, r: 34, emoji: '🌍', title: 'Earth Hangar',    type: 'Workshop',         typeClass: 'story',  color: '#5BB6E5', desc: 'Customize & upgrade your rocket!',                       unlocked: true,                        done: slot.completed.hangar,      btn: 'Visit Hangar' },
+    { sector: 0, id: 'flight1',     x: 340, y: 88,  r: 28, emoji: '🛸', title: 'Training → Moon', type: 'Blaster Warm-Up',  typeClass: 'arcade', color: '#4CC9F0', desc: 'Blast Photobomb UFO & collect bolts!',                   unlocked: slot.completed.hangar,       done: slot.completed.flight1,     btn: 'Blast Off!' },
+    { sector: 0, id: 'moon',        x: 585, y: 112, r: 35, emoji: '🌙', title: 'Moon Training',   type: 'Training World',   typeClass: 'story',  color: '#B8B5E8', desc: '5-Crystal Choir + 4-Stage Slingshot Soccer & Sun Warp!', unlocked: slot.completed.flight1,      done: slot.completed.moon,        btn: 'Land on Moon!' },
+    { sector: 0, id: 'sun',         x: 825, y: 165, r: 40, emoji: '☀️', title: 'The Sun',         type: 'Solar Outpost',    typeClass: 'story',  color: '#FFAE34', desc: 'Warp to the Sun! Memory Matrix + Plasma Slingshot!',     unlocked: slot.completed.moon,         done: slot.completed.sun,         btn: 'Warp to Sun!' },
+    { sector: 0, id: 'flight_merc', x: 560, y: 292, r: 28, emoji: '🔥', title: 'Flares → Mercury',type: 'Solar Dodge!',     typeClass: 'arcade', color: '#FF7B54', desc: 'Weave past golden solar flares toward Mercury!',         unlocked: slot.completed.sun,          done: slot.completed.flight_merc, btn: 'Dodge Flares!' },
+    { sector: 0, id: 'mercury',     x: 265, y: 298, r: 35, emoji: '🪨', title: 'Planet Mercury',  type: 'Story World',      typeClass: 'story',  color: '#ABA3BC', desc: 'Sun-Shadow Crater Hop + Crater Lights-Out Relay!',       unlocked: slot.completed.flight_merc,  done: slot.completed.mercury,     btn: 'Land on Mercury!' },
+
+    // Sector 2: Venus, Earth Gravity Slingshot -> Rocky & Ice Worlds (7 spacious nodes)
+    { sector: 1, id: 'flight_venus',x: 115, y: 118, r: 28, emoji: '☁️', title: 'Clouds → Venus',  type: 'Cloud-Ring Surf',  typeClass: 'arcade', color: '#F4C95D', desc: 'Surf golden cloud rings into Venus’s sky!',              unlocked: slot.completed.mercury,      done: slot.completed.flight_venus,btn: 'Fly to Venus!' },
+    { sector: 1, id: 'venus',       x: 345, y: 92,  r: 36, emoji: '☁️', title: 'Planet Venus',    type: 'Story World',      typeClass: 'story',  color: '#E9B44C', desc: 'Alien Vault Codebreaker (Mastermind) + Wind Catcher!',   unlocked: slot.completed.flight_venus, done: slot.completed.venus,       btn: 'Land on Venus!' },
+    { sector: 1, id: 'flight2',     x: 590, y: 112, r: 31, emoji: '🌍', title: 'Earth Slingshot', type: 'Gravity Assist!',  typeClass: 'arcade', color: '#52D18F', desc: 'Whip past Earth’s cheering Hangar straight to Mars!',    unlocked: unlockedMarsRoute,           done: slot.completed.flight2,     btn: 'Earth Slingshot!' },
+    { sector: 1, id: 'mars',        x: 840, y: 155, r: 36, emoji: '🔴', title: 'Planet Mars',     type: 'Story World',      typeClass: 'story',  color: '#E76F51', desc: '4-Level Rover Rush Hour + Finger-Scrub Mural Class!',    unlocked: slot.completed.flight2,      done: slot.completed.mars,        btn: 'Land on Mars!' },
+    { sector: 1, id: 'belt',        x: 690, y: 298, r: 32, emoji: '☄️', title: 'Asteroid Belt',   type: 'Pure Dodge!',      typeClass: 'arcade', color: '#F2B705', desc: 'Pure asteroid dodging + Captain Clank volley!',          unlocked: slot.completed.mars,         done: slot.completed.belt,        btn: 'Dodge Belt!' },
+    { sector: 1, id: 'europa',      x: 445, y: 305, r: 36, emoji: '🧊', title: 'Europa (Jupiter)',type: 'Story World',      typeClass: 'story',  color: '#7BDFF2', desc: 'Ice Rink Puck Pass + 4-Level Thermal Pipe-Flow!',        unlocked: slot.completed.belt,         done: slot.completed.europa,      btn: 'Land on Europa!' },
+    { sector: 1, id: 'flight4',     x: 195, y: 292, r: 28, emoji: '🎯', title: 'Comets → Saturn', type: 'Blaster Gallery',  typeClass: 'arcade', color: '#FF758F', desc: 'Blast rainbow Ice Comets & Groovy Disco-Bot!',           unlocked: slot.completed.europa,       done: slot.completed.flight4,     btn: 'Fly to Saturn!' },
+
+    // Sector 3: Ringed Giant, Ice Giants & Deep Space Frontier (8 spacious nodes)
+    { sector: 2, id: 'saturn',      x: 110, y: 122, r: 37, emoji: '🪐', title: 'Planet Saturn',   type: 'Story World',      typeClass: 'story',  color: '#F2C166', desc: '3-Stage Musical Ring Brick-Breaker (Arkanoid)!',         unlocked: slot.completed.flight4,      done: slot.completed.saturn,      btn: 'Land on Saturn!' },
+    { sector: 2, id: 'flight5',     x: 320, y: 90,  r: 28, emoji: '🌀', title: 'Gusts → Uranus',  type: 'Wind Slalom',      typeClass: 'arcade', color: '#63D2FF', desc: 'Ride sideways wind gusts & boop Pinwheel UFO!',          unlocked: slot.completed.saturn,       done: slot.completed.flight5,     btn: 'Fly to Uranus!' },
+    { sector: 2, id: 'uranus',      x: 535, y: 125, r: 35, emoji: '💠', title: 'Planet Uranus',   type: 'Story World',      typeClass: 'story',  color: '#72EFDD', desc: '360° Swipe Gravity Maze with Wormholes & Stars!',        unlocked: slot.completed.flight5,      done: slot.completed.uranus,      btn: 'Land on Uranus!' },
+    { sector: 2, id: 'neptune',     x: 755, y: 105, r: 36, emoji: '🔵', title: 'Planet Neptune',  type: 'Story World',      typeClass: 'story',  color: '#4785E6', desc: 'Wind-Tunnel Turbine Physics + Falling Star Rhythm!',     unlocked: slot.completed.uranus,       done: slot.completed.neptune,     btn: 'Land on Neptune!' },
+    { sector: 2, id: 'flight6',     x: 860, y: 245, r: 28, emoji: '🧊', title: 'Kuiper Dodge',    type: 'Pure Dodge!',      typeClass: 'arcade', color: '#9BF6FF', desc: 'Dodge frozen comet tails into the Kuiper Belt!',         unlocked: slot.completed.neptune,      done: slot.completed.flight6,     btn: 'Enter Kuiper!' },
+    { sector: 2, id: 'kuiper',      x: 640, y: 308, r: 36, emoji: '💜', title: 'Kuiper & Pluto',  type: 'Story World',      typeClass: 'story',  color: '#A678DE', desc: 'Meteor Tracer + 12 & 16-Card Memory Championship!',      unlocked: slot.completed.flight6,      done: slot.completed.kuiper,      btn: 'Visit Pluto!' },
+    { sector: 2, id: 'flight7',     x: 415, y: 315, r: 28, emoji: '🌟', title: 'Oort Star-Net',   type: 'Star-Catcher!',    typeClass: 'arcade', color: '#FFD166', desc: 'Catch glowing Wish-Comets with your Star-Net!',          unlocked: slot.completed.kuiper,       done: slot.completed.flight7,     btn: 'Catch Stars!' },
+    { sector: 2, id: 'oort',        x: 185, y: 292, r: 38, emoji: '🌌', title: 'The Oort Cloud',  type: 'Grand Finale',     typeClass: 'story',  color: '#4A6FE3', desc: '5-Stage Gravity-Well Slingshot + Catch-the-Comet Quiz!', unlocked: slot.completed.flight7,      done: slot.completed.oort,        btn: 'Grand Finale!' }
   ];
 
   const recommended = allStops.find(s => s.unlocked && !s.done) || allStops[allStops.length - 1];
@@ -42,18 +54,21 @@ G.Screens.map = function (root) {
     const sectorStops = allStops.filter(s => s.sector === activeSector);
     const sel = allStops.find(s => s.id === selectedId) || recommended;
     const pathD = sectorStops.map((s, idx) => `${idx === 0 ? 'M' : 'L'} ${s.x} ${s.y}`).join(' ');
-    const allDone = slot.completed.oort;
+    const allDone = G.countBeacons(slot) >= G.BEACON_KEYS.length;
 
     root.innerHTML = `
       <div class="screen-shell map-screen">
         ${G.renderTopBar('Solar System Map', { showHangar: true, allowCoopSwap: true })}
         <main class="map-stage">
           <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; flex-shrink:0;">
-            <button type="button" class="btn ${activeSector === 0 ? 'btn-primary' : 'btn-soft'}" id="sector-btn-0" style="padding:6px 14px; font-size:0.86rem;">
-              ☀️ Sector 1: Earth → Europa ${recommended.sector === 0 && !allDone ? '★' : ''}
+            <button type="button" class="btn ${activeSector === 0 ? 'btn-primary' : 'btn-soft'}" id="sector-btn-0" style="padding:6px 13px; font-size:0.84rem;">
+              ☀️ 1. Moon → Sun &amp; Mercury ${recommended.sector === 0 && !allDone ? '★' : ''}
             </button>
-            <button type="button" class="btn ${activeSector === 1 ? 'btn-primary' : 'btn-soft'}" id="sector-btn-1" style="padding:6px 14px; font-size:0.86rem;">
-              🌌 Sector 2: Saturn → Kuiper &amp; Oort Cloud ${recommended.sector === 1 && !allDone ? '★' : ''}
+            <button type="button" class="btn ${activeSector === 1 ? 'btn-primary' : 'btn-soft'}" id="sector-btn-1" style="padding:6px 13px; font-size:0.84rem;">
+              🔴 2. Venus, Earth Slingshot → Europa ${recommended.sector === 1 && !allDone ? '★' : ''}
+            </button>
+            <button type="button" class="btn ${activeSector === 2 ? 'btn-primary' : 'btn-soft'}" id="sector-btn-2" style="padding:6px 13px; font-size:0.84rem;">
+              🌌 3. Saturn → Kuiper &amp; Oort ${recommended.sector === 2 && !allDone ? '★' : ''}
             </button>
           </div>
 
@@ -99,7 +114,7 @@ G.Screens.map = function (root) {
               <div class="copilot-text-wrap">
                 <div class="copilot-name">${slot.isCoop ? `🤝 Capt. ${pilot.name}’s Turn!` : `Copilot ${copilot.name}`}</div>
                 <p class="copilot-msg" style="font-size:0.82rem;">
-                  ${allDone ? 'All 9 Beacons lit! Replay any planet for fresh random puzzles!' : (slot.turnBanner || `Next up: ${recommended.title}!`)}
+                  ${allDone ? 'All 12 Beacons lit! Replay any planet for fresh puzzles!' : (slot.turnBanner || `Next up: ${recommended.title}!`)}
                 </p>
               </div>
             </div>
@@ -114,15 +129,12 @@ G.Screens.map = function (root) {
 
     G.bindTopBar(root);
 
-    root.querySelector('#sector-btn-0').addEventListener('click', () => {
-      G.Audio.tap(); activeSector = 0;
-      const first = allStops.find(s => s.sector === 0 && s.unlocked && !s.done) || allStops[0];
-      selectedId = first.id; render();
-    });
-    root.querySelector('#sector-btn-1').addEventListener('click', () => {
-      G.Audio.tap(); activeSector = 1;
-      const first = allStops.find(s => s.sector === 1 && s.unlocked && !s.done) || allStops.find(s => s.sector === 1);
-      selectedId = first.id; render();
+    [0, 1, 2].forEach(secIdx => {
+      root.querySelector(`#sector-btn-${secIdx}`).addEventListener('click', () => {
+        G.Audio.tap(); activeSector = secIdx;
+        const first = allStops.find(s => s.sector === secIdx && s.unlocked && !s.done) || allStops.find(s => s.sector === secIdx);
+        selectedId = first.id; render();
+      });
     });
 
     root.querySelectorAll('[data-node]').forEach(node => {

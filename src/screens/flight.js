@@ -22,32 +22,61 @@ G.Screens.flight = function (root, missionId) {
 
   const configs = {
     flight1: {
-      title: 'Earth → Moon',
+      title: 'Training → Moon',
       modeBadge: '🫧 Blaster Warm-Up',
       mode: 'blaster',
       canShoot: true,
       fromLabel: '🌍', toLabel: '🌙',
       duration: 24,
-      nextScreen: 'moon', nextBtn: '🌙 Land on The Moon!',
+      nextScreen: 'moon', nextBtn: '🌙 Land on Moon Training!',
       bgTop: '#0B1332', bgBot: '#1E2C5E',
       startLine: pilot.copilotLines.flight1Start,
       winLine: pilot.copilotLines.flight1Win,
       bossType: 'ufo', bossLabel: 'PHOTOBOMB UFO', bossMaxHp: 4,
       bonusBolts: 30
     },
-    flight2: {
-      title: 'Moon → Mars',
-      modeBadge: '💍 Golden Ring Dash',
+    flight_merc: {
+      title: 'Sun → Mercury',
+      modeBadge: '🔥 Solar Flare Dodge!',
+      mode: 'kuiper_dodge',
+      canShoot: false,
+      fromLabel: '☀️', toLabel: '🪨',
+      duration: 24,
+      nextScreen: 'mercury', nextBtn: '🪨 Land on Mercury!',
+      bgTop: '#331208', bgBot: '#7A2E0E',
+      startLine: pilot.copilotLines.flightMercStart,
+      winLine: pilot.copilotLines.flightMercWin,
+      bossType: 'none', bossLabel: '', bossMaxHp: 0,
+      bonusBolts: 35
+    },
+    flight_venus: {
+      title: 'Mercury → Venus',
+      modeBadge: '☁️ Cloud-Ring Surf',
       mode: 'rings',
       canShoot: true,
-      fromLabel: '🌙', toLabel: '🔴',
+      fromLabel: '🪨', toLabel: '☁️',
+      duration: 24,
+      nextScreen: 'venus', nextBtn: '☁️ Land on Venus!',
+      bgTop: '#2E1E0B', bgBot: '#6B491A',
+      startLine: pilot.copilotLines.flightVenusStart,
+      winLine: pilot.copilotLines.flightVenusWin,
+      bossType: 'slime', bossLabel: 'CLOUD PUFF UFO', bossMaxHp: 4,
+      bonusBolts: 40
+    },
+    flight2: {
+      title: 'Earth Slingshot → Mars',
+      modeBadge: '🌍 Earth Gravity Slingshot!',
+      mode: 'rings',
+      canShoot: true,
+      earthFlyby: true,
+      fromLabel: '☁️🌍', toLabel: '🔴',
       duration: 26,
       nextScreen: 'mars', nextBtn: '🔴 Land on Mars!',
-      bgTop: '#1A1438', bgBot: '#46223A',
+      bgTop: '#0F254A', bgBot: '#3E223A',
       startLine: pilot.copilotLines.flight2Start,
       winLine: pilot.copilotLines.flight2Win,
       bossType: 'slime', bossLabel: 'JELLY SAUCER', bossMaxHp: 5,
-      bonusBolts: 40
+      bonusBolts: 45
     },
     belt: {
       title: 'Asteroid Belt',
@@ -798,6 +827,31 @@ G.Screens.flight = function (root, missionId) {
     ctx.fillRect(0, 0, W, H);
 
     // Mode-specific visual atmosphere!
+    if (cfg.earthFlyby) {
+      // Giant smiling Earth gliding past as we whip around it in a Gravity-Assist Slingshot!
+      const ey = 140 + Math.min(H + 120, elapsed * 26);
+      ctx.save();
+      ctx.translate(W * 0.84, ey);
+      // Glowing Gravity-Assist Slingshot Orbit Rings
+      ctx.strokeStyle = 'rgba(82, 209, 143, 0.34)';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath(); ctx.arc(0, 0, 142, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 178, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      // Blue Ocean & Green Continents
+      ctx.fillStyle = '#3B9AC6'; ctx.strokeStyle = '#9BF6FF'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 105, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#52D18F';
+      ctx.beginPath(); ctx.ellipse(-36, -24, 34, 24, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(22, 26, 40, 22, -0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.beginPath(); ctx.ellipse(-18, -58, 32, 9, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(26, -12, 26, 8, -0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFE066'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('👋 EARTH SLINGSHOT!', -18, -116);
+      ctx.restore();
+    }
     if (cfg.mode === 'rings') {
       ctx.strokeStyle = 'rgba(255, 209, 102, 0.16)';
       ctx.lineWidth = 8;

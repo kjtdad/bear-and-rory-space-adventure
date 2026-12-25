@@ -29,8 +29,11 @@ G.Art = {
     const chestPatch = pilotId === 'bear'
       ? `<circle cx="70" cy="116" r="10" fill="#FFFDF5" stroke="#2D6A9F" stroke-width="2"/>
          <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#2D6A9F">♪</text>`
-      : `<rect x="58" y="106" width="24" height="20" rx="6" fill="#0B4F9C" stroke="#F4C430" stroke-width="2"/>
-         <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#F4C430">19</text>`;
+      : pilotId === 'guest'
+        ? `<circle cx="70" cy="116" r="10" fill="#FFD166" stroke="#264653" stroke-width="2"/>
+           <text x="70" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#264653">★</text>`
+        : `<rect x="58" y="106" width="24" height="20" rx="6" fill="#0B4F9C" stroke="#F4C430" stroke-width="2"/>
+           <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#F4C430">19</text>`;
 
     const bodySVG = fullBody ? `
       <g transform="translate(10,0)">

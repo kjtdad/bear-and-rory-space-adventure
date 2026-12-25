@@ -8,6 +8,7 @@ window.G = window.G || {};
 G.store = G.loadStore();
 G.activeSlotId = 'bear';
 G.activePilotId = 'bear';
+G.guestSlot = null;
 G._cleanup = null;
 G._saveToastTimer = null;
 
@@ -19,13 +20,24 @@ G.escapeHtml = function (str) {
     .replace(/"/g, '&quot;');
 };
 
-G.getSlot = function () { return G.store.slots[G.activeSlotId]; };
+G.getSlot = function () {
+  if (G.activeSlotId === 'guest') {
+    if (!G.guestSlot) G.guestSlot = G.createGuestSlot();
+    return G.guestSlot;
+  }
+  return G.store.slots[G.activeSlotId];
+};
 G.getPilot = function () { return G.PILOTS[G.activePilotId]; };
 G.getCopilot = function () { return G.PILOTS[G.PILOTS[G.activePilotId].copilotId]; };
 G.registerCleanup = function (fn) { G._cleanup = fn; };
 
 G.selectSlot = function (slotId) {
   G.activeSlotId = slotId;
+  if (slotId === 'guest') {
+    G.guestSlot = G.createGuestSlot();
+    G.activePilotId = 'guest';
+    return;
+  }
   const slot = G.getSlot();
   if (slot.isCoop) {
     // If brand new co-op game, flip a fresh random starter!
@@ -119,7 +131,7 @@ G.renderTopBar = function (screenTitle, opts = {}) {
           <span>${slot.isCoop ? '🤝 ' : ''}<span class="hud-lbl">Capt. </span>${pilot.name}</span>
         </span>
         <span class="stat-pill" title="Star Bolts">⭐ ${slot.bolts}</span>
-        <span class="stat-pill" title="Beacons Lit">💎 ${beacons}/9</span>
+        <span class="stat-pill" title="Beacons Lit">💎 ${beacons}/${G.BEACON_KEYS.length}</span>
         <strong class="top-bar-title">${screenTitle}</strong>
       </div>
       <div class="top-bar-right">
@@ -172,7 +184,7 @@ G.openMissionLogDialog = function () {
   const slot = G.getSlot();
   const pilot = G.getPilot();
   const beacons = G.countBeacons(slot);
-  const logName = slot.isCoop ? 'Bear & Rory’s Co-op' : `${pilot.name}’s`;
+  const logName = slot.isCoop ? 'Bear & Rory’s Co-op' : (slot.isGuest ? 'Guest Pilot’s' : `${pilot.name}’s`);
 
   const factCards = Object.values(G.FACTS).map(f => {
     const unlocked = slot.facts.includes(f.id);
@@ -198,7 +210,7 @@ G.openMissionLogDialog = function () {
         </form>
       </div>
       <p style="font-weight:700; color:var(--ink-soft); font-size:0.9rem;">
-        Rocket: <strong>${G.escapeHtml(slot.rocket.name)}</strong> • ⭐ ${slot.bolts} Bolts • 💎 ${beacons}/9 Beacons • 💾 Auto-Saved
+        Rocket: <strong>${G.escapeHtml(slot.rocket.name)}</strong> • ⭐ ${slot.bolts} Bolts • 💎 ${beacons}/${G.BEACON_KEYS.length} Beacons • ${slot.isGuest ? '🧑‍🚀 Guest Mode (Not Saved)' : '💾 Auto-Saved'}
       </p>
       <div class="fact-grid">${factCards}</div>
     </div>
@@ -236,7 +248,7 @@ G.openManageSavesDialog = function () {
               <div>
                 <strong>${item.label}</strong>
                 <div style="font-size:0.84rem; color:var(--ink-soft);">
-                  ${G.escapeHtml(item.slot.rocket.name)} • ⭐ ${item.slot.bolts} Bolts • 💎 ${G.countBeacons(item.slot)}/9 Beacons
+                  ${G.escapeHtml(item.slot.rocket.name)} • ⭐ ${item.slot.bolts} Bolts • 💎 ${G.countBeacons(item.slot)}/${G.BEACON_KEYS.length} Beacons
                   ${item.id === 'coop' ? ` • Next Turn: ${G.PILOTS[item.slot.currentPilotId].name}` : ''}
                 </div>
               </div>
@@ -280,6 +292,9 @@ G.navigate = function (screenId) {
   else if (screenId === 'hangar') G.Screens.hangar(root);
   else if (screenId === 'map') G.Screens.map(root);
   else if (screenId === 'moon') G.Screens.moon(root);
+  else if (screenId === 'sun') G.Screens.sun(root);
+  else if (screenId === 'mercury') G.Screens.mercury(root);
+  else if (screenId === 'venus') G.Screens.venus(root);
   else if (screenId === 'mars') G.Screens.mars(root);
   else if (screenId === 'europa') G.Screens.europa(root);
   else if (screenId === 'saturn') G.Screens.saturn(root);
@@ -287,7 +302,7 @@ G.navigate = function (screenId) {
   else if (screenId === 'neptune') G.Screens.neptune(root);
   else if (screenId === 'kuiper') G.Screens.kuiper(root);
   else if (screenId === 'oort') G.Screens.oort(root);
-  else if (['flight1', 'flight2', 'belt', 'flight4', 'flight5', 'flight6', 'flight7'].includes(screenId)) {
+  else if (['flight1', 'flight_merc', 'flight_venus', 'flight2', 'belt', 'flight4', 'flight5', 'flight6', 'flight7'].includes(screenId)) {
     G.Screens.flight(root, screenId);
   } else {
     G.Screens.title(root);

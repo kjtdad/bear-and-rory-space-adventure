@@ -164,11 +164,11 @@ G.Screens.europa = function (root) {
           if (puck.willWin) {
             won = true; failTracker.reset(); G.Audio.fanfare();
             G.CanvasArt.spawnBurst(particles, endPx.x, endPx.y, { count: 44, symbol: ['❄️', '★', '⚽'], colors: ['#7BDFF2', '#FFD166', '#FFF'] });
-            slideMsg = slideIdx === 0 ? 'SLICK KEY-GOAL!! Ready for the 6-Move Pro Rink?' : 'CHAMPION ICE PASS!! Now trace the Crystal Ice Sculpture!';
+            slideMsg = slideIdx === 0 ? 'SLICK KEY-GOAL!! Ready for the 6-Move Pro Rink?' : 'CHAMPION ICE PASS!! Now solve the 4-Level Thermal Pipe-Flow!';
             if (msgEl) msgEl.textContent = slideMsg;
             setTimeout(() => {
               if (slideIdx < slideStages.length - 1) { slideIdx++; slideMsg = 'Pro Rink #2! Watch the cracking thin-ice tile & grab ⭐ Key first!'; startIceSlide(); }
-              else startSculpture();
+              else startPipeFlow();
             }, 1450);
           } else if (!puck.willKey) {
             G.Audio.boing();
@@ -241,46 +241,127 @@ G.Screens.europa = function (root) {
     rafId = requestAnimationFrame(loop);
   }
 
-  // ---- PUZZLE 2: CONTINUOUS FINGER-DRAG HEAT CHISEL CONTOUR ----
-  const sculptures = [
-    { name: 'Crystal Music & Soccer Trophy', icon: '🎵⚽', shape: 'trophy' },
-    { name: 'Frost-Penguin King',            icon: '👑🐧', shape: 'penguin' },
-    { name: 'Crystal Space Guitar',          icon: '🎸⭐', shape: 'guitar' }
-  ];
-  const chosenSculpt = sculptures[G.pickVariant('europa_sculpt', sculptures.length)];
+  // ---- PUZZLE 2: 4-LEVEL FROZEN THERMAL PIPE-FLOW CONNECT! ----
+  // Directions: 0=U, 1=R, 2=D, 3=L
+  const PIPE_BASE = { I: [0, 2], L: [0, 1], T: [0, 1, 2], S: [0, 1, 2, 3], P: [0, 1, 2, 3], X: [] };
+  const PIPE_OPP = [2, 3, 0, 1];
+  const PIPE_DR = [-1, 0, 1, 0], PIPE_DC = [0, 1, 0, -1];
+  function pipeDirs(type, rot) { return PIPE_BASE[type].map(d => (d + rot) % 4); }
 
-  function startSculpture() {
+  const pipeLevels = [
+    {
+      title: 'Pipe-Flow 1/4: Warm Geyser Path (1 Spa)',
+      grid: [
+        [['S', 0], ['I', 1], ['L', 2], ['X', 0], ['L', 1]],
+        [['L', 1], ['X', 0], ['I', 0], ['L', 2], ['I', 0]],
+        [['I', 0], ['L', 1], ['L', 3], ['I', 0], ['I', 0]],
+        [['L', 0], ['L', 0], ['I', 1], ['L', 2], ['L', 3]],
+        [['X', 0], ['X', 0], ['L', 0], ['L', 0], ['P', 0]]
+      ]
+    },
+    {
+      title: 'Pipe-Flow 2/4: Twin Penguin Spas (2 Spas)',
+      grid: [
+        [['X', 0], ['L', 1], ['I', 1], ['I', 1], ['P', 0]],
+        [['S', 0], ['T', 2], ['X', 0], ['L', 2], ['X', 0]],
+        [['X', 0], ['I', 0], ['L', 1], ['L', 3], ['L', 2]],
+        [['L', 1], ['L', 3], ['I', 0], ['X', 0], ['I', 0]],
+        [['P', 0], ['I', 1], ['L', 3], ['I', 1], ['L', 3]]
+      ]
+    },
+    {
+      title: 'Pipe-Flow 3/4: Center Geyser Split (2 Spas)',
+      grid: [
+        [['P', 0], ['I', 1], ['L', 2], ['X', 0], ['L', 2]],
+        [['X', 0], ['X', 0], ['I', 0], ['L', 1], ['L', 3]],
+        [['L', 1], ['I', 1], ['S', 0], ['L', 3], ['X', 0]],
+        [['I', 0], ['X', 0], ['I', 0], ['X', 0], ['L', 2]],
+        [['L', 0], ['I', 1], ['T', 3], ['I', 1], ['P', 0]]
+      ]
+    },
+    {
+      title: 'Pipe-Flow 4/4: Triple Hot-Spring Master (3 Spas!)',
+      grid: [
+        [['P', 0], ['I', 1], ['T', 1], ['I', 1], ['P', 0]],
+        [['X', 0], ['X', 0], ['I', 0], ['X', 0], ['X', 0]],
+        [['S', 0], ['I', 1], ['T', 3], ['I', 1], ['L', 2]],
+        [['X', 0], ['L', 1], ['L', 3], ['X', 0], ['I', 0]],
+        [['L', 0], ['L', 3], ['X', 0], ['P', 0], ['L', 3]]
+      ]
+    }
+  ];
+  let pipeIdx = 0;
+
+  function startPipeFlow() {
     cleanup();
-    const W = 880, H = 495;
-    let tNow = 0, particles = [], done = false, carving = false;
-    // 12-point contour loop around the ice block to trace continuously with your finger!
-    const contour = Array.from({ length: 12 }, (_, i) => {
-      const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
-      return { x: 440 + Math.cos(a) * 105, y: 235 + Math.sin(a) * 108, carved: false };
-    });
+    const lv = pipeLevels[pipeIdx];
+    const W = 880, H = 495, N = 5, cell = 78;
+    const offX = (W - N * cell) / 2, offY = (H - N * cell) / 2 + 10;
+
+    let sr = 0, sc = 0;
+    const penguins = [];
+    const tiles = lv.grid.map((row, r) => row.map(([type, solRot], c) => {
+      if (type === 'S') { sr = r; sc = c; }
+      if (type === 'P') penguins.push(`${r},${c}`);
+      const rotatable = type === 'I' || type === 'L' || type === 'T';
+      // Scramble rotatable pipes cleanly so board never starts already solved!
+      let rot = solRot;
+      if (rotatable) {
+        const mod = type === 'I' ? 2 : 4;
+        rot = (solRot + 1 + Math.floor(Math.random() * (mod - 1))) % 4;
+      }
+      return { type, solRot, rot, visualAng: rot * (Math.PI / 2), locked: !rotatable, hintGlow: 0 };
+    }));
+
+    function computeWet() {
+      const wet = new Set([`${sr},${sc}`]);
+      const q = [[sr, sc]];
+      while (q.length) {
+        const [r, c] = q.shift();
+        const t = tiles[r][c];
+        for (const d of pipeDirs(t.type, t.rot)) {
+          const nr = r + PIPE_DR[d], nc = c + PIPE_DC[d];
+          if (nr < 0 || nr >= N || nc < 0 || nc >= N) continue;
+          const key = `${nr},${nc}`;
+          if (wet.has(key)) continue;
+          const nt = tiles[nr][nc];
+          if (pipeDirs(nt.type, nt.rot).includes(PIPE_OPP[d])) {
+            wet.add(key);
+            q.push([nr, nc]);
+          }
+        }
+      }
+      return wet;
+    }
+
+    let wetSet = computeWet();
+    let done = false, tNow = 0, particles = [], tapsSinceGain = 0, lastFed = 0;
 
     root.innerHTML = `
       <div class="screen-shell europa-bg storybook-bg">
-        ${G.renderTopBar('Europa — Heat Chisel Art', { showMap: true })}
+        ${G.renderTopBar('Europa — Thermal Pipe-Flow', { showMap: true })}
         <main class="planet-body">
           <section class="puzzle-card">
             <div class="puzzle-header">
-              <h1 style="font-size:1.25rem; font-weight:900;">❄️ Hold &amp; Trace Around the Ice to Carve: ${chosenSculpt.name}!</h1>
+              <h1 style="font-size:1.2rem; font-weight:900;">🧊 ${lv.title}</h1>
               <div class="step-pills">
                 <span class="step-pill done">✓ 1. Ice Rink</span>
-                <span class="step-pill active" id="chisel-pct">🔥 Carved: 0%</span>
+                <span class="step-pill active" id="pipe-fed-pill">🐧 Warm Spas: 0 / ${penguins.length}</span>
               </div>
             </div>
             <div class="canvas-stage-flex">
-              <canvas id="europa-art-canvas" class="planet-canvas" width="${W}" height="${H}" aria-label="Drag heat chisel around crystal sculpture"></canvas>
+              <canvas id="europa-pipe-canvas" class="planet-canvas" width="${W}" height="${H}" aria-label="Europa Thermal Pipe-Flow Connect puzzle"></canvas>
+            </div>
+            <div class="controls-strip">
+              <span class="stat-pill">☝️ Tap any frozen pipe to rotate it 90° and route warm turquoise water from 🔥 Geyser to every 🐧 Penguin Spa!</span>
             </div>
             <div class="copilot-bar">
-              <button type="button" class="copilot-avatar-btn ${copilot.id}" id="sculpt-hint-btn" aria-label="Hint">
+              <button type="button" class="copilot-avatar-btn ${copilot.id}" id="pipe-hint-btn" aria-label="Ask Copilot ${copilot.name} to lock one pipe">
                 ${G.Art.astronautSVG(copilot.id, { size: 50, mood: 'cheer' })}
               </button>
               <div class="copilot-text-wrap">
-                <div class="copilot-name">Copilot ${copilot.name}</div>
-                <p class="copilot-msg" id="sculpt-msg">Drag your glowing Heat Chisel all the way around the dotted crystal ring to melt away the ice!</p>
+                <div class="copilot-name">Copilot ${copilot.name} — Tap to Lock 1 Pipe!</div>
+                <p class="copilot-msg" id="pipe-msg">Tap pipes to spin them! Connected pipes glow bright warm turquoise — thaw all ${penguins.length} Frost-Penguin spa(s)!</p>
               </div>
             </div>
           </section>
@@ -289,89 +370,161 @@ G.Screens.europa = function (root) {
     `;
 
     G.bindTopBar(root);
-    const canvas = root.querySelector('#europa-art-canvas');
+    const canvas = root.querySelector('#europa-pipe-canvas');
     const ctx = canvas.getContext('2d');
-    const msgEl = root.querySelector('#sculpt-msg');
-    const pctEl = root.querySelector('#chisel-pct');
+    const msgEl = root.querySelector('#pipe-msg');
+    const fedEl = root.querySelector('#pipe-fed-pill');
+    const failTracker = G.createFailTracker({ btnSelector: '#pipe-hint-btn', msgSelector: '#pipe-msg' });
 
-    function carveAt(e) {
-      if (done) return;
-      const r = canvas.getBoundingClientRect();
-      const px = ((e.clientX - r.left) / r.width) * W, py = ((e.clientY - r.top) / r.height) * H;
-      contour.forEach(pt => {
-        if (!pt.carved && Math.hypot(px - pt.x, py - pt.y) < 38) {
-          pt.carved = true;
-          G.Audio.iceChisel();
-          G.CanvasArt.spawnBurst(particles, pt.x, pt.y, { count: 14, symbol: ['❄️', '✨'], colors: ['#FFFFFF', '#9BF6FF', '#FFD166'] });
-          const carvedCount = contour.filter(c => c.carved).length;
-          if (pctEl) pctEl.textContent = `🔥 Carved: ${Math.round((carvedCount / contour.length) * 100)}%`;
-          if (carvedCount === contour.length) {
-            done = true; G.Audio.fanfare();
-            G.CanvasArt.spawnBurst(particles, 440, 220, { count: 52, symbol: ['🏆', '♪', '❄️', '★'], upBias: 110 });
-            if (msgEl) msgEl.textContent = `WHOA!! A dazzling ${chosenSculpt.name}!! The Frost-Penguins love it!!`;
-            setTimeout(() => completeEuropa(), 1450);
-          }
+    function checkWin() {
+      wetSet = computeWet();
+      const fed = penguins.filter(p => wetSet.has(p)).length;
+      if (fedEl) fedEl.textContent = `🐧 Warm Spas: ${fed} / ${penguins.length}`;
+      if (fed > lastFed) {
+        lastFed = fed;
+        tapsSinceGain = 0;
+        failTracker.reset();
+        G.Audio.chime(4);
+      }
+      if (fed === penguins.length && !done) {
+        done = true;
+        failTracker.reset();
+        G.Audio.fanfare();
+        G.CanvasArt.spawnBurst(particles, W / 2, H / 2, { count: 52, symbol: ['🐧', '💧', '✨', '★'], colors: ['#5CE1E6', '#FFD166', '#7EE0A3'], upBias: 90 });
+        if (msgEl) {
+          msgEl.textContent = pipeIdx < pipeLevels.length - 1
+            ? `SPLASH!! All Frost-Penguins are warm! Next Pipe-Flow (${pipeIdx + 2}/4)!`
+            : 'ALL 4 EUROPA PIPE-FLOW LEVELS MASTERED!! The Frost-Penguins are throwing a pool party!!';
         }
-      });
+        setTimeout(() => {
+          if (pipeIdx < pipeLevels.length - 1) { pipeIdx++; startPipeFlow(); }
+          else completeEuropa();
+        }, 1350);
+      }
     }
 
-    canvas.addEventListener('pointerdown', e => { carving = true; canvas.setPointerCapture(e.pointerId); carveAt(e); });
-    canvas.addEventListener('pointermove', e => { if (carving) carveAt(e); });
-    canvas.addEventListener('pointerup', () => { carving = false; });
-    root.querySelector('#sculpt-hint-btn').addEventListener('click', () => {
-      G.Audio.tap(); if (msgEl) msgEl.textContent = 'Hold your finger down and trace a full circle around the golden glowing dots!';
+    canvas.addEventListener('pointerdown', e => {
+      if (done) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * W, py = ((e.clientY - rect.top) / rect.height) * H;
+      const c = Math.floor((px - offX) / cell), r = Math.floor((py - offY) / cell);
+      if (r < 0 || r >= N || c < 0 || c >= N) return;
+      const t = tiles[r][c];
+      if (t.locked) return;
+      t.rot = (t.rot + 1) % 4;
+      G.Audio.snap();
+      G.CanvasArt.spawnBurst(particles, offX + c * cell + cell / 2, offY + r * cell + cell / 2, { count: 6, colors: ['#9BF6FF', '#FFF'], maxSpd: 75 });
+      tapsSinceGain++;
+      checkWin();
+      if (!done && tapsSinceGain >= 8 && tapsSinceGain % 4 === 0) {
+        const fails = failTracker.fail();
+        if (fails < 3 && msgEl) msgEl.textContent = 'Follow the glowing warm turquoise water from the 🔥 Geyser tile by tile!';
+      }
+    });
+
+    root.querySelector('#pipe-hint-btn').addEventListener('click', () => {
+      if (done) return;
+      // Find a tile on the winning solution that isn't aligned yet and lock it into place!
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const t = tiles[r][c];
+          if (t.locked) continue;
+          const mod = t.type === 'I' ? 2 : 4;
+          if ((t.rot % mod) !== (t.solRot % mod)) {
+            t.rot = t.solRot;
+            t.locked = true;
+            t.hintGlow = 1.6;
+            failTracker.reset();
+            G.Audio.chime(4);
+            G.CanvasArt.spawnBurst(particles, offX + c * cell + cell / 2, offY + r * cell + cell / 2, { count: 20, symbol: ['🔒', '✨'], colors: ['#FFD166', '#7EE0A3'] });
+            if (msgEl) msgEl.textContent = `🔧 Copilot ${copilot.name} snapped and locked a golden pipe into its exact winning angle!`;
+            checkWin();
+            return;
+          }
+        }
+      }
     });
 
     let lastTs = performance.now();
     function loop(ts) {
       const dt = Math.min(0.035, (ts - lastTs) / 1000); lastTs = ts; tNow += dt;
       const sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#13264A'); sky.addColorStop(0.6, '#2D6191'); sky.addColorStop(1, '#BCEAF7');
+      sky.addColorStop(0, '#102242'); sky.addColorStop(0.55, '#25507D'); sky.addColorStop(1, '#A9E4F5');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-      G.CanvasArt.drawStars(ctx, W, H, tNow, 30, 230);
+      G.CanvasArt.drawStars(ctx, W, H, tNow, 30, 220);
 
-      ctx.fillStyle = '#D8F3FA'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 4;
-      ctx.fillRect(0, 385, W, H - 385); ctx.beginPath(); ctx.moveTo(0, 385); ctx.lineTo(W, 385); ctx.stroke();
-      ctx.fillStyle = '#8BC7E0'; ctx.beginPath(); ctx.roundRect(310, 355, 260, 42, 12); ctx.fill(); ctx.stroke();
+      // Board background
+      ctx.fillStyle = '#1B3A5C'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.roundRect(offX - 10, offY - 10, N * cell + 20, N * cell + 20, 20); ctx.fill(); ctx.stroke();
 
-      const progress = contour.filter(c => c.carved).length / contour.length;
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const t = tiles[r][c];
+          if (t.hintGlow > 0) t.hintGlow = Math.max(0, t.hintGlow - dt);
+          // Smooth rotation interpolation (shortest wrap)
+          const targetAng = t.rot * (Math.PI / 2);
+          let diff = targetAng - t.visualAng;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          t.visualAng += diff * Math.min(1, dt * 18);
 
-      ctx.save(); ctx.translate(440, 235);
-      if (done) { ctx.fillStyle = 'rgba(255, 230, 128, 0.35)'; ctx.beginPath(); ctx.arc(0, 0, 130 + Math.sin(tNow * 6) * 8, 0, Math.PI * 2); ctx.fill(); }
-      ctx.fillStyle = '#A8F1FF'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 4;
-      if (chosenSculpt.shape === 'penguin') { ctx.beginPath(); ctx.ellipse(0, 12, 68, 86, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-      else if (chosenSculpt.shape === 'guitar') { ctx.beginPath(); ctx.roundRect(-16, -98, 32, 90, 10); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 35, 68, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-      else {
-        ctx.beginPath(); ctx.moveTo(-65, -75); ctx.lineTo(65, -75); ctx.quadraticCurveTo(55, 25, 0, 40); ctx.quadraticCurveTo(-55, 25, -65, -75); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.roundRect(-14, 38, 28, 52, 6); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.roundRect(-55, 86, 110, 26, 8); ctx.fill(); ctx.stroke();
+          const cx = offX + c * cell + cell / 2, cy = offY + r * cell + cell / 2;
+          const isWet = wetSet.has(`${r},${c}`);
+
+          // Tile plate
+          ctx.fillStyle = t.type === 'X' ? '#36587A' : (isWet ? '#1E5A78' : '#26466B');
+          ctx.strokeStyle = t.hintGlow > 0 ? '#FFD166' : '#132840';
+          ctx.lineWidth = t.hintGlow > 0 ? 4.5 : 2.5;
+          ctx.beginPath(); ctx.roundRect(offX + c * cell + 4, offY + r * cell + 4, cell - 8, cell - 8, 12); ctx.fill(); ctx.stroke();
+
+          if (t.type === 'X') {
+            ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🧊', cx, cy + 9);
+            continue;
+          }
+
+          // Draw pipe arms rotated by visualAng
+          ctx.save();
+          ctx.translate(cx, cy);
+          if (t.type === 'I' || t.type === 'L' || t.type === 'T') ctx.rotate(t.visualAng);
+          const armDirs = PIPE_BASE[t.type];
+          const armLen = cell / 2 - 4;
+
+          // Outer dark casing
+          ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+          armDirs.forEach(d => {
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(PIPE_DC[d] * armLen, PIPE_DR[d] * armLen); ctx.stroke();
+          });
+          // Inner pipe channel (glowing warm turquoise when wet!)
+          ctx.strokeStyle = isWet ? '#4CE0F5' : '#8FAAC4'; ctx.lineWidth = 13;
+          armDirs.forEach(d => {
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(PIPE_DC[d] * armLen, PIPE_DR[d] * armLen); ctx.stroke();
+          });
+          if (isWet) {
+            ctx.strokeStyle = '#E0FBFC'; ctx.lineWidth = 4; ctx.setLineDash([6, 8]); ctx.lineDashOffset = -tNow * 38;
+            armDirs.forEach(d => {
+              ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(PIPE_DC[d] * armLen, PIPE_DR[d] * armLen); ctx.stroke();
+            });
+            ctx.setLineDash([]);
+          }
+          // Center hub
+          ctx.fillStyle = isWet ? '#4CE0F5' : '#A9C2DA'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 0, t.type === 'S' || t.type === 'P' ? 24 : 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+
+          if (t.type === 'S') {
+            ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔥', cx, cy + 9);
+          } else if (t.type === 'P') {
+            ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(isWet ? '🐧' : '🥶', cx, cy + 9);
+          } else if (t.locked && (t.type === 'I' || t.type === 'L' || t.type === 'T')) {
+            ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔒', cx + 22, cy - 18);
+          }
+        }
       }
-      ctx.font = 'bold 46px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(chosenSculpt.icon, 0, 8); ctx.restore();
 
-      if (progress < 1) {
-        ctx.save(); ctx.globalAlpha = Math.max(0.14, 1 - progress * 0.88);
-        ctx.fillStyle = '#CBEFFC'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.roundRect(315, 110, 250, 248, 22); ctx.fill(); ctx.stroke(); ctx.restore();
-      }
-
-      // Contour guide ring & glow nodes
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255, 224, 102, 0.55)'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]);
-      ctx.beginPath(); ctx.ellipse(440, 235, 105, 108, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-
-      contour.forEach((pt, i) => {
-        if (pt.carved) return;
-        const pulse = 1 + Math.sin(tNow * 6 + i * 0.5) * 0.16;
-        ctx.save(); ctx.translate(pt.x, pt.y); ctx.scale(pulse, pulse);
-        ctx.fillStyle = '#FFD166'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.restore();
-      });
-
-      G.CanvasArt.drawAstronaut(ctx, pilot.id, 130, 360, { t: tNow, scale: 1.0, facing: 1, cheer: done });
-      G.CanvasArt.drawAstronaut(ctx, copilot.id, 750, 360, { t: tNow, scale: 0.96, facing: -1, cheer: done });
-      G.CanvasArt.drawFrostPenguin(ctx, 240, 368, tNow, done, 0);
-      G.CanvasArt.drawFrostPenguin(ctx, 640, 368, tNow, done, 1);
+      G.CanvasArt.drawAstronaut(ctx, pilot.id, 96, 392, { t: tNow, scale: 0.9, facing: 1, cheer: done });
+      G.CanvasArt.drawAstronaut(ctx, copilot.id, 784, 392, { t: tNow, scale: 0.88, facing: -1, cheer: done });
+      G.CanvasArt.drawFrostPenguin(ctx, 180, 412, tNow, done, 0);
+      G.CanvasArt.drawFrostPenguin(ctx, 700, 412, tNow, done, 1);
 
       G.CanvasArt.updateAndDrawParticles(ctx, particles, dt);
       rafId = requestAnimationFrame(loop);

@@ -34,7 +34,7 @@ G.Screens.title = function (root) {
         </div>
         <div class="slot-stats">
           <span class="mini-pill">⭐ ${slot.bolts}</span>
-          <span class="mini-pill">💎 ${G.countBeacons(slot)}/9</span>
+          <span class="mini-pill">💎 ${G.countBeacons(slot)}/${G.BEACON_KEYS.length}</span>
           <span class="mini-pill">💾 Auto-Save</span>
         </div>
         <button type="button" class="btn ${btnClass} slot-play-btn" data-play-slot="${pilotId}" id="play-slot-${pilotId}">
@@ -65,7 +65,7 @@ G.Screens.title = function (root) {
         </div>
         <div class="slot-stats">
           <span class="mini-pill">⭐ ${slot.bolts}</span>
-          <span class="mini-pill">💎 ${G.countBeacons(slot)}/9</span>
+          <span class="mini-pill">💎 ${G.countBeacons(slot)}/${G.BEACON_KEYS.length}</span>
           <span class="mini-pill">💾 Auto-Save</span>
         </div>
         <button type="button" class="btn btn-go slot-play-btn" data-play-slot="coop" id="play-slot-coop">
@@ -79,9 +79,9 @@ G.Screens.title = function (root) {
     <main class="screen-shell title-screen storybook-bg">
       <div class="title-stars" aria-hidden="true"></div>
       <header class="title-header">
-        <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure — Earth to Oort Cloud!</div>
-        <h1 class="title-h1">Build Your Rocket &amp; Explore All 10 Worlds!</h1>
-        <p class="title-sub">Pick Bear Solo, Rory Solo, or Cooperative Pass-and-Play — every slot auto-saves!</p>
+        <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure — Sun to Oort Cloud!</div>
+        <h1 class="title-h1">Build Your Rocket &amp; Explore All 12 Beacons!</h1>
+        <p class="title-sub">Pick Bear Solo, Rory Solo, Co-op Pass-and-Play — or jump in as a Guest Pilot!</p>
       </header>
 
       <section class="slot-grid slot-grid-3" aria-label="Choose your game mode and auto-save slot">
@@ -91,16 +91,20 @@ G.Screens.title = function (root) {
       </section>
 
       <footer class="title-footer">
+        <button type="button" class="btn btn-sky" data-play-slot="guest" id="play-slot-guest" style="font-size:0.9rem; padding:7px 14px;">
+          🧑‍🚀 Guest Pilot (No Save)
+        </button>
         <button type="button" class="btn btn-soft" id="title-sound-btn">
           ${G.store.muted ? '🔇 Sound: Off' : '🔊 Sound: On'}
         </button>
         <button type="button" class="btn btn-soft" id="title-hand-btn">
-          🤚 Flight Buttons: ${G.store.handedness === 'left' ? 'Left Hand' : 'Right Hand'}
+          🤚 Flight: ${G.store.handedness === 'left' ? 'Left Hand' : 'Right Hand'}
         </button>
         <button type="button" class="btn btn-soft" id="open-saves-btn">
           💾 Auto-Save Slots
         </button>
       </footer>
+      <p class="title-credit">Game Concept by John "Bear" Thompson</p>
     </main>
   `;
 

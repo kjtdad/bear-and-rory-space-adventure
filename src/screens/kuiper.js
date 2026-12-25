@@ -77,14 +77,15 @@ G.Screens.kuiper = function (root) {
   ];
   const chosenConst = constellations[G.pickVariant('kuiper_const', constellations.length)];
 
-  // ---- 3 RANDOM 12-CARD (6-PAIR) MEMORY DECKS ----
+  // ---- 3 RANDOM 16-CARD (8-PAIR) MEMORY CHAMPIONSHIP DECKS ----
   const memoryDecks = [
     {
       name: 'Dwarf Worlds Deck',
       pairs: [
-        { id: 'a', e: '💜', l: 'Pluto' }, { id: 'b', e: '❄️', l: 'Eris' },
-        { id: 'c', e: '☄️', l: 'Comet' }, { id: 'd', e: '🚀', l: 'Ship' },
-        { id: 'e', e: '🪐', l: 'Rings' }, { id: 'f', e: '🌌', l: 'Galaxy' }
+        { id: 'a', e: '💜', l: 'Pluto' },  { id: 'b', e: '❄️', l: 'Eris' },
+        { id: 'c', e: '☄️', l: 'Comet' },  { id: 'd', e: '🚀', l: 'Ship' },
+        { id: 'e', e: '🪐', l: 'Rings' },  { id: 'f', e: '🌌', l: 'Galaxy' },
+        { id: 'g', e: '☀️', l: 'Sun' },    { id: 'h', e: '🌙', l: 'Moon' }
       ]
     },
     {
@@ -92,7 +93,8 @@ G.Screens.kuiper = function (root) {
       pairs: [
         { id: 'a', e: '🎸', l: 'Guitar' }, { id: 'b', e: '🎵', l: 'Melody' },
         { id: 'c', e: '🎨', l: 'Paint' },  { id: 'd', e: '🥁', l: 'Drums' },
-        { id: 'e', e: '🎺', l: 'Horn' },   { id: 'f', e: '🎤', l: 'Singer' }
+        { id: 'e', e: '🎺', l: 'Horn' },   { id: 'f', e: '🎤', l: 'Singer' },
+        { id: 'g', e: '🎹', l: 'Piano' },  { id: 'h', e: '🎧', l: 'Beats' }
       ]
     },
     {
@@ -100,7 +102,8 @@ G.Screens.kuiper = function (root) {
       pairs: [
         { id: 'a', e: '⚽', l: 'Soccer' }, { id: 'b', e: '🏆', l: 'Trophy' },
         { id: 'c', e: '🥅', l: 'Goal' },   { id: 'd', e: '⭐', l: '#19' },
-        { id: 'e', e: '👟', l: 'Cleats' }, { id: 'f', e: '📣', l: 'Cheer' }
+        { id: 'e', e: '👟', l: 'Cleats' }, { id: 'f', e: '📣', l: 'Cheer' },
+        { id: 'g', e: '🏅', l: 'Medal' },  { id: 'h', e: '🧤', l: 'Gloves' }
       ]
     }
   ];
@@ -421,19 +424,23 @@ G.Screens.kuiper = function (root) {
     rafId = requestAnimationFrame(loop);
   }
 
-  // ---- PUZZLE 2: 12-CARD (6-PAIR) FLASH MEMORY MATCH ----
+  // ---- PUZZLE 2: 2-ROUND FLASH MEMORY CHAMPIONSHIP (12-CARD -> 16-CARD!) ----
+  let memRound = 1;
   function startMemoryMatch() {
     cleanup();
-    // Duplicate & shuffle 6 pairs (12 cards)
-    const cards = [...chosenDeck.pairs, ...chosenDeck.pairs]
+    const pairCount = memRound === 1 ? 6 : 8;
+    const activePairs = chosenDeck.pairs.slice(0, pairCount);
+    const cards = [...activePairs, ...activePairs]
       .map((item, idx) => ({ ...item, uid: idx, flipped: false, matched: false }))
       .sort(() => Math.random() - 0.5);
 
     let openCards = [];
-    let busy = true; // locked during 2.5s opening peek
+    let busy = true;
     let peeking = true;
     let combo = 0;
-    let msg = `👀 FLASH PEEK! Memorize all 12 ${chosenDeck.name} cards before they flip!`;
+    let msg = memRound === 1
+      ? `👀 ROUND 1 PEEK! Memorize all 12 ${chosenDeck.name} cards before they flip!`
+      : `🏆 CHAMPIONSHIP ROUND 2!! Memorize all 16 ${chosenDeck.name} cards!`;
     let needsHelpClass = false;
 
     const failTracker = G.createFailTracker({
@@ -447,27 +454,31 @@ G.Screens.kuiper = function (root) {
 
     function renderMem() {
       const matchedPairs = cards.filter(c => c.matched).length / 2;
+      const gridClass = memRound === 1 ? 'memory-grid' : 'memory-grid-16';
+      const iconSz = memRound === 1 ? '1.85rem' : '1.5rem';
+      const lblSz = memRound === 1 ? '0.8rem' : '0.72rem';
+
       root.innerHTML = `
         <div class="screen-shell kuiper-bg storybook-bg">
-          ${G.renderTopBar('Kuiper — 12-Card Memory', { showMap: true })}
+          ${G.renderTopBar(`Kuiper — Memory Round ${memRound}/2`, { showMap: true })}
           <main class="planet-body">
             <section class="puzzle-card">
               <div class="puzzle-header">
-                <h1 style="font-size:1.22rem; font-weight:900;">🃏 ${chosenDeck.name} (${matchedPairs} / 6 Pairs)</h1>
+                <h1 style="font-size:1.2rem; font-weight:900;">🃏 Round ${memRound}/2: ${chosenDeck.name} (${matchedPairs}/${pairCount} Pairs)</h1>
                 <div class="step-pills">
                   <span class="step-pill done">✓ 1. Tracer</span>
-                  <span class="step-pill active">${peeking ? '👀 PEEK!' : (combo >= 2 ? `🔥 Combo x${combo}!` : '2. 🃏 Match 6 Pairs')}</span>
+                  <span class="step-pill active">${peeking ? '👀 PEEK!' : (combo >= 2 ? `🔥 Combo x${combo}!` : `🃏 ${pairCount * 2}-Card Grid`)}</span>
                 </div>
               </div>
 
-              <div class="memory-grid" role="group" aria-label="12-card space memory grid">
+              <div class="${gridClass}" role="group" aria-label="${pairCount * 2}-card space memory grid">
                 ${cards.map(c => {
                   const showFace = peeking || c.flipped || c.matched;
                   return `
                     <button type="button" class="memory-card ${showFace ? 'flipped' : ''} ${c.matched ? 'matched' : ''}" data-uid="${c.uid}">
                       ${showFace
-                        ? `<span style="font-size:1.85rem; line-height:1.1;">${c.e}</span><span style="font-size:0.8rem; font-weight:900;">${c.l}</span>`
-                        : `<span style="font-size:1.65rem; line-height:1.1;">❄️</span><span style="font-size:0.72rem; font-weight:800; opacity:0.82;">TAP!</span>`
+                        ? `<span style="font-size:${iconSz}; line-height:1.05;">${c.e}</span><span style="font-size:${lblSz}; font-weight:900;">${c.l}</span>`
+                        : `<span style="font-size:${iconSz}; line-height:1.05;">❄️</span><span style="font-size:0.68rem; font-weight:800; opacity:0.82;">TAP!</span>`
                       }
                     </button>
                   `;
@@ -506,7 +517,7 @@ G.Screens.kuiper = function (root) {
           busy = false;
           msg = 'Flash Peek finished! Now tap two matching cards!';
           renderMem();
-        }, 1650);
+        }, 1700);
       });
 
       root.querySelectorAll('[data-uid]').forEach(btn => {
@@ -536,7 +547,13 @@ G.Screens.kuiper = function (root) {
               renderMem();
               if (cards.every(c => c.matched)) {
                 G.Audio.fanfare();
-                safeTimeout(() => completeKuiper(), 850);
+                if (memRound === 1) {
+                  msg = 'ROUND 1 CLEARED!! Leveling up to the 16-CARD CHAMPIONSHIP GRID!!';
+                  renderMem();
+                  safeTimeout(() => { memRound = 2; startMemoryMatch(); }, 1150);
+                } else {
+                  safeTimeout(() => completeKuiper(), 850);
+                }
               }
             } else {
               combo = 0;
@@ -558,13 +575,12 @@ G.Screens.kuiper = function (root) {
     }
 
     renderMem();
-    // 2.5-second opening Flash Peek!
     safeTimeout(() => {
       peeking = false;
       busy = false;
-      msg = 'Go!! Tap two frozen cards to match all 6 pairs!';
+      msg = `Go!! Match all ${pairCount} pairs!`;
       renderMem();
-    }, 2500);
+    }, memRound === 1 ? 2500 : 3000);
   }
 
   function completeKuiper() {
