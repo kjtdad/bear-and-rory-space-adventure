@@ -1562,6 +1562,51 @@ dialog::backdrop {
 .copilot-avatar-btn.guest {
   background: #D8F7F0;
 }
+.btn-jack {
+  background: #2D8A56;
+  color: #FFFDF8;
+}
+.pilot-chip.jack {
+  background: #D7F5E3;
+  color: #154D2E;
+}
+.copilot-avatar-btn.jack {
+  background: #D7F5E3;
+}
+.slot-card.jack {
+  background: linear-gradient(180deg, #F4FFF7 0%, #D9F5E3 100%);
+}
+.slot-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1120px;
+  gap: 12px;
+  align-items: stretch;
+}
+.slot-grid-4 .slot-card { padding: 14px 12px; gap: 8px; }
+.slot-grid-4 .slot-top { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.slot-grid-4 .slot-portraits { justify-content: center; }
+.slot-grid-4 .slot-title { font-size: 1.06rem; white-space: nowrap; }
+.slot-grid-4 .slot-role { font-size: 0.78rem; }
+.slot-grid-4 .slot-copilot-note { font-size: 0.78rem; padding: 5px 8px; justify-content: center; text-align: center; }
+.slot-grid-4 .slot-stats { justify-content: center; }
+.slot-grid-4 .slot-play-btn { margin-top: auto; font-size: 0.9rem; padding: 8px 10px; }
+@media (max-width: 860px) {
+  .slot-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .slot-grid-4 .slot-card { padding: 9px 10px; gap: 5px; border-radius: 18px; }
+  .slot-grid-4 .slot-top { flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+  .slot-grid-4 .slot-portraits svg { width: 48px; height: 48px; }
+  .slot-grid-4 .slot-title { font-size: 0.92rem; }
+  .slot-grid-4 .slot-role { font-size: 0.7rem; }
+  .slot-grid-4 .slot-copilot-note { display: none; }
+  .slot-grid-4 .slot-stats { justify-content: center; gap: 4px; }
+  .slot-grid-4 .mini-pill { font-size: 0.68rem; padding: 2px 6px; }
+  .slot-grid-4 .slot-play-btn { font-size: 0.8rem; padding: 6px 8px; }
+}
+@media (max-height: 500px) {
+  .slot-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .slot-grid-4 .slot-card { padding: 7px 8px; gap: 4px; }
+  .slot-grid-4 .slot-copilot-note { display: none; }
+}
 .title-credit {
   position: relative;
   z-index: 2;

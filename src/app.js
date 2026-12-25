@@ -254,10 +254,12 @@ G.openManageSavesDialog = function () {
   function renderSaves() {
     const b = G.store.slots.bear;
     const r = G.store.slots.rory;
+    const j = G.store.slots.jack;
     const c = G.store.slots.coop;
     const rows = [
       { id: 'bear', label: '🟡 Bear’s Solo Save', bg: 'var(--bear-light)', slot: b, resetText: 'Reset Bear' },
       { id: 'rory', label: '🔴 Rory’s Solo Save', bg: 'var(--rory-light)', slot: r, resetText: 'Reset Rory' },
+      { id: 'jack', label: '🐶 Jack’s Solo Save', bg: '#E3F8EC', slot: j, resetText: 'Reset Jack' },
       { id: 'coop', label: '🤝 Cooperative Mode Save', bg: '#E5F7EE', slot: c, resetText: 'Reset Co-op' }
     ];
 
@@ -270,7 +272,7 @@ G.openManageSavesDialog = function () {
           </form>
         </div>
         <p style="color:var(--ink-soft); font-weight:700; font-size:0.9rem;">
-          All 3 slots auto-save automatically after every part swap, bolt pickup, and mission!
+          All 4 slots auto-save automatically after every part swap, bolt pickup, and mission!
         </p>
         <div style="display:flex; flex-direction:column; gap:10px;">
           ${rows.map(item => `

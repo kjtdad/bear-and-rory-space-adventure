@@ -8,20 +8,21 @@ G.Screens = G.Screens || {};
 G.Screens.title = function (root) {
   const bearSlot = G.store.slots.bear;
   const rorySlot = G.store.slots.rory;
+  const jackSlot = G.store.slots.jack;
   const coopSlot = G.store.slots.coop;
 
   function soloCardHTML(pilotId, slot) {
     const p = G.PILOTS[pilotId];
     const copilot = G.PILOTS[p.copilotId];
     const isStarted = Object.values(slot.completed).some(Boolean);
-    const btnClass = pilotId === 'bear' ? 'btn-bear' : 'btn-rory';
+    const btnClass = pilotId === 'bear' ? 'btn-bear' : (pilotId === 'jack' ? 'btn-jack' : 'btn-rory');
 
     return `
       <article class="slot-card ${pilotId}">
         <div class="slot-top">
           <div class="slot-portraits">
-            ${G.Art.astronautSVG(pilotId, { size: 74, mood: 'happy' })}
-            ${G.Art.rocketSVG(slot.rocket, { size: 46, flames: false })}
+            ${G.Art.astronautSVG(pilotId, { size: 64, mood: 'happy' })}
+            ${G.Art.rocketSVG(slot.rocket, { size: 42, flames: false })}
           </div>
           <div>
             <h2 class="slot-title">${p.name} Solo</h2>
@@ -29,7 +30,7 @@ G.Screens.title = function (root) {
           </div>
         </div>
         <div class="slot-copilot-note">
-          ${G.Art.astronautSVG(copilot.id, { size: 24, mood: 'cheer' })}
+          ${G.Art.astronautSVG(copilot.id, { size: 22, mood: 'cheer' })}
           <span>Copilot: <strong>${copilot.name}</strong></span>
         </div>
         <div class="slot-stats">
@@ -52,8 +53,8 @@ G.Screens.title = function (root) {
       <article class="slot-card coop">
         <div class="slot-top">
           <div class="slot-portraits">
-            ${G.Art.astronautSVG('bear', { size: 62, mood: 'cheer' })}
-            ${G.Art.astronautSVG('rory', { size: 62, mood: 'cheer' })}
+            ${G.Art.astronautSVG('bear', { size: 54, mood: 'cheer' })}
+            ${G.Art.astronautSVG('rory', { size: 54, mood: 'cheer' })}
           </div>
           <div>
             <h2 class="slot-title">🤝 Co-op Mode</h2>
@@ -81,12 +82,13 @@ G.Screens.title = function (root) {
       <header class="title-header">
         <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure — Sun to Oort Cloud!</div>
         <h1 class="title-h1">Build Your Rocket &amp; Explore All 12 Beacons!</h1>
-        <p class="title-sub">Pick Bear Solo, Rory Solo, Co-op Pass-and-Play — or jump in as a Guest Pilot!</p>
+        <p class="title-sub">Pick Bear, Rory, Jack the Astro-Pup, Co-op Pass-and-Play — or jump in as a Guest Pilot!</p>
       </header>
 
-      <section class="slot-grid slot-grid-3" aria-label="Choose your game mode and auto-save slot">
+      <section class="slot-grid slot-grid-4" aria-label="Choose your game mode and auto-save slot">
         ${soloCardHTML('bear', bearSlot)}
         ${soloCardHTML('rory', rorySlot)}
+        ${soloCardHTML('jack', jackSlot)}
         ${coopCardHTML(coopSlot)}
       </section>
 

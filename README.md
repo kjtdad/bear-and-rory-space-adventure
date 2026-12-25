@@ -5,7 +5,7 @@ A zero-scroll, tablet- and phone-friendly browser game built for **Bear (9)** an
 **Play Live:** https://kjtdad.github.io/bear-and-rory-space-adventure/
 
 ## What's Inside (21 Stops, 12 Beacons, 3-Sector Map!)
-- **3 Auto-Save Slots + Guest Pilot**: Independent `localStorage` auto-saving slots for **Bear Solo** (Yellow suit, Music & Art), **Rory Solo** (Barça Red & Blue `#19` suit, Soccer & Reading), and **🤝 Co-op Mode** (randomly draws who pilots first and swaps Captain/Copilot every mission!), plus a **🧑‍🚀 Guest Pilot** option with no save profile.
+- **4 Auto-Save Slots + Guest Pilot**: Independent `localStorage` auto-saving slots for **Bear Solo** (Yellow suit, Music & Art), **Rory Solo** (Barça Red & Blue `#19` suit, Soccer & Reading), **🐶 Jack Solo** (custom curly-haired Astro-Pup in a forest-green plaid space suit!), and **🤝 Co-op Mode** (randomly draws who pilots first and swaps Captain/Copilot every mission!), plus a **🧑‍🚀 Guest Pilot** option with no save profile.
 - **Sun-to-Oort Progression with Earth Gravity-Assist Slingshot**:
   - **Sector 1:** Earth Hangar → Training Flight → **Moon Training** (awakens Ancient Solar-Warp Portal!) → **☀️ The Sun** → Solar Flare Dodge → **🪨 Mercury**
   - **Sector 2:** Cloud-Ring Surf → **☁️ Venus** → **🌍 Earth Gravity-Assist Slingshot** (whip past Earth's cheering Hangar straight to Mars!) → **🔴 Mars** → **☄️ Asteroid Belt** → **🧊 Europa** → Comets → Saturn

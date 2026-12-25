@@ -59,6 +59,21 @@ G.CanvasArt = {
     ctx.ellipse(0, 44 - bob * 0.7, 24, 6.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // Wagging curly tail for Jack!
+    if (p.isDog) {
+      ctx.save();
+      ctx.translate(-18, 18);
+      ctx.rotate(Math.sin(t * (cheer ? 18 : 9)) * 0.35);
+      ctx.fillStyle = '#7B6051';
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(-9, -4, 9, 4.5, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Backpack
     ctx.fillStyle = p.suitTrim;
     ctx.strokeStyle = '#2B241D';
@@ -106,6 +121,18 @@ G.CanvasArt = {
       ctx.fillStyle = '#0B4F9C';
       ctx.fillRect(-11, -6, 6, 28);
       ctx.fillRect(5, -6, 6, 28);
+    } else if (pilotId === 'jack') {
+      ctx.fillStyle = '#C62828';
+      ctx.fillRect(-17, 6, 34, 9);
+      ctx.strokeStyle = '#184E31';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-8, 6); ctx.lineTo(-8, 15);
+      ctx.moveTo(0, 6); ctx.lineTo(0, 15);
+      ctx.moveTo(8, 6); ctx.lineTo(8, 15);
+      ctx.stroke();
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 3;
     } else {
       ctx.strokeStyle = '#FFF0A6';
       ctx.lineWidth = 4;
@@ -140,6 +167,25 @@ G.CanvasArt = {
       ctx.font = 'bold 9px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('♪', 0, 7);
+    } else if (pilotId === 'jack') {
+      ctx.fillStyle = '#FFFDF5';
+      ctx.strokeStyle = '#C62828';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 4, 7.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#2D8A56';
+      ctx.beginPath();
+      ctx.ellipse(0, 5.5, 3, 2.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-2.7, 2.2, 1.1, 0, Math.PI * 2);
+      ctx.arc(0, 1.3, 1.1, 0, Math.PI * 2);
+      ctx.arc(2.7, 2.2, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 3;
     } else {
       ctx.fillStyle = '#0B4F9C';
       ctx.strokeStyle = '#F4C430';
@@ -224,59 +270,122 @@ G.CanvasArt = {
     ctx.fill();
     ctx.stroke();
 
-    // Face
-    ctx.fillStyle = p.skin;
-    ctx.beginPath();
-    ctx.arc(2, -26, 14.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Hair
-    ctx.fillStyle = p.hair;
-    ctx.beginPath();
-    ctx.arc(1, -31, 14.5, Math.PI * 1.05, Math.PI * 1.98);
-    ctx.fill();
-
-    // Eyes (with natural blinking!)
-    ctx.fillStyle = '#2B241D';
-    if (blink) {
-      ctx.lineWidth = 2.2;
+    if (p.isDog) {
+      // Floppy curly ears
+      ctx.fillStyle = '#5E4639';
       ctx.beginPath();
-      ctx.moveTo(-5, -27); ctx.lineTo(-1, -27);
-      ctx.moveTo(6, -27); ctx.lineTo(10, -27);
-      ctx.stroke();
-    } else {
+      ctx.ellipse(-12, -25, 4.5, 8.5, 0.2, 0, Math.PI * 2);
+      ctx.ellipse(14, -25, 4.5, 8.5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Curly mocha head + crown curls
+      ctx.fillStyle = '#7D6353';
       ctx.beginPath();
-      ctx.arc(-3, -27, 2.3, 0, Math.PI * 2);
-      ctx.arc(8, -27, 2.3, 0, Math.PI * 2);
+      ctx.arc(1, -27, 13.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#6B5142';
+      [[-6, -37, 5], [1, -39, 5.5], [8, -37, 5]].forEach(([cx, cy, r]) => {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#A89485';
+      [[-2, -38, 3], [5, -37, 3]].forEach(([cx, cy, r]) => {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      });
+      // Creamy-taupe snout & beard
+      ctx.fillStyle = '#DDD0C3';
+      ctx.beginPath();
+      ctx.ellipse(1.5, -22, 10, 7.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Button eyes
+      ctx.fillStyle = '#231A15';
+      if (blink) {
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-6, -29); ctx.lineTo(-2, -29);
+        ctx.moveTo(5, -29); ctx.lineTo(9, -29);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(-4, -29, 2.2, 0, Math.PI * 2);
+        ctx.arc(7, -29, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFF';
+        ctx.beginPath();
+        ctx.arc(-3.3, -29.8, 0.85, 0, Math.PI * 2);
+        ctx.arc(7.7, -29.8, 0.85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Big shiny chocolate dog nose
+      ctx.fillStyle = '#4B2721';
+      ctx.beginPath();
+      ctx.ellipse(1.5, -24.5, 4.3, 3.1, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#FFF';
       ctx.beginPath();
-      ctx.arc(-2.3, -27.8, 0.9, 0, Math.PI * 2);
-      ctx.arc(8.7, -27.8, 0.9, 0, Math.PI * 2);
+      ctx.arc(0.2, -25.4, 0.9, 0, Math.PI * 2);
       ctx.fill();
-    }
-
-    // Rosy cheeks
-    ctx.fillStyle = 'rgba(242, 140, 140, 0.55)';
-    ctx.beginPath();
-    ctx.ellipse(-7, -23, 3, 1.8, 0, 0, Math.PI * 2);
-    ctx.ellipse(11, -23, 3, 1.8, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Mouth
-    ctx.strokeStyle = '#472B1C';
-    ctx.lineWidth = 2.2;
-    if (cheer) {
-      ctx.fillStyle = '#D94E4E';
+      // Happy doggy tongue
+      ctx.fillStyle = '#F2798F';
+      ctx.strokeStyle = '#3B231A';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(2.5, -21, 4.5, 0, Math.PI);
-      ctx.closePath();
+      ctx.arc(1.5, -19.5, cheer ? 3.5 : 2.3, 0, Math.PI);
       ctx.fill();
       ctx.stroke();
     } else {
+      // Face
+      ctx.fillStyle = p.skin;
       ctx.beginPath();
-      ctx.arc(2.5, -22, 4.5, 0.15, Math.PI - 0.15);
-      ctx.stroke();
+      ctx.arc(2, -26, 14.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = p.hair;
+      ctx.beginPath();
+      ctx.arc(1, -31, 14.5, Math.PI * 1.05, Math.PI * 1.98);
+      ctx.fill();
+
+      // Eyes (with natural blinking!)
+      ctx.fillStyle = '#2B241D';
+      if (blink) {
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-5, -27); ctx.lineTo(-1, -27);
+        ctx.moveTo(6, -27); ctx.lineTo(10, -27);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(-3, -27, 2.3, 0, Math.PI * 2);
+        ctx.arc(8, -27, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFF';
+        ctx.beginPath();
+        ctx.arc(-2.3, -27.8, 0.9, 0, Math.PI * 2);
+        ctx.arc(8.7, -27.8, 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Rosy cheeks
+      ctx.fillStyle = 'rgba(242, 140, 140, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(-7, -23, 3, 1.8, 0, 0, Math.PI * 2);
+      ctx.ellipse(11, -23, 3, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mouth
+      ctx.strokeStyle = '#472B1C';
+      ctx.lineWidth = 2.2;
+      if (cheer) {
+        ctx.fillStyle = '#D94E4E';
+        ctx.beginPath();
+        ctx.arc(2.5, -21, 4.5, 0, Math.PI);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(2.5, -22, 4.5, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+      }
     }
 
     // Visor Shine

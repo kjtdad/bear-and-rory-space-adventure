@@ -1575,6 +1575,51 @@ dialog::backdrop {
 .copilot-avatar-btn.guest {
   background: #D8F7F0;
 }
+.btn-jack {
+  background: #2D8A56;
+  color: #FFFDF8;
+}
+.pilot-chip.jack {
+  background: #D7F5E3;
+  color: #154D2E;
+}
+.copilot-avatar-btn.jack {
+  background: #D7F5E3;
+}
+.slot-card.jack {
+  background: linear-gradient(180deg, #F4FFF7 0%, #D9F5E3 100%);
+}
+.slot-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1120px;
+  gap: 12px;
+  align-items: stretch;
+}
+.slot-grid-4 .slot-card { padding: 14px 12px; gap: 8px; }
+.slot-grid-4 .slot-top { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.slot-grid-4 .slot-portraits { justify-content: center; }
+.slot-grid-4 .slot-title { font-size: 1.06rem; white-space: nowrap; }
+.slot-grid-4 .slot-role { font-size: 0.78rem; }
+.slot-grid-4 .slot-copilot-note { font-size: 0.78rem; padding: 5px 8px; justify-content: center; text-align: center; }
+.slot-grid-4 .slot-stats { justify-content: center; }
+.slot-grid-4 .slot-play-btn { margin-top: auto; font-size: 0.9rem; padding: 8px 10px; }
+@media (max-width: 860px) {
+  .slot-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .slot-grid-4 .slot-card { padding: 9px 10px; gap: 5px; border-radius: 18px; }
+  .slot-grid-4 .slot-top { flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+  .slot-grid-4 .slot-portraits svg { width: 48px; height: 48px; }
+  .slot-grid-4 .slot-title { font-size: 0.92rem; }
+  .slot-grid-4 .slot-role { font-size: 0.7rem; }
+  .slot-grid-4 .slot-copilot-note { display: none; }
+  .slot-grid-4 .slot-stats { justify-content: center; gap: 4px; }
+  .slot-grid-4 .mini-pill { font-size: 0.68rem; padding: 2px 6px; }
+  .slot-grid-4 .slot-play-btn { font-size: 0.8rem; padding: 6px 8px; }
+}
+@media (max-height: 500px) {
+  .slot-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .slot-grid-4 .slot-card { padding: 7px 8px; gap: 4px; }
+  .slot-grid-4 .slot-copilot-note { display: none; }
+}
 .title-credit {
   position: relative;
   z-index: 2;
@@ -1820,6 +1865,78 @@ G.PILOTS = {
       oortHint: "Pull back on the Baby Comet to slingshot around the Gravity Stars!"
     }
   },
+  jack: {
+    id: 'jack',
+    name: 'Jack',
+    isDog: true,
+    copilotId: 'bear',
+    suitPrimary: '#2D8A56',
+    suitSecondary: '#C9F2D9',
+    suitTrim: '#C62828',
+    accent: '#1F6B40',
+    helmetGlow: '#A5F0C5',
+    skin: '#8F7564',
+    hair: '#6B5142',
+    snout: '#DCD0C4',
+    nose: '#4B2822',
+    badgeIcon: '🐶🐾',
+    tagline: 'Good Boy Astro-Pup',
+    missionNote: 'Sniffing out treats & lighting Space Beacons from the Sun to the Oort Cloud!',
+    defaultRocketName: "Jack's Bark Cruiser",
+    rocketNameChoices: [
+      "Jack's Bark Cruiser",
+      'Good Boy Express',
+      'Astro-Pup Rocket',
+      'Super Sniffer 1',
+      'Cosmic Bone Ship'
+    ],
+    defaultPaint: 'emerald-pup',
+    defaultSticker: 'paw',
+    copilotLines: {
+      hangarWelcome: "Woof! Hey Captain Jack! Tap any rocket part to snap it on, good boy!",
+      hangarPart: [
+        "Arf! Whoa Jack, that looks paws-itively fast!",
+        "Good boy, Jack! Let's sniff out some Space Beacons!",
+        "Tail-wagging upgrade, Captain Jack!",
+        "Woof woof! Best Astro-Pup rocket in the galaxy!"
+      ],
+      hangarLaunch: "Flip all 3 switches, Captain Jack! Ready for bark-off!",
+      mapIntro: "Tap any glowing planet or flight route to blast off, Jack!",
+      flight1Start: "Training flight, Jack! Slide to steer & boop that Photobomb UFO!",
+      flight1Win: "Good boy, Jack! That UFO got dizzy! Moon Training Ground ahead!",
+      flightMercStart: "Solar Flare Dodge! Weave past golden Sun flares toward Mercury, Jack!",
+      flightMercWin: "Sizzling paws, Jack!! Touchdown on speedy Mercury!",
+      flightVenusStart: "Cloud-Ring Surf! Zip through Venus's swirling golden clouds!",
+      flightVenusWin: "Smooth flying, Astro-Pup! Welcome to the cloud-tops of Venus!",
+      flight2Start: "EARTH GRAVITY SLINGSHOT!! Mission Control is cheering for Jack as we whip past Earth toward Mars!",
+      flight2Win: "WHAT A SLINGSHOT, JACK!! Zoomed right past Earth straight to Planet Mars!",
+      beltStart: "Shields Up, Jack! Dodge & weave past the tumbling asteroids!",
+      beltBoss: "It's Captain Clank! Fetch & volley his glowing orb right back UP, Jack!",
+      beltWin: "GOOD BOY!! Asteroid Belt cleared, Captain Jack!!",
+      flight4Start: "Blaster Gallery! Shatter the rainbow Ice Comets & boop Disco-Bot!",
+      flight4Win: "Groovy flying, Jack! Saturn's giant musical rings are right ahead!",
+      flight5Start: "Sideways Gust Slalom! Ears flapping in the wind — weave through the gates!",
+      flight5Win: "Woohoo, Jack! Onward to sideways Uranus and windy Neptune!",
+      flight6Start: "Kuiper Belt Dodge! Weave past giant icy comet tails, Astro-Pup!",
+      flight6Win: "Epic flying, Jack! Look — Pluto's heart is glowing ahead!",
+      flight7Start: "Oort Star-Catcher! Catch golden Wish-Comets with your Star-Net, Jack!",
+      flight7Win: "Magical flying, Good Boy! We reached the edge of the Solar System!",
+      moonHint1: "Perked ears, Jack! Tap 'Hear Again' anytime to replay the tune!",
+      moonHint2: "Drag back on the Moon-Orb to launch a super fetch shot past the goalie!",
+      sunHint: "Memorize the glowing Sunspots before they fade, then curve your Plasma Orb!",
+      mercuryHint: "Hop between shaded craters before the Sunbeam sweeps by!",
+      venusHint: "Sniff out the green and yellow clue dots to crack the secret cloud code!",
+      marsHint1: "Drag the canyon crates out of the way so Rover Beep can roll to the exit!",
+      marsHint2: "Mix paint colors in the bowl, then scrub your brush across the mural!",
+      europaHint1: "Flick the Ice-Orb across the rink to grab the Key Star and score!",
+      europaHint2: "Tap frozen pipes to rotate them and connect warm water to every Penguin spa!",
+      saturnHint: "Slide your glowing turntable paddle to bounce the Star-Orb and smash every brick!",
+      uranusHint: "Swipe in any direction to flip sideways gravity and grab all 3 stars!",
+      neptuneHint: "Rotate the Wind Turbines to curve orbs into the Golden Bell!",
+      kuiperHint: "Drag smoothly around icy meteors, then master the 12 & 16-card Memory Championship!",
+      oortHint: "Pull back on the Baby Comet to bend around the Gravity Stars through every ring!"
+    }
+  },
   guest: {
     id: 'guest',
     name: 'Guest',
@@ -1929,6 +2046,7 @@ G.PARTS = {
   paint: [
     { id: 'sunny-gold', name: 'Sunny Yellow', hex: '#F6BD16', trim: '#2E6FA3', unlockedByDefault: true },
     { id: 'barca-red', name: 'Barça Red & Blue', hex: '#D62839', trim: '#0B4F9C', unlockedByDefault: true },
+    { id: 'emerald-pup', name: 'Jack Plaid Green', hex: '#2D8A56', trim: '#C62828', unlockedByDefault: true },
     { id: 'sky-teal', name: 'Ocean Teal', hex: '#2A9D8F', trim: '#F4A261', unlockedByDefault: true },
     { id: 'cloud-nasa', name: 'Classic White', hex: '#F5F2EA', trim: '#E63946', unlockedByDefault: true },
     { id: 'berry-pop', name: 'Cosmic Berry', hex: '#C84B8A', trim: '#FFD166', cost: 15 },
@@ -1941,6 +2059,7 @@ G.PARTS = {
     { id: 'brush', name: 'Paintbrush', emoji: '🎨', unlockedByDefault: true },
     { id: 'soccer', name: 'Soccer Ball', emoji: '⚽', unlockedByDefault: true },
     { id: 'star19', name: 'Champion #19', emoji: '19', unlockedByDefault: true },
+    { id: 'paw', name: 'Jack Paw', emoji: '🐾', unlockedByDefault: true },
     { id: 'moon-music', name: 'Moon Choir', emoji: '🌙', unlockMission: 'moon' },
     { id: 'sun-flare', name: 'Solar Star', emoji: '☀️', unlockMission: 'sun' },
     { id: 'merc-bolt', name: 'Swift Bolt', emoji: '⚡', unlockMission: 'mercury' },
@@ -2070,6 +2189,7 @@ G.loadStore = function () {
         slots: {
           bear: G.mergeSlot('bear', parsed.slots?.bear),
           rory: G.mergeSlot('rory', parsed.slots?.rory),
+          jack: G.mergeSlot('jack', parsed.slots?.jack),
           coop: G.mergeSlot('coop', parsed.slots?.coop)
         }
       };
@@ -2081,6 +2201,7 @@ G.loadStore = function () {
     slots: {
       bear: G.createDefaultSlot('bear'),
       rory: G.createDefaultSlot('rory'),
+      jack: G.createDefaultSlot('jack'),
       coop: G.createDefaultSlot('coop')
     }
   };
@@ -2328,17 +2449,49 @@ G.Art = {
       : `<path d="M39 48 C39 33 49 26 61 27 C74 28 81 36 81 48 C76 43 68 40 60 40 C51 40 44 43 39 48 Z" fill="${p.hair}"/>
          <path d="M47 29 Q54 21 60 28 Q66 22 72 30" fill="${p.hair}"/>`;
 
+    const isDog = Boolean(p.isDog);
+
     const chestPatch = pilotId === 'bear'
       ? `<circle cx="70" cy="116" r="10" fill="#FFFDF5" stroke="#2D6A9F" stroke-width="2"/>
          <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#2D6A9F">♪</text>`
-      : pilotId === 'guest'
-        ? `<circle cx="70" cy="116" r="10" fill="#FFD166" stroke="#264653" stroke-width="2"/>
-           <text x="70" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#264653">★</text>`
-        : `<rect x="58" y="106" width="24" height="20" rx="6" fill="#0B4F9C" stroke="#F4C430" stroke-width="2"/>
-           <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#F4C430">19</text>`;
+      : pilotId === 'jack'
+        ? `<circle cx="70" cy="116" r="10.5" fill="#FFFDF5" stroke="#C62828" stroke-width="2"/>
+           <ellipse cx="70" cy="118.5" rx="4.2" ry="3.2" fill="#2D8A56"/>
+           <circle cx="65.6" cy="113.8" r="1.7" fill="#2D8A56"/>
+           <circle cx="68.5" cy="112.1" r="1.7" fill="#2D8A56"/>
+           <circle cx="71.6" cy="112.1" r="1.7" fill="#2D8A56"/>
+           <circle cx="74.4" cy="113.8" r="1.7" fill="#2D8A56"/>`
+        : pilotId === 'guest'
+          ? `<circle cx="70" cy="116" r="10" fill="#FFD166" stroke="#264653" stroke-width="2"/>
+             <text x="70" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#264653">★</text>`
+          : `<rect x="58" y="106" width="24" height="20" rx="6" fill="#0B4F9C" stroke="#F4C430" stroke-width="2"/>
+             <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#F4C430">19</text>`;
+
+    const torsoAccentFull = pilotId === 'rory'
+      ? `<rect x="44" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/><rect x="66" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/>`
+      : pilotId === 'jack'
+        ? `<rect x="33" y="114" width="54" height="14" fill="#C62828" opacity="0.92"/>
+           <path d="M44 114 V128 M60 114 V128 M76 114 V128" stroke="#184E31" stroke-width="3.2"/>
+           <path d="M34 121 H86" stroke="#FFD166" stroke-width="1.6" opacity="0.85"/>`
+        : `<path d="M35 128 H85" stroke="#FFF0A6" stroke-width="6"/>`;
+
+    const torsoAccentPortrait = pilotId === 'rory'
+      ? `<rect x="44" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/><rect x="67" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/>`
+      : pilotId === 'jack'
+        ? `<path d="M27 104 Q60 111 93 104" fill="none" stroke="#C62828" stroke-width="9"/>
+           <path d="M28 104 Q60 111 92 104" fill="none" stroke="#184E31" stroke-width="2.5" stroke-dasharray="5 6"/>
+           <path d="M30 104 Q60 111 90 104" fill="none" stroke="#FFD166" stroke-width="1.3" opacity="0.85"/>`
+        : `<path d="M30 105 Q60 112 90 105" fill="none" stroke="#FFF0A6" stroke-width="5"/>`;
+
+    const dogTailSVG = isDog && fullBody ? `
+      <g>
+        <path d="M90 132 Q112 126 114 109 Q116 101 108 103 Q104 114 89 124 Z" fill="#7B6051" stroke="#2B241D" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="111" cy="106" r="4.5" fill="#A99486" stroke="#2B241D" stroke-width="2"/>
+      </g>` : '';
 
     const bodySVG = fullBody ? `
       <g transform="translate(10,0)">
+        ${dogTailSVG}
         <!-- Backpack -->
         <rect x="24" y="96" width="72" height="44" rx="16" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="3"/>
         <!-- Legs & Boots -->
@@ -2348,7 +2501,7 @@ G.Art = {
         <rect x="62" y="152" width="24" height="14" rx="7" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="3"/>
         <!-- Torso -->
         <rect x="32" y="93" width="56" height="50" rx="18" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
-        ${pilotId === 'rory' ? `<rect x="44" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/><rect x="66" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/>` : `<path d="M35 128 H85" stroke="#FFF0A6" stroke-width="6"/>`}
+        ${torsoAccentFull}
         <!-- Belt -->
         <rect x="31" y="128" width="58" height="10" rx="5" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
         <rect x="54" y="126" width="12" height="14" rx="4" fill="#FFD166" stroke="#2B241D" stroke-width="2"/>
@@ -2363,8 +2516,72 @@ G.Art = {
       </g>` : `
       <!-- Shoulders for portrait -->
       <path d="M22 118 C24 93 40 86 60 86 C80 86 96 93 98 118 Z" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
-      ${pilotId === 'rory' ? `<rect x="44" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/><rect x="67" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/>` : `<path d="M30 105 Q60 112 90 105" fill="none" stroke="#FFF0A6" stroke-width="5"/>`}
+      ${torsoAccentPortrait}
       <rect x="42" y="84" width="36" height="10" rx="5" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
+    `;
+
+    const dogMouth = mood === 'cheer'
+      ? `<path d="M53 65 Q56.5 69.5 60 66 Q63.5 69.5 67 65" fill="none" stroke="#3B231A" stroke-width="2.2" stroke-linecap="round"/>
+         <path d="M56 66.5 Q60 76 64 66.5 Z" fill="#F2798F" stroke="#3B231A" stroke-width="1.8" stroke-linejoin="round"/>
+         <path d="M60 67.5 V72.5" stroke="#C94F68" stroke-width="1.3" stroke-linecap="round"/>`
+      : mood === 'amazed'
+        ? `<ellipse cx="60" cy="68.5" rx="4.2" ry="4.8" fill="#D94E4E" stroke="#3B231A" stroke-width="2"/>`
+        : `<path d="M53.5 65.5 Q56.8 69.5 60 66.2 Q63.2 69.5 66.5 65.5" fill="none" stroke="#3B231A" stroke-width="2.2" stroke-linecap="round"/>
+           <path d="M57.5 67.2 Q60 72.5 62.5 67.2 Z" fill="#F2798F" stroke="#3B231A" stroke-width="1.4"/>`;
+
+    const faceContentSVG = isDog ? `
+        <!-- Fluffy Curly Floppy Ears -->
+        <g fill="#5E4639" stroke="#2B241D" stroke-width="2">
+          <path d="M40 46 C33 48 31 59 35 67 C38 71 44 69 45 62 Z"/>
+          <path d="M80 46 C87 48 89 59 85 67 C82 71 76 69 75 62 Z"/>
+        </g>
+        <g fill="#7A6050">
+          <circle cx="36" cy="54" r="4.2"/><circle cx="37" cy="62" r="4"/>
+          <circle cx="84" cy="54" r="4.2"/><circle cx="83" cy="62" r="4"/>
+        </g>
+        <!-- Curly Mocha-Taupe Doodle Head Base -->
+        <circle cx="60" cy="55" r="20.5" fill="#7D6353"/>
+        <!-- Fluffy Curly Crown & Frosted Taupe Curls -->
+        <g fill="#6B5142">
+          <circle cx="48" cy="39" r="7.5"/><circle cx="60" cy="35.5" r="8.2"/><circle cx="72" cy="39" r="7.5"/>
+          <circle cx="42" cy="46" r="6.5"/><circle cx="78" cy="46" r="6.5"/>
+        </g>
+        <g fill="#9E897B" opacity="0.85">
+          <circle cx="53" cy="37" r="4.6"/><circle cx="64" cy="36" r="4.8"/><circle cx="73" cy="41" r="4"/>
+          <circle cx="46" cy="42" r="3.8"/><circle cx="59" cy="41" r="4.2"/>
+        </g>
+        <g fill="#BFAEA0" opacity="0.7">
+          <circle cx="57" cy="35" r="2.6"/><circle cx="67" cy="38" r="2.4"/><circle cx="49" cy="39" r="2.3"/>
+        </g>
+        <!-- Creamy-Taupe Snout, Mustache & Beard -->
+        <ellipse cx="60" cy="63.5" rx="15" ry="11.5" fill="#DDD0C3"/>
+        <circle cx="49" cy="63" r="6.2" fill="#E6DBD0"/>
+        <circle cx="71" cy="63" r="6.2" fill="#E6DBD0"/>
+        <ellipse cx="60" cy="70.5" rx="9.5" ry="5.5" fill="#CFC0B2"/>
+        <!-- Soft Curly Brow Tufts & Eyes -->
+        <circle cx="51" cy="51.5" r="3.3" fill="#231A15"/>
+        <circle cx="69" cy="51.5" r="3.3" fill="#231A15"/>
+        <circle cx="52.1" cy="50.4" r="1.2" fill="#FFF"/>
+        <circle cx="70.1" cy="50.4" r="1.2" fill="#FFF"/>
+        <!-- Big Shiny Chocolate Dog Nose -->
+        <path d="M53.5 57.5 C53.5 54.2 66.5 54.2 66.5 57.5 C66.5 61.5 62.8 64 60 64 C57.2 64 53.5 61.5 53.5 57.5 Z" fill="#4B2721" stroke="#2B1612" stroke-width="1.6"/>
+        <ellipse cx="58.2" cy="56.8" rx="2.6" ry="1.3" fill="#8C584D" opacity="0.8"/>
+        <circle cx="57.2" cy="56.4" r="0.9" fill="#FFF" opacity="0.85"/>
+        <!-- Doggy Smile / Tongue -->
+        ${dogMouth}
+    ` : `
+        <!-- Face -->
+        <circle cx="60" cy="56" r="22" fill="${p.skin}"/>
+        ${hairSVG}
+        <!-- Eyes -->
+        <circle cx="51" cy="54" r="3.4" fill="#2B241D"/>
+        <circle cx="69" cy="54" r="3.4" fill="#2B241D"/>
+        <circle cx="52.2" cy="52.8" r="1.2" fill="#FFF"/>
+        <circle cx="70.2" cy="52.8" r="1.2" fill="#FFF"/>
+        <!-- Rosy Cheeks -->
+        <ellipse cx="44" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
+        <ellipse cx="76" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
+        ${mouth}
     `;
 
     const headTransform = fullBody ? 'transform="translate(10,6)"' : '';
@@ -2379,18 +2596,7 @@ G.Art = {
         <rect x="91" y="45" width="9" height="18" rx="4.5" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="2.5"/>
         <!-- Visor Interior -->
         <circle cx="60" cy="54" r="29" fill="#DCEFF8" stroke="#2B241D" stroke-width="2.5"/>
-        <!-- Face -->
-        <circle cx="60" cy="56" r="22" fill="${p.skin}"/>
-        ${hairSVG}
-        <!-- Eyes -->
-        <circle cx="51" cy="54" r="3.4" fill="#2B241D"/>
-        <circle cx="69" cy="54" r="3.4" fill="#2B241D"/>
-        <circle cx="52.2" cy="52.8" r="1.2" fill="#FFF"/>
-        <circle cx="70.2" cy="52.8" r="1.2" fill="#FFF"/>
-        <!-- Rosy Cheeks -->
-        <ellipse cx="44" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
-        <ellipse cx="76" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
-        ${mouth}
+        ${faceContentSVG}
         <!-- Glass Shine -->
         <path d="M40 36 Q48 28 60 28" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
         <circle cx="36" cy="43" r="2.2" fill="#FFFFFF" opacity="0.72"/>
@@ -2636,6 +2842,21 @@ G.CanvasArt = {
     ctx.ellipse(0, 44 - bob * 0.7, 24, 6.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // Wagging curly tail for Jack!
+    if (p.isDog) {
+      ctx.save();
+      ctx.translate(-18, 18);
+      ctx.rotate(Math.sin(t * (cheer ? 18 : 9)) * 0.35);
+      ctx.fillStyle = '#7B6051';
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(-9, -4, 9, 4.5, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Backpack
     ctx.fillStyle = p.suitTrim;
     ctx.strokeStyle = '#2B241D';
@@ -2683,6 +2904,18 @@ G.CanvasArt = {
       ctx.fillStyle = '#0B4F9C';
       ctx.fillRect(-11, -6, 6, 28);
       ctx.fillRect(5, -6, 6, 28);
+    } else if (pilotId === 'jack') {
+      ctx.fillStyle = '#C62828';
+      ctx.fillRect(-17, 6, 34, 9);
+      ctx.strokeStyle = '#184E31';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-8, 6); ctx.lineTo(-8, 15);
+      ctx.moveTo(0, 6); ctx.lineTo(0, 15);
+      ctx.moveTo(8, 6); ctx.lineTo(8, 15);
+      ctx.stroke();
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 3;
     } else {
       ctx.strokeStyle = '#FFF0A6';
       ctx.lineWidth = 4;
@@ -2717,6 +2950,25 @@ G.CanvasArt = {
       ctx.font = 'bold 9px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('♪', 0, 7);
+    } else if (pilotId === 'jack') {
+      ctx.fillStyle = '#FFFDF5';
+      ctx.strokeStyle = '#C62828';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 4, 7.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#2D8A56';
+      ctx.beginPath();
+      ctx.ellipse(0, 5.5, 3, 2.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-2.7, 2.2, 1.1, 0, Math.PI * 2);
+      ctx.arc(0, 1.3, 1.1, 0, Math.PI * 2);
+      ctx.arc(2.7, 2.2, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 3;
     } else {
       ctx.fillStyle = '#0B4F9C';
       ctx.strokeStyle = '#F4C430';
@@ -2801,59 +3053,122 @@ G.CanvasArt = {
     ctx.fill();
     ctx.stroke();
 
-    // Face
-    ctx.fillStyle = p.skin;
-    ctx.beginPath();
-    ctx.arc(2, -26, 14.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Hair
-    ctx.fillStyle = p.hair;
-    ctx.beginPath();
-    ctx.arc(1, -31, 14.5, Math.PI * 1.05, Math.PI * 1.98);
-    ctx.fill();
-
-    // Eyes (with natural blinking!)
-    ctx.fillStyle = '#2B241D';
-    if (blink) {
-      ctx.lineWidth = 2.2;
+    if (p.isDog) {
+      // Floppy curly ears
+      ctx.fillStyle = '#5E4639';
       ctx.beginPath();
-      ctx.moveTo(-5, -27); ctx.lineTo(-1, -27);
-      ctx.moveTo(6, -27); ctx.lineTo(10, -27);
-      ctx.stroke();
-    } else {
+      ctx.ellipse(-12, -25, 4.5, 8.5, 0.2, 0, Math.PI * 2);
+      ctx.ellipse(14, -25, 4.5, 8.5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Curly mocha head + crown curls
+      ctx.fillStyle = '#7D6353';
       ctx.beginPath();
-      ctx.arc(-3, -27, 2.3, 0, Math.PI * 2);
-      ctx.arc(8, -27, 2.3, 0, Math.PI * 2);
+      ctx.arc(1, -27, 13.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#6B5142';
+      [[-6, -37, 5], [1, -39, 5.5], [8, -37, 5]].forEach(([cx, cy, r]) => {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#A89485';
+      [[-2, -38, 3], [5, -37, 3]].forEach(([cx, cy, r]) => {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      });
+      // Creamy-taupe snout & beard
+      ctx.fillStyle = '#DDD0C3';
+      ctx.beginPath();
+      ctx.ellipse(1.5, -22, 10, 7.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Button eyes
+      ctx.fillStyle = '#231A15';
+      if (blink) {
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-6, -29); ctx.lineTo(-2, -29);
+        ctx.moveTo(5, -29); ctx.lineTo(9, -29);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(-4, -29, 2.2, 0, Math.PI * 2);
+        ctx.arc(7, -29, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFF';
+        ctx.beginPath();
+        ctx.arc(-3.3, -29.8, 0.85, 0, Math.PI * 2);
+        ctx.arc(7.7, -29.8, 0.85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Big shiny chocolate dog nose
+      ctx.fillStyle = '#4B2721';
+      ctx.beginPath();
+      ctx.ellipse(1.5, -24.5, 4.3, 3.1, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#FFF';
       ctx.beginPath();
-      ctx.arc(-2.3, -27.8, 0.9, 0, Math.PI * 2);
-      ctx.arc(8.7, -27.8, 0.9, 0, Math.PI * 2);
+      ctx.arc(0.2, -25.4, 0.9, 0, Math.PI * 2);
       ctx.fill();
-    }
-
-    // Rosy cheeks
-    ctx.fillStyle = 'rgba(242, 140, 140, 0.55)';
-    ctx.beginPath();
-    ctx.ellipse(-7, -23, 3, 1.8, 0, 0, Math.PI * 2);
-    ctx.ellipse(11, -23, 3, 1.8, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Mouth
-    ctx.strokeStyle = '#472B1C';
-    ctx.lineWidth = 2.2;
-    if (cheer) {
-      ctx.fillStyle = '#D94E4E';
+      // Happy doggy tongue
+      ctx.fillStyle = '#F2798F';
+      ctx.strokeStyle = '#3B231A';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(2.5, -21, 4.5, 0, Math.PI);
-      ctx.closePath();
+      ctx.arc(1.5, -19.5, cheer ? 3.5 : 2.3, 0, Math.PI);
       ctx.fill();
       ctx.stroke();
     } else {
+      // Face
+      ctx.fillStyle = p.skin;
       ctx.beginPath();
-      ctx.arc(2.5, -22, 4.5, 0.15, Math.PI - 0.15);
-      ctx.stroke();
+      ctx.arc(2, -26, 14.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = p.hair;
+      ctx.beginPath();
+      ctx.arc(1, -31, 14.5, Math.PI * 1.05, Math.PI * 1.98);
+      ctx.fill();
+
+      // Eyes (with natural blinking!)
+      ctx.fillStyle = '#2B241D';
+      if (blink) {
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-5, -27); ctx.lineTo(-1, -27);
+        ctx.moveTo(6, -27); ctx.lineTo(10, -27);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(-3, -27, 2.3, 0, Math.PI * 2);
+        ctx.arc(8, -27, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFF';
+        ctx.beginPath();
+        ctx.arc(-2.3, -27.8, 0.9, 0, Math.PI * 2);
+        ctx.arc(8.7, -27.8, 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Rosy cheeks
+      ctx.fillStyle = 'rgba(242, 140, 140, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(-7, -23, 3, 1.8, 0, 0, Math.PI * 2);
+      ctx.ellipse(11, -23, 3, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mouth
+      ctx.strokeStyle = '#472B1C';
+      ctx.lineWidth = 2.2;
+      if (cheer) {
+        ctx.fillStyle = '#D94E4E';
+        ctx.beginPath();
+        ctx.arc(2.5, -21, 4.5, 0, Math.PI);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(2.5, -22, 4.5, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+      }
     }
 
     // Visor Shine
@@ -3051,20 +3366,21 @@ G.Screens = G.Screens || {};
 G.Screens.title = function (root) {
   const bearSlot = G.store.slots.bear;
   const rorySlot = G.store.slots.rory;
+  const jackSlot = G.store.slots.jack;
   const coopSlot = G.store.slots.coop;
 
   function soloCardHTML(pilotId, slot) {
     const p = G.PILOTS[pilotId];
     const copilot = G.PILOTS[p.copilotId];
     const isStarted = Object.values(slot.completed).some(Boolean);
-    const btnClass = pilotId === 'bear' ? 'btn-bear' : 'btn-rory';
+    const btnClass = pilotId === 'bear' ? 'btn-bear' : (pilotId === 'jack' ? 'btn-jack' : 'btn-rory');
 
     return `
       <article class="slot-card ${pilotId}">
         <div class="slot-top">
           <div class="slot-portraits">
-            ${G.Art.astronautSVG(pilotId, { size: 74, mood: 'happy' })}
-            ${G.Art.rocketSVG(slot.rocket, { size: 46, flames: false })}
+            ${G.Art.astronautSVG(pilotId, { size: 64, mood: 'happy' })}
+            ${G.Art.rocketSVG(slot.rocket, { size: 42, flames: false })}
           </div>
           <div>
             <h2 class="slot-title">${p.name} Solo</h2>
@@ -3072,7 +3388,7 @@ G.Screens.title = function (root) {
           </div>
         </div>
         <div class="slot-copilot-note">
-          ${G.Art.astronautSVG(copilot.id, { size: 24, mood: 'cheer' })}
+          ${G.Art.astronautSVG(copilot.id, { size: 22, mood: 'cheer' })}
           <span>Copilot: <strong>${copilot.name}</strong></span>
         </div>
         <div class="slot-stats">
@@ -3095,8 +3411,8 @@ G.Screens.title = function (root) {
       <article class="slot-card coop">
         <div class="slot-top">
           <div class="slot-portraits">
-            ${G.Art.astronautSVG('bear', { size: 62, mood: 'cheer' })}
-            ${G.Art.astronautSVG('rory', { size: 62, mood: 'cheer' })}
+            ${G.Art.astronautSVG('bear', { size: 54, mood: 'cheer' })}
+            ${G.Art.astronautSVG('rory', { size: 54, mood: 'cheer' })}
           </div>
           <div>
             <h2 class="slot-title">🤝 Co-op Mode</h2>
@@ -3124,12 +3440,13 @@ G.Screens.title = function (root) {
       <header class="title-header">
         <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure — Sun to Oort Cloud!</div>
         <h1 class="title-h1">Build Your Rocket &amp; Explore All 12 Beacons!</h1>
-        <p class="title-sub">Pick Bear Solo, Rory Solo, Co-op Pass-and-Play — or jump in as a Guest Pilot!</p>
+        <p class="title-sub">Pick Bear, Rory, Jack the Astro-Pup, Co-op Pass-and-Play — or jump in as a Guest Pilot!</p>
       </header>
 
-      <section class="slot-grid slot-grid-3" aria-label="Choose your game mode and auto-save slot">
+      <section class="slot-grid slot-grid-4" aria-label="Choose your game mode and auto-save slot">
         ${soloCardHTML('bear', bearSlot)}
         ${soloCardHTML('rory', rorySlot)}
+        ${soloCardHTML('jack', jackSlot)}
         ${coopCardHTML(coopSlot)}
       </section>
 
@@ -10918,10 +11235,12 @@ G.openManageSavesDialog = function () {
   function renderSaves() {
     const b = G.store.slots.bear;
     const r = G.store.slots.rory;
+    const j = G.store.slots.jack;
     const c = G.store.slots.coop;
     const rows = [
       { id: 'bear', label: '🟡 Bear’s Solo Save', bg: 'var(--bear-light)', slot: b, resetText: 'Reset Bear' },
       { id: 'rory', label: '🔴 Rory’s Solo Save', bg: 'var(--rory-light)', slot: r, resetText: 'Reset Rory' },
+      { id: 'jack', label: '🐶 Jack’s Solo Save', bg: '#E3F8EC', slot: j, resetText: 'Reset Jack' },
       { id: 'coop', label: '🤝 Cooperative Mode Save', bg: '#E5F7EE', slot: c, resetText: 'Reset Co-op' }
     ];
 
@@ -10934,7 +11253,7 @@ G.openManageSavesDialog = function () {
           </form>
         </div>
         <p style="color:var(--ink-soft); font-weight:700; font-size:0.9rem;">
-          All 3 slots auto-save automatically after every part swap, bolt pickup, and mission!
+          All 4 slots auto-save automatically after every part swap, bolt pickup, and mission!
         </p>
         <div style="display:flex; flex-direction:column; gap:10px;">
           ${rows.map(item => `

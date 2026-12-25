@@ -26,17 +26,49 @@ G.Art = {
       : `<path d="M39 48 C39 33 49 26 61 27 C74 28 81 36 81 48 C76 43 68 40 60 40 C51 40 44 43 39 48 Z" fill="${p.hair}"/>
          <path d="M47 29 Q54 21 60 28 Q66 22 72 30" fill="${p.hair}"/>`;
 
+    const isDog = Boolean(p.isDog);
+
     const chestPatch = pilotId === 'bear'
       ? `<circle cx="70" cy="116" r="10" fill="#FFFDF5" stroke="#2D6A9F" stroke-width="2"/>
          <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#2D6A9F">♪</text>`
-      : pilotId === 'guest'
-        ? `<circle cx="70" cy="116" r="10" fill="#FFD166" stroke="#264653" stroke-width="2"/>
-           <text x="70" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#264653">★</text>`
-        : `<rect x="58" y="106" width="24" height="20" rx="6" fill="#0B4F9C" stroke="#F4C430" stroke-width="2"/>
-           <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#F4C430">19</text>`;
+      : pilotId === 'jack'
+        ? `<circle cx="70" cy="116" r="10.5" fill="#FFFDF5" stroke="#C62828" stroke-width="2"/>
+           <ellipse cx="70" cy="118.5" rx="4.2" ry="3.2" fill="#2D8A56"/>
+           <circle cx="65.6" cy="113.8" r="1.7" fill="#2D8A56"/>
+           <circle cx="68.5" cy="112.1" r="1.7" fill="#2D8A56"/>
+           <circle cx="71.6" cy="112.1" r="1.7" fill="#2D8A56"/>
+           <circle cx="74.4" cy="113.8" r="1.7" fill="#2D8A56"/>`
+        : pilotId === 'guest'
+          ? `<circle cx="70" cy="116" r="10" fill="#FFD166" stroke="#264653" stroke-width="2"/>
+             <text x="70" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#264653">★</text>`
+          : `<rect x="58" y="106" width="24" height="20" rx="6" fill="#0B4F9C" stroke="#F4C430" stroke-width="2"/>
+             <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#F4C430">19</text>`;
+
+    const torsoAccentFull = pilotId === 'rory'
+      ? `<rect x="44" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/><rect x="66" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/>`
+      : pilotId === 'jack'
+        ? `<rect x="33" y="114" width="54" height="14" fill="#C62828" opacity="0.92"/>
+           <path d="M44 114 V128 M60 114 V128 M76 114 V128" stroke="#184E31" stroke-width="3.2"/>
+           <path d="M34 121 H86" stroke="#FFD166" stroke-width="1.6" opacity="0.85"/>`
+        : `<path d="M35 128 H85" stroke="#FFF0A6" stroke-width="6"/>`;
+
+    const torsoAccentPortrait = pilotId === 'rory'
+      ? `<rect x="44" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/><rect x="67" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/>`
+      : pilotId === 'jack'
+        ? `<path d="M27 104 Q60 111 93 104" fill="none" stroke="#C62828" stroke-width="9"/>
+           <path d="M28 104 Q60 111 92 104" fill="none" stroke="#184E31" stroke-width="2.5" stroke-dasharray="5 6"/>
+           <path d="M30 104 Q60 111 90 104" fill="none" stroke="#FFD166" stroke-width="1.3" opacity="0.85"/>`
+        : `<path d="M30 105 Q60 112 90 105" fill="none" stroke="#FFF0A6" stroke-width="5"/>`;
+
+    const dogTailSVG = isDog && fullBody ? `
+      <g>
+        <path d="M90 132 Q112 126 114 109 Q116 101 108 103 Q104 114 89 124 Z" fill="#7B6051" stroke="#2B241D" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="111" cy="106" r="4.5" fill="#A99486" stroke="#2B241D" stroke-width="2"/>
+      </g>` : '';
 
     const bodySVG = fullBody ? `
       <g transform="translate(10,0)">
+        ${dogTailSVG}
         <!-- Backpack -->
         <rect x="24" y="96" width="72" height="44" rx="16" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="3"/>
         <!-- Legs & Boots -->
@@ -46,7 +78,7 @@ G.Art = {
         <rect x="62" y="152" width="24" height="14" rx="7" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="3"/>
         <!-- Torso -->
         <rect x="32" y="93" width="56" height="50" rx="18" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
-        ${pilotId === 'rory' ? `<rect x="44" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/><rect x="66" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/>` : `<path d="M35 128 H85" stroke="#FFF0A6" stroke-width="6"/>`}
+        ${torsoAccentFull}
         <!-- Belt -->
         <rect x="31" y="128" width="58" height="10" rx="5" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
         <rect x="54" y="126" width="12" height="14" rx="4" fill="#FFD166" stroke="#2B241D" stroke-width="2"/>
@@ -61,8 +93,72 @@ G.Art = {
       </g>` : `
       <!-- Shoulders for portrait -->
       <path d="M22 118 C24 93 40 86 60 86 C80 86 96 93 98 118 Z" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
-      ${pilotId === 'rory' ? `<rect x="44" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/><rect x="67" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/>` : `<path d="M30 105 Q60 112 90 105" fill="none" stroke="#FFF0A6" stroke-width="5"/>`}
+      ${torsoAccentPortrait}
       <rect x="42" y="84" width="36" height="10" rx="5" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
+    `;
+
+    const dogMouth = mood === 'cheer'
+      ? `<path d="M53 65 Q56.5 69.5 60 66 Q63.5 69.5 67 65" fill="none" stroke="#3B231A" stroke-width="2.2" stroke-linecap="round"/>
+         <path d="M56 66.5 Q60 76 64 66.5 Z" fill="#F2798F" stroke="#3B231A" stroke-width="1.8" stroke-linejoin="round"/>
+         <path d="M60 67.5 V72.5" stroke="#C94F68" stroke-width="1.3" stroke-linecap="round"/>`
+      : mood === 'amazed'
+        ? `<ellipse cx="60" cy="68.5" rx="4.2" ry="4.8" fill="#D94E4E" stroke="#3B231A" stroke-width="2"/>`
+        : `<path d="M53.5 65.5 Q56.8 69.5 60 66.2 Q63.2 69.5 66.5 65.5" fill="none" stroke="#3B231A" stroke-width="2.2" stroke-linecap="round"/>
+           <path d="M57.5 67.2 Q60 72.5 62.5 67.2 Z" fill="#F2798F" stroke="#3B231A" stroke-width="1.4"/>`;
+
+    const faceContentSVG = isDog ? `
+        <!-- Fluffy Curly Floppy Ears -->
+        <g fill="#5E4639" stroke="#2B241D" stroke-width="2">
+          <path d="M40 46 C33 48 31 59 35 67 C38 71 44 69 45 62 Z"/>
+          <path d="M80 46 C87 48 89 59 85 67 C82 71 76 69 75 62 Z"/>
+        </g>
+        <g fill="#7A6050">
+          <circle cx="36" cy="54" r="4.2"/><circle cx="37" cy="62" r="4"/>
+          <circle cx="84" cy="54" r="4.2"/><circle cx="83" cy="62" r="4"/>
+        </g>
+        <!-- Curly Mocha-Taupe Doodle Head Base -->
+        <circle cx="60" cy="55" r="20.5" fill="#7D6353"/>
+        <!-- Fluffy Curly Crown & Frosted Taupe Curls -->
+        <g fill="#6B5142">
+          <circle cx="48" cy="39" r="7.5"/><circle cx="60" cy="35.5" r="8.2"/><circle cx="72" cy="39" r="7.5"/>
+          <circle cx="42" cy="46" r="6.5"/><circle cx="78" cy="46" r="6.5"/>
+        </g>
+        <g fill="#9E897B" opacity="0.85">
+          <circle cx="53" cy="37" r="4.6"/><circle cx="64" cy="36" r="4.8"/><circle cx="73" cy="41" r="4"/>
+          <circle cx="46" cy="42" r="3.8"/><circle cx="59" cy="41" r="4.2"/>
+        </g>
+        <g fill="#BFAEA0" opacity="0.7">
+          <circle cx="57" cy="35" r="2.6"/><circle cx="67" cy="38" r="2.4"/><circle cx="49" cy="39" r="2.3"/>
+        </g>
+        <!-- Creamy-Taupe Snout, Mustache & Beard -->
+        <ellipse cx="60" cy="63.5" rx="15" ry="11.5" fill="#DDD0C3"/>
+        <circle cx="49" cy="63" r="6.2" fill="#E6DBD0"/>
+        <circle cx="71" cy="63" r="6.2" fill="#E6DBD0"/>
+        <ellipse cx="60" cy="70.5" rx="9.5" ry="5.5" fill="#CFC0B2"/>
+        <!-- Soft Curly Brow Tufts & Eyes -->
+        <circle cx="51" cy="51.5" r="3.3" fill="#231A15"/>
+        <circle cx="69" cy="51.5" r="3.3" fill="#231A15"/>
+        <circle cx="52.1" cy="50.4" r="1.2" fill="#FFF"/>
+        <circle cx="70.1" cy="50.4" r="1.2" fill="#FFF"/>
+        <!-- Big Shiny Chocolate Dog Nose -->
+        <path d="M53.5 57.5 C53.5 54.2 66.5 54.2 66.5 57.5 C66.5 61.5 62.8 64 60 64 C57.2 64 53.5 61.5 53.5 57.5 Z" fill="#4B2721" stroke="#2B1612" stroke-width="1.6"/>
+        <ellipse cx="58.2" cy="56.8" rx="2.6" ry="1.3" fill="#8C584D" opacity="0.8"/>
+        <circle cx="57.2" cy="56.4" r="0.9" fill="#FFF" opacity="0.85"/>
+        <!-- Doggy Smile / Tongue -->
+        ${dogMouth}
+    ` : `
+        <!-- Face -->
+        <circle cx="60" cy="56" r="22" fill="${p.skin}"/>
+        ${hairSVG}
+        <!-- Eyes -->
+        <circle cx="51" cy="54" r="3.4" fill="#2B241D"/>
+        <circle cx="69" cy="54" r="3.4" fill="#2B241D"/>
+        <circle cx="52.2" cy="52.8" r="1.2" fill="#FFF"/>
+        <circle cx="70.2" cy="52.8" r="1.2" fill="#FFF"/>
+        <!-- Rosy Cheeks -->
+        <ellipse cx="44" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
+        <ellipse cx="76" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
+        ${mouth}
     `;
 
     const headTransform = fullBody ? 'transform="translate(10,6)"' : '';
@@ -77,18 +173,7 @@ G.Art = {
         <rect x="91" y="45" width="9" height="18" rx="4.5" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="2.5"/>
         <!-- Visor Interior -->
         <circle cx="60" cy="54" r="29" fill="#DCEFF8" stroke="#2B241D" stroke-width="2.5"/>
-        <!-- Face -->
-        <circle cx="60" cy="56" r="22" fill="${p.skin}"/>
-        ${hairSVG}
-        <!-- Eyes -->
-        <circle cx="51" cy="54" r="3.4" fill="#2B241D"/>
-        <circle cx="69" cy="54" r="3.4" fill="#2B241D"/>
-        <circle cx="52.2" cy="52.8" r="1.2" fill="#FFF"/>
-        <circle cx="70.2" cy="52.8" r="1.2" fill="#FFF"/>
-        <!-- Rosy Cheeks -->
-        <ellipse cx="44" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
-        <ellipse cx="76" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
-        ${mouth}
+        ${faceContentSVG}
         <!-- Glass Shine -->
         <path d="M40 36 Q48 28 60 28" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
         <circle cx="36" cy="43" r="2.2" fill="#FFFFFF" opacity="0.72"/>

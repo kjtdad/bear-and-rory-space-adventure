@@ -149,6 +149,78 @@ G.PILOTS = {
       oortHint: "Pull back on the Baby Comet to slingshot around the Gravity Stars!"
     }
   },
+  jack: {
+    id: 'jack',
+    name: 'Jack',
+    isDog: true,
+    copilotId: 'bear',
+    suitPrimary: '#2D8A56',
+    suitSecondary: '#C9F2D9',
+    suitTrim: '#C62828',
+    accent: '#1F6B40',
+    helmetGlow: '#A5F0C5',
+    skin: '#8F7564',
+    hair: '#6B5142',
+    snout: '#DCD0C4',
+    nose: '#4B2822',
+    badgeIcon: '🐶🐾',
+    tagline: 'Good Boy Astro-Pup',
+    missionNote: 'Sniffing out treats & lighting Space Beacons from the Sun to the Oort Cloud!',
+    defaultRocketName: "Jack's Bark Cruiser",
+    rocketNameChoices: [
+      "Jack's Bark Cruiser",
+      'Good Boy Express',
+      'Astro-Pup Rocket',
+      'Super Sniffer 1',
+      'Cosmic Bone Ship'
+    ],
+    defaultPaint: 'emerald-pup',
+    defaultSticker: 'paw',
+    copilotLines: {
+      hangarWelcome: "Woof! Hey Captain Jack! Tap any rocket part to snap it on, good boy!",
+      hangarPart: [
+        "Arf! Whoa Jack, that looks paws-itively fast!",
+        "Good boy, Jack! Let's sniff out some Space Beacons!",
+        "Tail-wagging upgrade, Captain Jack!",
+        "Woof woof! Best Astro-Pup rocket in the galaxy!"
+      ],
+      hangarLaunch: "Flip all 3 switches, Captain Jack! Ready for bark-off!",
+      mapIntro: "Tap any glowing planet or flight route to blast off, Jack!",
+      flight1Start: "Training flight, Jack! Slide to steer & boop that Photobomb UFO!",
+      flight1Win: "Good boy, Jack! That UFO got dizzy! Moon Training Ground ahead!",
+      flightMercStart: "Solar Flare Dodge! Weave past golden Sun flares toward Mercury, Jack!",
+      flightMercWin: "Sizzling paws, Jack!! Touchdown on speedy Mercury!",
+      flightVenusStart: "Cloud-Ring Surf! Zip through Venus's swirling golden clouds!",
+      flightVenusWin: "Smooth flying, Astro-Pup! Welcome to the cloud-tops of Venus!",
+      flight2Start: "EARTH GRAVITY SLINGSHOT!! Mission Control is cheering for Jack as we whip past Earth toward Mars!",
+      flight2Win: "WHAT A SLINGSHOT, JACK!! Zoomed right past Earth straight to Planet Mars!",
+      beltStart: "Shields Up, Jack! Dodge & weave past the tumbling asteroids!",
+      beltBoss: "It's Captain Clank! Fetch & volley his glowing orb right back UP, Jack!",
+      beltWin: "GOOD BOY!! Asteroid Belt cleared, Captain Jack!!",
+      flight4Start: "Blaster Gallery! Shatter the rainbow Ice Comets & boop Disco-Bot!",
+      flight4Win: "Groovy flying, Jack! Saturn's giant musical rings are right ahead!",
+      flight5Start: "Sideways Gust Slalom! Ears flapping in the wind — weave through the gates!",
+      flight5Win: "Woohoo, Jack! Onward to sideways Uranus and windy Neptune!",
+      flight6Start: "Kuiper Belt Dodge! Weave past giant icy comet tails, Astro-Pup!",
+      flight6Win: "Epic flying, Jack! Look — Pluto's heart is glowing ahead!",
+      flight7Start: "Oort Star-Catcher! Catch golden Wish-Comets with your Star-Net, Jack!",
+      flight7Win: "Magical flying, Good Boy! We reached the edge of the Solar System!",
+      moonHint1: "Perked ears, Jack! Tap 'Hear Again' anytime to replay the tune!",
+      moonHint2: "Drag back on the Moon-Orb to launch a super fetch shot past the goalie!",
+      sunHint: "Memorize the glowing Sunspots before they fade, then curve your Plasma Orb!",
+      mercuryHint: "Hop between shaded craters before the Sunbeam sweeps by!",
+      venusHint: "Sniff out the green and yellow clue dots to crack the secret cloud code!",
+      marsHint1: "Drag the canyon crates out of the way so Rover Beep can roll to the exit!",
+      marsHint2: "Mix paint colors in the bowl, then scrub your brush across the mural!",
+      europaHint1: "Flick the Ice-Orb across the rink to grab the Key Star and score!",
+      europaHint2: "Tap frozen pipes to rotate them and connect warm water to every Penguin spa!",
+      saturnHint: "Slide your glowing turntable paddle to bounce the Star-Orb and smash every brick!",
+      uranusHint: "Swipe in any direction to flip sideways gravity and grab all 3 stars!",
+      neptuneHint: "Rotate the Wind Turbines to curve orbs into the Golden Bell!",
+      kuiperHint: "Drag smoothly around icy meteors, then master the 12 & 16-card Memory Championship!",
+      oortHint: "Pull back on the Baby Comet to bend around the Gravity Stars through every ring!"
+    }
+  },
   guest: {
     id: 'guest',
     name: 'Guest',
@@ -258,6 +330,7 @@ G.PARTS = {
   paint: [
     { id: 'sunny-gold', name: 'Sunny Yellow', hex: '#F6BD16', trim: '#2E6FA3', unlockedByDefault: true },
     { id: 'barca-red', name: 'Barça Red & Blue', hex: '#D62839', trim: '#0B4F9C', unlockedByDefault: true },
+    { id: 'emerald-pup', name: 'Jack Plaid Green', hex: '#2D8A56', trim: '#C62828', unlockedByDefault: true },
     { id: 'sky-teal', name: 'Ocean Teal', hex: '#2A9D8F', trim: '#F4A261', unlockedByDefault: true },
     { id: 'cloud-nasa', name: 'Classic White', hex: '#F5F2EA', trim: '#E63946', unlockedByDefault: true },
     { id: 'berry-pop', name: 'Cosmic Berry', hex: '#C84B8A', trim: '#FFD166', cost: 15 },
@@ -270,6 +343,7 @@ G.PARTS = {
     { id: 'brush', name: 'Paintbrush', emoji: '🎨', unlockedByDefault: true },
     { id: 'soccer', name: 'Soccer Ball', emoji: '⚽', unlockedByDefault: true },
     { id: 'star19', name: 'Champion #19', emoji: '19', unlockedByDefault: true },
+    { id: 'paw', name: 'Jack Paw', emoji: '🐾', unlockedByDefault: true },
     { id: 'moon-music', name: 'Moon Choir', emoji: '🌙', unlockMission: 'moon' },
     { id: 'sun-flare', name: 'Solar Star', emoji: '☀️', unlockMission: 'sun' },
     { id: 'merc-bolt', name: 'Swift Bolt', emoji: '⚡', unlockMission: 'mercury' },
@@ -399,6 +473,7 @@ G.loadStore = function () {
         slots: {
           bear: G.mergeSlot('bear', parsed.slots?.bear),
           rory: G.mergeSlot('rory', parsed.slots?.rory),
+          jack: G.mergeSlot('jack', parsed.slots?.jack),
           coop: G.mergeSlot('coop', parsed.slots?.coop)
         }
       };
@@ -410,6 +485,7 @@ G.loadStore = function () {
     slots: {
       bear: G.createDefaultSlot('bear'),
       rory: G.createDefaultSlot('rory'),
+      jack: G.createDefaultSlot('jack'),
       coop: G.createDefaultSlot('coop')
     }
   };
