@@ -1245,6 +1245,12 @@ dialog::backdrop {
 
 @media (max-width: 560px) {
   .hud-lbl { display: none; }
+  .top-bar { padding: 4px 6px; gap: 4px; }
+  .top-bar-left, .top-bar-right { gap: 4px; flex-shrink: 0; }
+  .top-bar .btn-soft { min-inline-size: 32px; min-block-size: 32px; padding: 3px 6px; font-size: 0.78rem; }
+  .pilot-chip { padding: 2px 6px 2px 3px; font-size: 0.75rem; gap: 3px; }
+  .pilot-chip svg { width: 22px; height: 22px; }
+  .stat-pill { padding: 2px 6px; font-size: 0.74rem; gap: 3px; }
 }
 
 /* Compact Phone Landscape (e.g. 844x390) */
@@ -1285,4 +1291,104 @@ dialog::backdrop {
   .copilot-bar { padding: 4px 8px; }
   .copilot-avatar-btn { width: 38px; height: 38px; }
   .copilot-msg { font-size: 0.82rem; }
+}
+
+/* ============================================================
+   NEW: 3-MODE TITLE GRID, CO-OP, KUIPER, OORT, MEMORY & AUTO-SAVE
+   ============================================================ */
+.slot-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1060px;
+  gap: 14px;
+  align-items: stretch;
+}
+.slot-grid-3 .slot-card { padding: 14px 14px; }
+.slot-grid-3 .slot-header { gap: 8px; }
+.slot-grid-3 .slot-title { font-size: 1.08rem; white-space: nowrap; }
+.slot-grid-3 .slot-play-btn { margin-top: auto; }
+.slot-card.coop {
+  background: linear-gradient(180deg, #F6FFF9 0%, #D9F7E6 100%);
+}
+.kuiper-bg {
+  background: linear-gradient(180deg, #161133 0%, #342361 52%, #6B4D9E 85%, #B8A9D9 100%);
+}
+.oort-bg {
+  background: linear-gradient(180deg, #070B22 0%, #192459 55%, #314187 86%, #5B6BB5 100%);
+}
+
+.arcade-btn-turbo.turbo-ready {
+  background: linear-gradient(135deg, #FFE066, #FFA94D);
+  box-shadow: 0 0 18px rgba(255, 224, 102, 0.65), 0 5px 0 rgba(0, 0, 0, 0.45);
+}
+
+.memory-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 4px;
+}
+.memory-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #D9D2F5 0%, #B8B0E6 100%);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.14s ease, background-color 0.2s ease;
+}
+.memory-card.flipped {
+  background: #FFFDF7;
+  transform: translateY(-2px);
+}
+.memory-card.matched {
+  background: #D8F7E5;
+  border-color: #2A9D8F;
+  box-shadow: 0 3px 0 #2A9D8F;
+}
+
+/* 3-Consecutive-Fail Copilot Help Reminder Pulse */
+.copilot-avatar-btn.needs-help {
+  box-shadow: 0 0 0 4px #FFD166, 0 0 18px rgba(255, 209, 102, 0.9), 0 3px 0 var(--ink);
+  animation: helpPulse 0.8s ease-in-out infinite alternate;
+}
+@keyframes helpPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.autosave-toast {
+  position: fixed;
+  bottom: 14px;
+  right: 16px;
+  z-index: 90;
+  background: #1B2748;
+  color: #FFFBF2;
+  border: 2.5px solid #52D18F;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.autosave-toast.show {
+  opacity: 0.94;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .slot-grid-3 { grid-template-columns: 1fr; }
+  .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; }
+}
+@media (max-height: 500px) {
+  .slot-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }

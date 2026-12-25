@@ -1,5 +1,5 @@
 // ============================================================
-// Screen 1: Title & Dual Save-Slot Pilot Selector (Zero-Scroll)
+// Screen 1: Title & 3 Auto-Save Modes (Bear Solo, Rory Solo, Co-op!)
 // ============================================================
 
 window.G = window.G || {};
@@ -8,44 +8,68 @@ G.Screens = G.Screens || {};
 G.Screens.title = function (root) {
   const bearSlot = G.store.slots.bear;
   const rorySlot = G.store.slots.rory;
+  const coopSlot = G.store.slots.coop;
 
-  function slotCardHTML(pilotId, slot) {
+  function soloCardHTML(pilotId, slot) {
     const p = G.PILOTS[pilotId];
     const copilot = G.PILOTS[p.copilotId];
-    const progressCount = Object.values(slot.completed).filter(Boolean).length;
-    const isStarted = progressCount > 0;
+    const isStarted = Object.values(slot.completed).some(Boolean);
     const btnClass = pilotId === 'bear' ? 'btn-bear' : 'btn-rory';
 
     return `
       <article class="slot-card ${pilotId}">
         <div class="slot-top">
           <div class="slot-portraits">
-            ${G.Art.astronautSVG(pilotId, { size: 84, mood: 'happy' })}
-            ${G.Art.rocketSVG(slot.rocket, { size: 52, flames: false })}
+            ${G.Art.astronautSVG(pilotId, { size: 74, mood: 'happy' })}
+            ${G.Art.rocketSVG(slot.rocket, { size: 46, flames: false })}
           </div>
           <div>
-            <h2 class="slot-title">${p.name}’s Mission</h2>
+            <h2 class="slot-title">${p.name} Solo</h2>
             <p class="slot-role">${p.badgeIcon} ${p.tagline}</p>
           </div>
         </div>
-
-        <p style="font-weight:700; color: var(--ink-soft); font-size:0.92rem;">
-          “${p.missionNote}”
-        </p>
-
         <div class="slot-copilot-note">
-          ${G.Art.astronautSVG(copilot.id, { size: 28, mood: 'cheer' })}
-          <span>Copilot: <strong>${copilot.name}</strong> rides with you!</span>
+          ${G.Art.astronautSVG(copilot.id, { size: 24, mood: 'cheer' })}
+          <span>Copilot: <strong>${copilot.name}</strong></span>
         </div>
-
         <div class="slot-stats">
-          <span class="mini-pill">🚀 ${G.escapeHtml(slot.rocket.name)}</span>
-          <span class="mini-pill">⭐ ${slot.bolts} Bolts</span>
-          <span class="mini-pill">💎 ${G.countBeacons(slot)}/7 Beacons</span>
+          <span class="mini-pill">⭐ ${slot.bolts}</span>
+          <span class="mini-pill">💎 ${G.countBeacons(slot)}/9</span>
+          <span class="mini-pill">💾 Auto-Save</span>
         </div>
-
         <button type="button" class="btn ${btnClass} slot-play-btn" data-play-slot="${pilotId}" id="play-slot-${pilotId}">
-          ${isStarted ? `Continue as Captain ${p.name}!` : `Play as Captain ${p.name}!`}
+          ${isStarted ? `Continue ${p.name}!` : `Play as ${p.name}!`}
+        </button>
+      </article>
+    `;
+  }
+
+  function coopCardHTML(slot) {
+    const isStarted = Object.values(slot.completed).some(Boolean);
+    const nextPilot = G.PILOTS[slot.currentPilotId];
+
+    return `
+      <article class="slot-card coop">
+        <div class="slot-top">
+          <div class="slot-portraits">
+            ${G.Art.astronautSVG('bear', { size: 62, mood: 'cheer' })}
+            ${G.Art.astronautSVG('rory', { size: 62, mood: 'cheer' })}
+          </div>
+          <div>
+            <h2 class="slot-title">🤝 Co-op Mode</h2>
+            <p class="slot-role">Bear &amp; Rory Pass-and-Play!</p>
+          </div>
+        </div>
+        <div class="slot-copilot-note">
+          <span>${isStarted ? `Next Turn: <strong>Capt. ${nextPilot.name}</strong>!` : '🎲 Random first pilot, then swap every mission!'}</span>
+        </div>
+        <div class="slot-stats">
+          <span class="mini-pill">⭐ ${slot.bolts}</span>
+          <span class="mini-pill">💎 ${G.countBeacons(slot)}/9</span>
+          <span class="mini-pill">💾 Auto-Save</span>
+        </div>
+        <button type="button" class="btn btn-go slot-play-btn" data-play-slot="coop" id="play-slot-coop">
+          ${isStarted ? `Continue Co-op (${nextPilot.name})!` : '🎲 Start Co-op Mode!'}
         </button>
       </article>
     `;
@@ -55,14 +79,15 @@ G.Screens.title = function (root) {
     <main class="screen-shell title-screen storybook-bg">
       <div class="title-stars" aria-hidden="true"></div>
       <header class="title-header">
-        <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure — Full Edition</div>
-        <h1 class="title-h1">Build Your Rocket &amp; Explore All 8 Worlds!</h1>
-        <p class="title-sub">Pick your astronaut save slot — your brother hops in as Copilot!</p>
+        <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure — Earth to Oort Cloud!</div>
+        <h1 class="title-h1">Build Your Rocket &amp; Explore All 10 Worlds!</h1>
+        <p class="title-sub">Pick Bear Solo, Rory Solo, or Cooperative Pass-and-Play — every slot auto-saves!</p>
       </header>
 
-      <section class="slot-grid" aria-label="Choose your astronaut save slot">
-        ${slotCardHTML('bear', bearSlot)}
-        ${slotCardHTML('rory', rorySlot)}
+      <section class="slot-grid slot-grid-3" aria-label="Choose your game mode and auto-save slot">
+        ${soloCardHTML('bear', bearSlot)}
+        ${soloCardHTML('rory', rorySlot)}
+        ${coopCardHTML(coopSlot)}
       </section>
 
       <footer class="title-footer">
@@ -73,7 +98,7 @@ G.Screens.title = function (root) {
           🤚 Flight Buttons: ${G.store.handedness === 'left' ? 'Left Hand' : 'Right Hand'}
         </button>
         <button type="button" class="btn btn-soft" id="open-saves-btn">
-          ⚙️ Manage Save Slots
+          💾 Auto-Save Slots
         </button>
       </footer>
     </main>
@@ -83,7 +108,8 @@ G.Screens.title = function (root) {
     btn.addEventListener('click', () => {
       G.Audio.unlock();
       G.Audio.snap();
-      G.activePilotId = btn.getAttribute('data-play-slot');
+      const slotId = btn.getAttribute('data-play-slot');
+      G.selectSlot(slotId);
       const slot = G.getSlot();
       G.navigate(slot.completed.hangar ? 'map' : 'hangar');
     });
@@ -97,7 +123,7 @@ G.Screens.title = function (root) {
   root.querySelector('#title-hand-btn').addEventListener('click', () => {
     G.Audio.tap();
     G.store.handedness = G.store.handedness === 'left' ? 'right' : 'left';
-    G.saveStore();
+    G.saveStore(true);
     G.Screens.title(root);
   });
 

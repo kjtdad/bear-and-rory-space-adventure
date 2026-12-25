@@ -1,10 +1,14 @@
 // ============================================================
-// Screen 4: Vertical Ambidextrous Arcade Flights (5 Routes!)
-//   - flight1: Earth -> Moon (Photobomb UFO)
-//   - flight2: Moon -> Mars (Solar Wind + King Jelly Saucer)
-//   - belt:    Mars -> Europa (Cracking Gold Rocks + Captain Clank!)
-//   - flight4: Europa -> Saturn (Ice Comets + Groovy Disco-Bot!)
-//   - flight5: Saturn -> Uranus (Comet Gusts + Pinwheel UFO!)
+// Screen 4: Vertical Ambidextrous Arcade Flights (7 Varied Modes!)
+// Calmer kid-friendly pacing, live Turbo Ready indicator + double-tap Turbo,
+// and genuinely distinct gameplay styles per space route:
+//   - flight1: Blaster Warm-Up (Earth -> Moon, Photobomb UFO)
+//   - flight2: Solar Wind Ring Dash (Moon -> Mars, Ring Combos + Jelly Saucer)
+//   - belt:    Pure Asteroid Dodge & Weave! (No blasters! + Captain Clank Volley)
+//   - flight4: Rainbow Comet Blaster Gallery (Europa -> Saturn, Disco-Bot)
+//   - flight5: Sideways Gust Slalom (Saturn -> Uranus, Wind Arrows + Pinwheel UFO)
+//   - flight6: Frozen Comet-Tail Dodge (Neptune -> Kuiper Belt, pure dodge!)
+//   - flight7: Cosmic Star-Catcher (Kuiper -> Oort Cloud, catch Wish-Comets!)
 // ============================================================
 
 window.G = window.G || {};
@@ -19,95 +23,112 @@ G.Screens.flight = function (root, missionId) {
   const configs = {
     flight1: {
       title: 'Earth → Moon',
-      fromLabel: '🌍',
-      toLabel: '🌙',
+      modeBadge: '🫧 Blaster Warm-Up',
+      mode: 'blaster',
+      canShoot: true,
+      fromLabel: '🌍', toLabel: '🌙',
       duration: 24,
-      nextScreen: 'moon',
-      nextBtn: '🌙 Land on The Moon!',
-      bgTop: '#0B1332',
-      bgBot: '#1E2C5E',
+      nextScreen: 'moon', nextBtn: '🌙 Land on The Moon!',
+      bgTop: '#0B1332', bgBot: '#1E2C5E',
       startLine: pilot.copilotLines.flight1Start,
       winLine: pilot.copilotLines.flight1Win,
-      bossType: 'ufo',
-      bossLabel: 'PHOTOBOMB UFO',
-      bossMaxHp: 4,
+      bossType: 'ufo', bossLabel: 'PHOTOBOMB UFO', bossMaxHp: 4,
       bonusBolts: 30
     },
     flight2: {
       title: 'Moon → Mars',
-      fromLabel: '🌙',
-      toLabel: '🔴',
-      duration: 28,
-      nextScreen: 'mars',
-      nextBtn: '🔴 Land on Mars!',
-      bgTop: '#1A1438',
-      bgBot: '#46223A',
+      modeBadge: '💍 Golden Ring Dash',
+      mode: 'rings',
+      canShoot: true,
+      fromLabel: '🌙', toLabel: '🔴',
+      duration: 26,
+      nextScreen: 'mars', nextBtn: '🔴 Land on Mars!',
+      bgTop: '#1A1438', bgBot: '#46223A',
       startLine: pilot.copilotLines.flight2Start,
       winLine: pilot.copilotLines.flight2Win,
-      bossType: 'slime',
-      bossLabel: 'JELLY SAUCER',
-      bossMaxHp: 6,
+      bossType: 'slime', bossLabel: 'JELLY SAUCER', bossMaxHp: 5,
       bonusBolts: 40
     },
     belt: {
       title: 'Asteroid Belt',
-      fromLabel: '🔴',
-      toLabel: '🧊',
-      duration: 28,
-      nextScreen: 'europa',
-      nextBtn: '🧊 Land on Europa!',
-      bgTop: '#1A192E',
-      bgBot: '#382B1E',
+      modeBadge: '☄️ Pure Dodge & Volley!',
+      mode: 'dodge',
+      canShoot: false, // Pure avoidance during the asteroid field!
+      fromLabel: '🔴', toLabel: '🧊',
+      duration: 26,
+      nextScreen: 'europa', nextBtn: '🧊 Land on Europa!',
+      bgTop: '#1A192E', bgBot: '#382B1E',
       startLine: pilot.copilotLines.beltStart,
       winLine: pilot.copilotLines.beltWin,
-      bossType: 'clank',
-      bossLabel: 'CAPTAIN CLANK',
-      bossMaxHp: 3,
+      bossType: 'clank', bossLabel: 'CAPTAIN CLANK', bossMaxHp: 3,
       bonusBolts: 65
     },
     flight4: {
       title: 'Europa → Saturn',
-      fromLabel: '🧊',
-      toLabel: '🪐',
-      duration: 28,
-      nextScreen: 'saturn',
-      nextBtn: '🪐 Land on Saturn!',
-      bgTop: '#0E2440',
-      bgBot: '#293462',
+      modeBadge: '🎯 Comet Blaster Gallery',
+      mode: 'gallery',
+      canShoot: true,
+      fromLabel: '🧊', toLabel: '🪐',
+      duration: 26,
+      nextScreen: 'saturn', nextBtn: '🪐 Land on Saturn!',
+      bgTop: '#0E2440', bgBot: '#293462',
       startLine: pilot.copilotLines.flight4Start,
       winLine: pilot.copilotLines.flight4Win,
-      bossType: 'disco',
-      bossLabel: 'DISCO-BOT',
-      bossMaxHp: 6,
+      bossType: 'disco', bossLabel: 'DISCO-BOT', bossMaxHp: 5,
       bonusBolts: 50
     },
     flight5: {
       title: 'Saturn → Uranus',
-      fromLabel: '🪐',
-      toLabel: '💠',
-      duration: 28,
-      nextScreen: 'uranus',
-      nextBtn: '💠 Land on Uranus!',
-      bgTop: '#102A43',
-      bgBot: '#1E4E68',
+      modeBadge: '🌀 Sideways Gust Slalom',
+      mode: 'slalom',
+      canShoot: true,
+      fromLabel: '🪐', toLabel: '💠',
+      duration: 26,
+      nextScreen: 'uranus', nextBtn: '💠 Land on Uranus!',
+      bgTop: '#102A43', bgBot: '#1E4E68',
       startLine: pilot.copilotLines.flight5Start,
       winLine: pilot.copilotLines.flight5Win,
-      bossType: 'pinwheel',
-      bossLabel: 'PINWHEEL UFO',
-      bossMaxHp: 7,
+      bossType: 'pinwheel', bossLabel: 'PINWHEEL UFO', bossMaxHp: 6,
       bonusBolts: 55
+    },
+    flight6: {
+      title: 'Neptune → Kuiper',
+      modeBadge: '🧊 Comet-Tail Dodge!',
+      mode: 'kuiper_dodge',
+      canShoot: false, // Pure deep-space comet dodging!
+      fromLabel: '🔵', toLabel: '💜',
+      duration: 26,
+      nextScreen: 'kuiper', nextBtn: '💜 Land on Pluto & Kuiper!',
+      bgTop: '#0C1433', bgBot: '#271C4D',
+      startLine: pilot.copilotLines.flight6Start,
+      winLine: pilot.copilotLines.flight6Win,
+      bossType: 'none', bossLabel: '', bossMaxHp: 0,
+      bonusBolts: 65
+    },
+    flight7: {
+      title: 'Kuiper → Oort Cloud',
+      modeBadge: '🌟 Cosmic Star-Catcher!',
+      mode: 'catcher',
+      canShoot: false, // Catch golden Wish-Comets with Star-Net!
+      fromLabel: '💜', toLabel: '🌌',
+      duration: 26,
+      nextScreen: 'oort', nextBtn: '🌌 Enter the Oort Cloud!',
+      bgTop: '#090D24', bgBot: '#1D2859',
+      startLine: pilot.copilotLines.flight7Start,
+      winLine: pilot.copilotLines.flight7Win,
+      bossType: 'none', bossLabel: '', bossMaxHp: 0,
+      bonusBolts: 75
     }
   };
 
   const cfg = configs[missionId] || configs.flight1;
-  // Vertical 3:4 arcade playfield!
   const W = 540, H = 720;
 
-  const maxShields = slot.rocket.body === 'body-mega' ? 5 : 3;
+  const maxShields = (slot.rocket.body === 'body-mega' || slot.rocket.body === 'body-oort') ? 5 : 3;
   const hasSpread = slot.rocket.blaster === 'blast-spread';
   const hasNotes = slot.rocket.blaster === 'blast-note';
   const hasSonic = slot.rocket.blaster === 'blast-sonic';
-  const hasTurbo = slot.rocket.boosters === 'boost-turbo';
+  const hasTurbo = slot.rocket.boosters === 'boost-turbo' || slot.rocket.boosters === 'boost-comet';
   const hasRainbow = slot.rocket.boosters === 'boost-rainbow';
 
   let rafId = null;
@@ -115,10 +136,7 @@ G.Screens.flight = function (root, missionId) {
   let autoFire = true;
 
   function cleanup() {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     G.Audio.stopArcadeBeat();
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
@@ -148,26 +166,22 @@ G.Screens.flight = function (root, missionId) {
           <button type="button" class="btn btn-soft" id="hand-toggle-btn" title="Switch Left or Right handed controls" aria-label="Switch left or right handed controls">
             🤚<span class="hud-lbl"> ${isLeft ? 'Left' : 'Right'}</span>
           </button>
-          <button type="button" class="btn btn-soft" id="autofire-btn" aria-label="Toggle auto zap">
-            🫧<span class="hud-lbl"> Auto: ON</span>
-          </button>
-          <button type="button" class="btn btn-soft" id="flight-sound-btn" aria-label="Toggle sound">
-            ${G.store.muted ? '🔇' : '🔊'}
-          </button>
+          ${cfg.canShoot ? `<button type="button" class="btn btn-soft" id="autofire-btn" aria-label="Toggle auto zap">🫧<span class="hud-lbl"> Auto: ON</span></button>` : ''}
+          <button type="button" class="btn btn-soft" id="flight-sound-btn" aria-label="Toggle sound">${G.store.muted ? '🔇' : '🔊'}</button>
         </div>
       </header>
 
       <main class="arcade-stage ${isLeft ? 'left-handed' : ''}" id="arcade-stage">
         <aside class="arcade-side-comms">
           <div class="arcade-copilot-card">
-            ${G.Art.astronautSVG(copilot.id, { size: 58, mood: 'cheer' })}
+            ${G.Art.astronautSVG(copilot.id, { size: 56, mood: 'cheer' })}
             <div class="arcade-copilot-text">
-              <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; color:var(--ink-soft);">Copilot ${copilot.name}</div>
-              <p id="arcade-comms" style="font-size:0.86rem; font-weight:800;">${cfg.startLine}</p>
+              <div style="font-size:0.68rem; font-weight:900; text-transform:uppercase; color:var(--ink-soft);">${cfg.modeBadge}</div>
+              <p id="arcade-comms" style="font-size:0.85rem; font-weight:800;">${cfg.startLine}</p>
             </div>
           </div>
           <div class="arcade-tip-box">
-            ☝️ Slide anywhere on screen to fly!<br>Tap <strong>🤚 Left/Right</strong> to flip buttons.
+            ☝️ Slide to steer!<br><strong>Double-tap</strong> or hit <strong>⚡ TURBO</strong> for a Magnet Shield Dash!
           </div>
         </aside>
 
@@ -179,12 +193,10 @@ G.Screens.flight = function (root, missionId) {
           <button type="button" class="arcade-btn arcade-btn-volley" id="volley-btn" style="display:none;">
             ⚽ VOLLEY!
           </button>
-          <button type="button" class="arcade-btn arcade-btn-turbo" id="turbo-btn">
-            ⚡ TURBO
+          <button type="button" class="arcade-btn arcade-btn-turbo turbo-ready" id="turbo-btn">
+            ⚡ TURBO READY!
           </button>
-          <button type="button" class="arcade-btn arcade-btn-zap" id="zap-btn">
-            🫧 ZAP!
-          </button>
+          ${cfg.canShoot ? `<button type="button" class="arcade-btn arcade-btn-zap" id="zap-btn">🫧 ZAP!</button>` : `<button type="button" class="arcade-btn arcade-btn-zap" id="pulse-btn">🧲 MAGNET!</button>`}
         </aside>
       </main>
     </div>
@@ -198,27 +210,30 @@ G.Screens.flight = function (root, missionId) {
   const boltsEl = root.querySelector('#hud-bolts');
   const commsEl = root.querySelector('#arcade-comms');
   const volleyBtn = root.querySelector('#volley-btn');
+  const turboBtn = root.querySelector('#turbo-btn');
   const autoFireBtn = root.querySelector('#autofire-btn');
   const handBtn = root.querySelector('#hand-toggle-btn');
 
-  // Game State
   let shields = maxShields;
   let boltsCollected = 0;
+  let caughtWishes = 0;
+  let ringCombo = 0;
   let elapsed = 0;
   let bossPhase = false;
   let bossDefeated = false;
   let winDelay = 0;
+  let windDir = 0; // -1, 0, +1 for slalom
+  let windTimer = 3.2;
 
   const player = {
-    x: W / 2,
-    y: H - 115,
-    targetX: W / 2,
-    targetY: H - 115,
+    x: W / 2, y: H - 118,
+    targetX: W / 2, targetY: H - 118,
     invuln: 0,
     turboTimer: 0,
     turboCooldown: 0,
+    magnetTimer: 0,
     fireCooldown: 0,
-    assistTimer: 2.3,
+    assistTimer: 2.8,
     wobble: 0
   };
 
@@ -229,25 +244,36 @@ G.Screens.flight = function (root, missionId) {
   let stars = [];
   let superOrbs = [];
   let boss = null;
-  let spawnTimer = 0.65;
-  let pickupTimer = 0.85;
+  let spawnTimer = 0.8;
+  let pickupTimer = 0.9;
   let pointerActive = false;
+  let lastTapTime = 0;
 
-  for (let i = 0; i < 72; i++) {
+  for (let i = 0; i < 70; i++) {
     stars.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      spd: 70 + Math.random() * 240,
-      r: 1.2 + Math.random() * 2.2,
+      x: Math.random() * W, y: Math.random() * H,
+      spd: 55 + Math.random() * 160,
+      r: 1.2 + Math.random() * 2.1,
       col: i % 4 === 0 ? '#FFE066' : (i % 5 === 0 ? '#7BDFF2' : '#FFFFFF')
     });
   }
 
   function updateHud() {
     shieldsEl.textContent = '🫧'.repeat(Math.max(0, shields)) + '○'.repeat(Math.max(0, maxShields - shields));
-    boltsEl.textContent = `⭐ +${boltsCollected}`;
+    boltsEl.textContent = cfg.mode === 'catcher' ? `🌟 ${caughtWishes} • ⭐+${boltsCollected}` : `⭐ +${boltsCollected}`;
     const pct = bossPhase ? 100 : Math.min(98, Math.round((elapsed / cfg.duration) * 100));
     progressEl.style.width = `${pct}%`;
+
+    if (player.turboTimer > 0) {
+      turboBtn.textContent = '⚡ ZOOMING!!';
+      turboBtn.classList.add('turbo-ready');
+    } else if (player.turboCooldown > 0) {
+      turboBtn.textContent = `⚡ ${Math.ceil(player.turboCooldown)}s`;
+      turboBtn.classList.remove('turbo-ready');
+    } else {
+      turboBtn.textContent = '⚡ TURBO!';
+      turboBtn.classList.add('turbo-ready');
+    }
   }
   updateHud();
 
@@ -256,33 +282,29 @@ G.Screens.flight = function (root, missionId) {
   function burst(x, y, colors, count = 14) {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const spd = 70 + Math.random() * 220;
+      const spd = 60 + Math.random() * 180;
       particles.push({
-        x, y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd,
-        r: 3 + Math.random() * 5,
-        color: colors[i % colors.length],
-        life: 0.6 + Math.random() * 0.35
+        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+        r: 3 + Math.random() * 4.8, color: colors[i % colors.length], life: 0.65 + Math.random() * 0.3
       });
     }
   }
 
   function firePlayerShot(isAssist = false) {
-    const bx = isAssist ? player.x + 28 : player.x;
+    if (!cfg.canShoot) return;
+    const bx = isAssist ? player.x + 26 : player.x;
     const by = player.y - 42;
     const kind = hasSonic ? 'sonic' : (hasNotes ? 'note' : 'bubble');
 
     if (hasSonic && !isAssist) {
-      bullets.push({ x: bx, y: by, vx: 0, vy: -640, r: 22, kind: 'sonic', color: '#FFD166', pierce: 2 });
+      bullets.push({ x: bx, y: by, vx: 0, vy: -580, r: 22, kind: 'sonic', color: '#FFD166', pierce: 2 });
     } else if (hasSpread && !isAssist) {
-      [-135, 0, 135].forEach(vx => {
-        bullets.push({ x: bx, y: by, vx, vy: -640, r: 9, kind, color: '#5CE1E6', pierce: 1 });
+      [-120, 0, 120].forEach(vx => {
+        bullets.push({ x: bx, y: by, vx, vy: -580, r: 9, kind, color: '#5CE1E6', pierce: 1 });
       });
     } else {
       bullets.push({
-        x: bx, y: by,
-        vx: 0, vy: -650,
+        x: bx, y: by, vx: 0, vy: -590,
         r: isAssist ? 8 : 10,
         kind: isAssist ? 'star' : kind,
         color: isAssist ? '#FFD166' : (hasNotes ? '#FFE066' : '#7BDFF2'),
@@ -294,86 +316,91 @@ G.Screens.flight = function (root, missionId) {
 
   function triggerTurbo() {
     if (player.turboCooldown > 0) return;
-    player.turboTimer = hasTurbo ? 2.4 : 1.6;
-    player.turboCooldown = hasTurbo ? 4.0 : 5.2;
-    player.invuln = Math.max(player.invuln, player.turboTimer);
+    player.turboTimer = hasTurbo ? 2.8 : 2.1;
+    player.turboCooldown = hasTurbo ? 3.5 : 4.4;
+    player.invuln = Math.max(player.invuln, player.turboTimer + 0.4);
+    player.magnetTimer = Math.max(player.magnetTimer, player.turboTimer);
     G.Audio.ring();
-    say('TURBO BOOST!! Zooming UP!!');
+    burst(player.x, player.y, ['#FFD166', '#5CE1E6', '#FFF'], 18);
+    say('TURBO MAGNET SHIELD!! Invincible & grabbing stars!!');
+    updateHud();
+  }
+
+  function triggerMagnetPulse() {
+    player.magnetTimer = Math.max(player.magnetTimer, 2.4);
+    G.Audio.ring();
+    burst(player.x, player.y, ['#7BDFF2', '#FFD166'], 14);
+    say('Star Magnet ON! Pulling nearby bolts & wish-stars!');
   }
 
   function triggerVolley() {
     let hitAny = false;
     superOrbs.forEach(orb => {
-      if (!orb.returned && orb.y > H * 0.34) {
+      if (!orb.returned && orb.y > H * 0.28) {
         orb.returned = true;
-        orb.vy = -720;
-        orb.vx = boss ? (boss.x - orb.x) * 1.5 : 0;
+        orb.vy = -660;
+        orb.vx = boss ? (boss.x - orb.x) * 1.4 : 0;
         hitAny = true;
         G.Audio.kick();
         burst(orb.x, orb.y, ['#FFD166', '#FFFFFF', '#5CE1E6'], 16);
         say(pilot.id === 'rory' ? 'GOLAZO VOLLEY, RORY!!' : 'BOOM! SUPER RETURN, BEAR!!');
       }
     });
-    if (!hitAny) firePlayerShot(false);
+    if (!hitAny && cfg.canShoot) firePlayerShot(false);
   }
 
   function bonkPlayer() {
     if (player.invuln > 0) return;
     shields--;
+    ringCombo = 0;
     player.wobble = 0.45;
-    player.invuln = 1.4;
+    player.invuln = 1.6;
     G.Audio.bonk();
     burst(player.x, player.y, ['#FF758F', '#FFD166', '#FFFFFF'], 14);
     if (shields <= 0) {
       shields = maxShields;
-      player.invuln = 2.4;
+      player.invuln = 2.6;
       G.Audio.boing();
-      say('Rescue Bounce Bubble! Shields refilled — keep flying!');
+      say('Rescue Bounce Bubble! Shields refilled — keep going!');
       burst(player.x, player.y, ['#7BDFF2', '#67D59C', '#FFD166'], 26);
     } else {
-      say('Boing! Bounce shields saved us!');
+      say('Boing! Bounce shields protected us!');
     }
     updateHud();
   }
 
   function spawnBoss() {
     bossPhase = true;
+    if (cfg.bossType === 'none') {
+      // Smooth joyful finish for pure-dodge Kuiper & Star-Catcher Oort flights!
+      bossDefeated = true;
+      G.Audio.fanfare();
+      burst(player.x, player.y - 60, ['#FFD166', '#7BDFF2', '#67D59C', '#C77DFF'], 40);
+      say(cfg.winLine);
+      return;
+    }
     boss = {
-      type: cfg.bossType,
-      x: W / 2,
-      y: -85,
-      ty: 118,
-      hp: cfg.bossMaxHp,
-      maxHp: cfg.bossMaxHp,
-      t: 0,
-      shotCd: 1.7,
-      dizzy: false
+      type: cfg.bossType, x: W / 2, y: -85, ty: 118,
+      hp: cfg.bossMaxHp, maxHp: cfg.bossMaxHp, t: 0, shotCd: 2.0, dizzy: false
     };
     if (cfg.bossType === 'clank') {
       volleyBtn.style.display = 'inline-flex';
       say(pilot.copilotLines.beltBoss);
-    } else if (cfg.bossType === 'ufo') {
-      say('Photobomb UFO up top! Boop it 4 times!');
-    } else if (cfg.bossType === 'slime') {
-      say('King Jelly Saucer! Pop his bubbles & boop him!');
-    } else if (cfg.bossType === 'disco') {
-      say('Groovy Disco-Bot! Blast his spinning beats!');
     } else {
-      say('Pinwheel UFO! Boop him right out of orbit!');
+      say(`${cfg.bossLabel} ahead! Boop it with bubbles!`);
     }
     G.Audio.ring();
     updateHud();
   }
 
-  // Pointer & Keyboard controls (with slight upward finger offset so thumb never covers rocket)
   function canvasPt(e) {
     const r = canvas.getBoundingClientRect();
-    return {
-      x: ((e.clientX - r.left) / r.width) * W,
-      y: ((e.clientY - r.top) / r.height) * H
-    };
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
   }
   canvas.addEventListener('pointerdown', e => {
+    const now = performance.now();
+    if (now - lastTapTime < 300) triggerTurbo(); // Double-tap shortcut for easy boost!
+    lastTapTime = now;
     pointerActive = true;
     const pt = canvasPt(e);
     player.targetX = Math.max(46, Math.min(W - 46, pt.x));
@@ -392,11 +419,9 @@ G.Screens.flight = function (root, missionId) {
     keys[e.code] = true;
     if (e.code === 'Space') {
       e.preventDefault();
-      if (cfg.bossType === 'clank' && bossPhase && superOrbs.some(o => !o.returned && o.y > H * 0.34)) {
-        triggerVolley();
-      } else {
-        firePlayerShot(false);
-      }
+      if (cfg.bossType === 'clank' && bossPhase && superOrbs.some(o => !o.returned && o.y > H * 0.28)) triggerVolley();
+      else if (cfg.canShoot) firePlayerShot(false);
+      else triggerTurbo();
     }
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') triggerTurbo();
   }
@@ -404,18 +429,23 @@ G.Screens.flight = function (root, missionId) {
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
 
-  root.querySelector('#zap-btn').addEventListener('click', () => firePlayerShot(false));
-  root.querySelector('#turbo-btn').addEventListener('click', triggerTurbo);
+  const zapBtn = root.querySelector('#zap-btn');
+  if (zapBtn) zapBtn.addEventListener('click', () => firePlayerShot(false));
+  const pulseBtn = root.querySelector('#pulse-btn');
+  if (pulseBtn) pulseBtn.addEventListener('click', triggerMagnetPulse);
+  turboBtn.addEventListener('click', triggerTurbo);
   volleyBtn.addEventListener('click', triggerVolley);
-  autoFireBtn.addEventListener('click', () => {
-    autoFire = !autoFire;
-    G.Audio.tap();
-    autoFireBtn.innerHTML = autoFire ? '🫧<span class="hud-lbl"> Auto: ON</span>' : '🫧<span class="hud-lbl"> Auto: OFF</span>';
-  });
+  if (autoFireBtn) {
+    autoFireBtn.addEventListener('click', () => {
+      autoFire = !autoFire;
+      G.Audio.tap();
+      autoFireBtn.innerHTML = autoFire ? '🫧<span class="hud-lbl"> Auto: ON</span>' : '🫧<span class="hud-lbl"> Auto: OFF</span>';
+    });
+  }
   handBtn.addEventListener('click', () => {
     G.Audio.tap();
     G.store.handedness = G.store.handedness === 'left' ? 'right' : 'left';
-    G.saveStore();
+    G.saveStore(true);
     const leftNow = G.store.handedness === 'left';
     stageEl.classList.toggle('left-handed', leftNow);
     handBtn.innerHTML = `🤚<span class="hud-lbl"> ${leftNow ? 'Left' : 'Right'}</span>`;
@@ -436,11 +466,10 @@ G.Screens.flight = function (root, missionId) {
     slot.completed[missionId] = true;
     const earned = boltsCollected + cfg.bonusBolts;
     slot.bolts += earned;
-    if (missionId === 'belt' && !slot.facts.includes('belt')) {
-      slot.facts.push('belt');
-    }
+    if (missionId === 'belt' && !slot.facts.includes('belt')) slot.facts.push('belt');
     slot.beacons = G.countBeacons(slot);
     slot.highScores[missionId] = Math.max(slot.highScores[missionId] || 0, earned);
+    const nextCoopPilot = G.advanceCoopTurn();
     G.saveStore();
     G.Audio.fanfare();
 
@@ -450,28 +479,29 @@ G.Screens.flight = function (root, missionId) {
         ${G.renderTopBar(`${cfg.title} Cleared!`, { showMap: true })}
         <main class="planet-body" style="justify-content:center; align-items:center;">
           <section class="puzzle-card celebrate-card">
-            <div style="font-size:2.7rem;">${isBelt ? '🏆☄️🎉🚀' : '🚀✨⭐'}</div>
-            <h1 style="font-size:1.75rem; font-weight:900;">
-              ${isBelt ? `ASTEROID BELT CHAMPIONS, ${pilot.name.toUpperCase()} & ${copilot.name.toUpperCase()}!!` : `Awesome Flying, Captain ${pilot.name}!`}
+            <div style="font-size:2.5rem;">${isBelt ? '🏆☄️🎉🚀' : '🚀✨⭐'}</div>
+            <h1 style="font-size:1.65rem; font-weight:900;">
+              ${isBelt ? `ASTEROID BELT CHAMPIONS!!` : `Awesome Flying, Captain ${pilot.name}!`}
             </h1>
-            <p style="font-size:1.05rem; font-weight:700; color:var(--ink-soft);">${cfg.winLine}</p>
+            <p style="font-size:1rem; font-weight:700; color:var(--ink-soft);">${cfg.winLine}</p>
+
+            ${G.renderCoopPassBanner(nextCoopPilot)}
 
             <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
               <span class="stat-pill">⭐ +${earned} Star Bolts!</span>
               ${isBelt ? `<span class="stat-pill">🛡️ Unlocked: Mega Shield Hull!</span>` : ''}
-              ${isBelt ? `<span class="stat-pill">🌌 Outer Solar System Unlocked!</span>` : ''}
             </div>
 
             ${isBelt ? `
               <div class="fact-card" style="width:100%; text-align:left; background:#FFF9E4;">
                 <strong>📘 Space Fact: ${G.FACTS.belt.headline}</strong>
-                <p style="font-size:0.94rem;">${G.FACTS.belt.fact}</p>
+                <p style="font-size:0.9rem;">${G.FACTS.belt.fact}</p>
               </div>
             ` : ''}
 
             <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
               ${isBelt ? `<button type="button" class="btn btn-primary" id="flight-done-hangar">🔧 Equip Mega Shield</button>` : ''}
-              <button type="button" class="btn btn-go" id="flight-done-next" style="font-size:1.1rem;">${cfg.nextBtn}</button>
+              <button type="button" class="btn btn-go" id="flight-done-next" style="font-size:1.08rem;">${cfg.nextBtn}</button>
             </div>
           </section>
         </main>
@@ -480,42 +510,52 @@ G.Screens.flight = function (root, missionId) {
     G.bindTopBar(root);
     const hBtn = root.querySelector('#flight-done-hangar');
     if (hBtn) hBtn.addEventListener('click', () => { G.Audio.snap(); G.navigate('hangar'); });
-    root.querySelector('#flight-done-next').addEventListener('click', () => {
-      G.Audio.snap();
-      G.navigate(cfg.nextScreen);
-    });
+    root.querySelector('#flight-done-next').addEventListener('click', () => { G.Audio.snap(); G.navigate(cfg.nextScreen); });
   }
 
   let lastTs = performance.now();
   function loop(ts) {
     const dt = Math.min(0.035, (ts - lastTs) / 1000);
     lastTs = ts;
-    const speedMult = player.turboTimer > 0 ? 1.85 : 1.0;
+    const speedMult = player.turboTimer > 0 ? 1.55 : 1.0;
 
-    // Keyboard steering
-    const kSpd = 380;
+    // Gentle sideways wind push in Flight 5 (Sideways Gust Slalom!)
+    if (cfg.mode === 'slalom' && !bossDefeated) {
+      windTimer -= dt;
+      if (windTimer <= 0) {
+        windTimer = 3.8;
+        windDir = windDir === 0 ? (Math.random() < 0.5 ? -1 : 1) : -windDir;
+        say(windDir < 0 ? '🌬️ Gust pushing LEFT! Lean right!' : '🌬️ Gust pushing RIGHT! Lean left!');
+      }
+      player.targetX = Math.max(46, Math.min(W - 46, player.targetX + windDir * 42 * dt));
+    }
+
+    const kSpd = 340;
     if (keys['ArrowLeft'] || keys['KeyA']) player.targetX = Math.max(46, player.targetX - kSpd * dt);
     if (keys['ArrowRight'] || keys['KeyD']) player.targetX = Math.min(W - 46, player.targetX + kSpd * dt);
     if (keys['ArrowUp'] || keys['KeyW']) player.targetY = Math.max(H * 0.42, player.targetY - kSpd * dt);
     if (keys['ArrowDown'] || keys['KeyS']) player.targetY = Math.min(H - 56, player.targetY + kSpd * dt);
 
-    player.x += (player.targetX - player.x) * Math.min(1, dt * 12);
-    player.y += (player.targetY - player.y) * Math.min(1, dt * 12);
+    player.x += (player.targetX - player.x) * Math.min(1, dt * 11);
+    player.y += (player.targetY - player.y) * Math.min(1, dt * 11);
 
     if (player.invuln > 0) player.invuln -= dt;
     if (player.turboTimer > 0) player.turboTimer -= dt;
     if (player.turboCooldown > 0) player.turboCooldown -= dt;
+    if (player.magnetTimer > 0) player.magnetTimer -= dt;
     if (player.wobble > 0) player.wobble -= dt;
 
-    player.fireCooldown -= dt;
-    if (autoFire && player.fireCooldown <= 0 && !bossDefeated) {
-      firePlayerShot(false);
-      player.fireCooldown = hasSonic ? 0.36 : (hasSpread ? 0.33 : 0.27);
-    }
-    player.assistTimer -= dt;
-    if (player.assistTimer <= 0 && !bossDefeated) {
-      firePlayerShot(true);
-      player.assistTimer = 2.6;
+    if (cfg.canShoot && !bossDefeated) {
+      player.fireCooldown -= dt;
+      if (autoFire && player.fireCooldown <= 0) {
+        firePlayerShot(false);
+        player.fireCooldown = hasSonic ? 0.38 : (hasSpread ? 0.35 : 0.30);
+      }
+      player.assistTimer -= dt;
+      if (player.assistTimer <= 0) {
+        firePlayerShot(true);
+        player.assistTimer = 3.0;
+      }
     }
 
     if (!bossPhase) {
@@ -523,34 +563,60 @@ G.Screens.flight = function (root, missionId) {
       if (elapsed >= cfg.duration) spawnBoss();
       updateHud();
 
+      // Mode-specific calmer spawning!
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
-        spawnTimer = missionId === 'belt' ? 0.72 : (missionId === 'flight1' ? 1.08 : 0.88);
-        const x = 58 + Math.random() * (W - 116);
-        if (missionId === 'flight1') {
-          obstacles.push({ kind: 'sat', x, y: -45, vx: (Math.random() - 0.5) * 55, vy: 220, r: 26, hp: 2, rot: 0 });
-        } else if (missionId === 'flight2') {
-          const isJelly = Math.random() < 0.55;
-          obstacles.push({ kind: isJelly ? 'jelly' : 'rock', x, y: -45, vx: Math.sin(x) * 55, vy: isJelly ? 195 : 245, r: 27, hp: isJelly ? 1 : 2, rot: 0 });
-        } else if (missionId === 'belt') {
-          const big = Math.random() < 0.62;
-          obstacles.push({ kind: 'asteroid', x, y: -55, vx: (Math.random() - 0.5) * 65, vy: big ? 200 : 265, r: big ? 36 : 21, hp: big ? 3 : 1, gold: big, rot: Math.random() * 6 });
-        } else if (missionId === 'flight4') {
-          obstacles.push({ kind: 'ice', x, y: -48, vx: (Math.random() - 0.5) * 70, vy: 255, r: 26, hp: 2, rot: 0 });
-        } else {
-          obstacles.push({ kind: 'gust', x, y: -48, vx: (Math.random() < 0.5 ? -95 : 95), vy: 235, r: 26, hp: 2, rot: 0 });
+        const x = 64 + Math.random() * (W - 128);
+        if (cfg.mode === 'blaster') {
+          spawnTimer = 1.45;
+          obstacles.push({ kind: 'sat', x, y: -45, vx: (Math.random() - 0.5) * 35, vy: 135, r: 26, hp: 2, rot: 0 });
+        } else if (cfg.mode === 'rings') {
+          spawnTimer = 1.55;
+          obstacles.push({ kind: 'jelly', x, y: -45, vx: Math.sin(x) * 38, vy: 128, r: 26, hp: 1, rot: 0 });
+        } else if (cfg.mode === 'dodge') {
+          // Pure Asteroid Belt Dodge! Readable tumbling rocks with clear gaps
+          spawnTimer = 1.05;
+          const big = Math.random() < 0.55;
+          obstacles.push({ kind: 'asteroid', x, y: -55, vx: (Math.random() - 0.5) * 42, vy: big ? 138 : 165, r: big ? 38 : 24, hp: 99, gold: big, rot: Math.random() * 6 });
+        } else if (cfg.mode === 'gallery') {
+          // Rainbow Ice-Comet Blaster Gallery!
+          spawnTimer = 0.95;
+          const cols = ['#9BF6FF', '#FF758F', '#FFD166', '#67D59C', '#C77DFF'];
+          obstacles.push({ kind: 'ice', x, y: -48, vx: (Math.random() - 0.5) * 45, vy: 148, r: 27, hp: 2, color: cols[Math.floor(Math.random() * cols.length)], rot: 0 });
+        } else if (cfg.mode === 'slalom') {
+          spawnTimer = 1.35;
+          obstacles.push({ kind: 'gust', x, y: -48, vx: windDir * 45, vy: 145, r: 25, hp: 2, rot: 0 });
+        } else if (cfg.mode === 'kuiper_dodge') {
+          // Giant frozen cometbergs with long glowing tails to weave past!
+          spawnTimer = 1.15;
+          obstacles.push({ kind: 'cometberg', x, y: -60, vx: (Math.random() - 0.5) * 32, vy: 152, r: 34, hp: 99, rot: 0 });
+        } else if (cfg.mode === 'catcher') {
+          // Sleepy Shadow-Puffs to gently avoid while catching Wish-Comets!
+          spawnTimer = 1.65;
+          obstacles.push({ kind: 'puff', x, y: -48, vx: (Math.random() - 0.5) * 38, vy: 125, r: 26, hp: 99, rot: 0 });
         }
       }
 
       pickupTimer -= dt;
       if (pickupTimer <= 0) {
-        pickupTimer = 1.0;
-        const x = 60 + Math.random() * (W - 120);
-        pickups.push({ kind: Math.random() < 0.32 ? 'ring' : 'bolt', x, y: -40, vy: 215, r: Math.random() < 0.32 ? 36 : 18 });
+        const x = 68 + Math.random() * (W - 136);
+        if (cfg.mode === 'rings') {
+          pickupTimer = 1.05;
+          pickups.push({ kind: 'ring', x, y: -42, vy: 142, r: 42 });
+        } else if (cfg.mode === 'catcher') {
+          pickupTimer = 0.82;
+          pickups.push({ kind: 'wish', x, y: -40, vy: 138, r: 24 });
+        } else {
+          pickupTimer = 1.15;
+          pickups.push({ kind: Math.random() < 0.36 ? 'ring' : 'bolt', x, y: -40, vy: 145, r: Math.random() < 0.36 ? 38 : 18 });
+        }
       }
+    } else if (bossDefeated && cfg.bossType === 'none') {
+      winDelay += dt;
+      if (winDelay > 1.55) { finishFlight(); return; }
     }
 
-    // Scroll stars downward!
+    // Calmer parallax stars
     stars.forEach(s => {
       s.y += s.spd * speedMult * dt;
       if (s.y > H + 8) { s.y = -8; s.x = Math.random() * W; }
@@ -559,15 +625,32 @@ G.Screens.flight = function (root, missionId) {
     bullets.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; });
     bullets = bullets.filter(b => b.y > -40 && b.x > -40 && b.x < W + 40);
 
+    // Pickups (with Magnet Pull during Turbo/Magnet!)
     pickups.forEach(p => {
       p.y += p.vy * speedMult * dt;
-      if (Math.hypot(p.x - player.x, p.y - player.y) < p.r + 34) {
+      if (player.magnetTimer > 0 || cfg.mode === 'catcher') {
+        const pullRange = player.magnetTimer > 0 ? 220 : 120;
+        const dist = Math.hypot(player.x - p.x, player.y - p.y);
+        if (dist < pullRange && dist > 1) {
+          p.x += ((player.x - p.x) / dist) * 260 * dt;
+          p.y += ((player.y - p.y) / dist) * 260 * dt;
+        }
+      }
+      const catchRad = cfg.mode === 'catcher' ? 54 : 36;
+      if (Math.hypot(p.x - player.x, p.y - player.y) < p.r + catchRad) {
         p.collected = true;
         if (p.kind === 'ring') {
-          boltsCollected += 5;
-          player.turboTimer = Math.max(player.turboTimer, 1.0);
+          ringCombo++;
+          boltsCollected += 4 + Math.min(6, ringCombo);
+          player.turboTimer = Math.max(player.turboTimer, 0.9);
           G.Audio.ring();
-          burst(p.x, p.y, ['#FFD166', '#5CE1E6', '#FFF'], 12);
+          burst(p.x, p.y, ['#FFD166', '#5CE1E6', '#FFF'], 14);
+          if (cfg.mode === 'rings' && ringCombo >= 2) say(`✨ Ring Combo x${ringCombo}!! Super speed!!`);
+        } else if (p.kind === 'wish') {
+          caughtWishes++;
+          boltsCollected += 4;
+          G.Audio.chime(caughtWishes % 5);
+          burst(p.x, p.y, ['#FFE066', '#C77DFF', '#7BDFF2'], 16);
         } else {
           boltsCollected += 2;
           G.Audio.bolt();
@@ -578,75 +661,77 @@ G.Screens.flight = function (root, missionId) {
     });
     pickups = pickups.filter(p => !p.collected && p.y < H + 60);
 
-    const newMiniRocks = [];
+    // Obstacles
     obstacles.forEach(o => {
       o.x += o.vx * dt;
       o.y += o.vy * speedMult * dt;
-      o.rot += dt * 2.0;
+      o.rot += dt * 1.4;
       if (o.x < 36 || o.x > W - 36) o.vx *= -1;
 
-      bullets.forEach(b => {
-        if (!b.dead && !o.dead && Math.hypot(b.x - o.x, b.y - o.y) < b.r + o.r) {
-          b.pierce--;
-          if (b.pierce <= 0) b.dead = true;
-          o.hp--;
-          burst(b.x, b.y, ['#7BDFF2', '#FFD166'], 6);
-          if (o.hp <= 0) {
-            o.dead = true;
-            G.Audio.pop();
-            boltsCollected += o.gold ? 4 : 2;
-            updateHud();
-            burst(o.x, o.y, ['#FFD166', '#FF758F', '#67D59C', '#7BDFF2'], 15);
-            if (o.kind === 'asteroid' && o.gold) {
-              pickups.push({ kind: 'bolt', x: o.x, y: o.y, vy: 155, r: 18 });
-              newMiniRocks.push(
-                { kind: 'asteroid', x: o.x - 14, y: o.y, vx: -85, vy: 225, r: 17, hp: 1, gold: false, rot: 0 },
-                { kind: 'asteroid', x: o.x + 14, y: o.y, vx: 85, vy: 225, r: 17, hp: 1, gold: false, rot: 1 }
-              );
+      if (cfg.canShoot) {
+        bullets.forEach(b => {
+          if (!b.dead && !o.dead && Math.hypot(b.x - o.x, b.y - o.y) < b.r + o.r) {
+            b.pierce--;
+            if (b.pierce <= 0) b.dead = true;
+            o.hp--;
+            burst(b.x, b.y, ['#7BDFF2', '#FFD166'], 6);
+            if (o.hp <= 0) {
+              o.dead = true;
+              G.Audio.pop();
+              boltsCollected += cfg.mode === 'gallery' ? 4 : 2;
+              updateHud();
+              burst(o.x, o.y, [o.color || '#FFD166', '#FF758F', '#67D59C', '#7BDFF2'], 16);
             }
           }
-        }
-      });
+        });
+      }
 
-      if (!o.dead && Math.hypot(o.x - player.x, o.y - player.y) < o.r + 25) {
+      if (!o.dead && Math.hypot(o.x - player.x, o.y - player.y) < o.r + 24) {
         o.dead = true;
-        bonkPlayer();
+        if (player.turboTimer > 0) {
+          // Turbo Shield bounces obstacles away harmlessly for bonus bolts!
+          G.Audio.boing();
+          boltsCollected += 2;
+          burst(o.x, o.y, ['#5CE1E6', '#FFD166'], 14);
+          updateHud();
+        } else {
+          bonkPlayer();
+        }
       }
     });
-    obstacles = obstacles.filter(o => !o.dead && o.y < H + 70).concat(newMiniRocks);
+    obstacles = obstacles.filter(o => !o.dead && o.y < H + 90);
     bullets = bullets.filter(b => !b.dead);
 
-    // Boss hovering across the TOP!
+    // Boss at Top
     if (boss) {
       boss.t += dt;
       if (!boss.dizzy) {
-        boss.y += (boss.ty - boss.y) * Math.min(1, dt * 3);
-        boss.x = W / 2 + Math.sin(boss.t * 1.8) * (W * 0.31);
+        boss.y += (boss.ty - boss.y) * Math.min(1, dt * 2.5);
+        boss.x = W / 2 + Math.sin(boss.t * 1.35) * (W * 0.28);
         boss.shotCd -= dt;
         if (boss.shotCd <= 0) {
           if (boss.type === 'clank') {
-            boss.shotCd = 2.4;
+            boss.shotCd = 2.7;
             superOrbs.push({
               x: boss.x, y: boss.y + 42,
-              vx: (player.x - boss.x) * 0.42,
-              vy: 290,
-              r: 25,
-              returned: false
+              vx: (player.x - boss.x) * 0.35,
+              vy: 195, // Calm, readable soccer volley drop!
+              r: 26, returned: false
             });
-            say('Super-Orb coming DOWN! Kick or tap VOLLEY!');
+            say('⚽ Super-Orb dropping into the Kick Zone! Tap VOLLEY! or kick it!');
           } else {
-            boss.shotCd = boss.type === 'ufo' ? 2.0 : 1.55;
+            boss.shotCd = 2.1;
             obstacles.push({
               kind: boss.type === 'ufo' ? 'flash' : 'jelly',
               x: boss.x, y: boss.y + 38,
-              vx: (player.x - boss.x) * 0.42,
-              vy: 255,
+              vx: (player.x - boss.x) * 0.32,
+              vy: 175,
               r: 22, hp: 1, rot: 0
             });
           }
         }
 
-        if (boss.type !== 'clank') {
+        if (boss.type !== 'clank' && cfg.canShoot) {
           bullets.forEach(b => {
             if (!b.dead && Math.hypot(b.x - boss.x, b.y - boss.y) < 56) {
               b.dead = true;
@@ -664,29 +749,27 @@ G.Screens.flight = function (root, missionId) {
           });
         }
       } else {
-        boss.y -= 130 * dt;
-        boss.x += 35 * dt;
+        boss.y -= 120 * dt;
+        boss.x += 32 * dt;
         winDelay += dt;
-        if (winDelay > 1.75) { finishFlight(); return; }
+        if (winDelay > 1.7) { finishFlight(); return; }
       }
     }
 
-    // Captain Clank Super-Orbs (vertical volley!)
+    // Captain Clank Super-Orbs
     superOrbs.forEach(orb => {
       orb.x += orb.vx * dt;
       orb.y += orb.vy * dt;
       if (orb.x < 34 || orb.x > W - 34) orb.vx *= -1;
-
-      if (!orb.returned && Math.hypot(orb.x - player.x, orb.y - player.y) < orb.r + 44) {
+      if (!orb.returned && Math.hypot(orb.x - player.x, orb.y - player.y) < orb.r + 48) {
         orb.returned = true;
-        orb.vy = -720;
-        orb.vx = boss ? (boss.x - orb.x) * 1.5 : 0;
+        orb.vy = -660;
+        orb.vx = boss ? (boss.x - orb.x) * 1.4 : 0;
         G.Audio.kick();
         burst(orb.x, orb.y, ['#FFD166', '#FFFFFF', '#5CE1E6'], 16);
-        say('WHOA!! Rocket Volley Straight UP!!');
+        say('WHOA!! Rocket Kick Volley Straight UP!!');
       }
-
-      if (orb.returned && boss && !boss.dizzy && Math.hypot(orb.x - boss.x, orb.y - boss.y) < 66) {
+      if (orb.returned && boss && !boss.dizzy && Math.hypot(orb.x - boss.x, orb.y - boss.y) < 68) {
         orb.dead = true;
         boss.hp--;
         G.Audio.boing();
@@ -714,51 +797,59 @@ G.Screens.flight = function (root, missionId) {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Vertical Solar Wind lanes (Flight 2)
-    if (missionId === 'flight2') {
-      ctx.strokeStyle = 'rgba(255, 209, 102, 0.14)';
-      ctx.lineWidth = 7;
+    // Mode-specific visual atmosphere!
+    if (cfg.mode === 'rings') {
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.16)';
+      ctx.lineWidth = 8;
       for (let i = 0; i < 3; i++) {
         const wx = 110 + i * 160;
-        ctx.beginPath();
-        ctx.moveTo(wx, 0);
-        ctx.bezierCurveTo(wx - 22, H * 0.35, wx + 22, H * 0.65, wx, H);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(wx, 0); ctx.bezierCurveTo(wx - 22, H * 0.35, wx + 22, H * 0.65, wx, H); ctx.stroke();
       }
+    } else if (cfg.mode === 'slalom' && windDir !== 0) {
+      ctx.fillStyle = 'rgba(99, 210, 255, 0.16)';
+      ctx.font = 'bold 42px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(windDir < 0 ? '⬅️ 🌬️ ⬅️' : '➡️ 🌬️ ➡️', W / 2, H * 0.32);
+    } else if (cfg.bossType === 'clank' && bossPhase && !bossDefeated) {
+      ctx.fillStyle = 'rgba(255, 209, 102, 0.08)';
+      ctx.fillRect(0, H * 0.42, W, H * 0.48);
+      ctx.fillStyle = 'rgba(255, 209, 102, 0.45)';
+      ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('⚽ GOLDEN KICK ZONE ⚽', W / 2, H * 0.46);
     }
 
-    // Vertical Parallax Stars
+    // Parallax Stars
     stars.forEach(s => {
       ctx.fillStyle = s.col;
-      ctx.fillRect(s.x, s.y, s.r, s.r * (player.turboTimer > 0 ? 5.5 : 1.7));
+      ctx.fillRect(s.x, s.y, s.r, s.r * (player.turboTimer > 0 ? 5.2 : 1.6));
     });
+
+    // Mode Banner Pill inside top of canvas
+    ctx.save();
+    ctx.fillStyle = 'rgba(11, 16, 38, 0.72)';
+    ctx.strokeStyle = '#5CE1E6'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(W / 2 - 125, 10, 250, 26, 13); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFE066'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(cfg.modeBadge, W / 2, 28);
+    ctx.restore();
 
     // Pickups
     pickups.forEach(p => {
       ctx.save();
       ctx.translate(p.x, p.y);
       if (p.kind === 'ring') {
-        ctx.strokeStyle = '#FFD166';
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.r, 13, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = '#5CE1E6';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.r - 6, 8, 0, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r, 14, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#5CE1E6'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r - 6, 8, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (p.kind === 'wish') {
+        ctx.fillStyle = 'rgba(255, 224, 102, 0.32)';
+        ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '26px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🌟', 0, 9);
       } else {
-        ctx.fillStyle = '#FFD166';
-        ctx.strokeStyle = '#2B241D';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, 14, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#2B241D';
-        ctx.font = 'bold 14px sans-serif';
-        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFD166'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2B241D'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('★', 0, 5);
       }
       ctx.restore();
@@ -768,118 +859,71 @@ G.Screens.flight = function (root, missionId) {
     obstacles.forEach(o => {
       ctx.save();
       ctx.translate(o.x, o.y);
-      ctx.rotate(o.rot);
-      if (o.kind === 'jelly') {
-        ctx.fillStyle = '#C77DFF';
-        ctx.strokeStyle = '#FFF';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#2B241D';
-        ctx.beginPath();
-        ctx.arc(-7, -4, 3.5, 0, Math.PI * 2);
-        ctx.arc(7, -4, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (o.kind === 'sat') {
-        ctx.fillStyle = '#7BDFF2';
-        ctx.fillRect(-30, -8, 60, 16);
-        ctx.fillStyle = '#E0E1DD';
-        ctx.strokeStyle = '#2B241D';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(-14, -14, 28, 28, 6);
-        ctx.fill();
-        ctx.stroke();
-      } else if (o.kind === 'ice') {
-        ctx.fillStyle = '#9BF6FF';
-        ctx.strokeStyle = '#FFF';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(0, -o.r); ctx.lineTo(o.r * 0.85, 0); ctx.lineTo(0, o.r); ctx.lineTo(-o.r * 0.85, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (o.kind === 'gust') {
-        ctx.fillStyle = '#63D2FF';
-        ctx.strokeStyle = '#FFF';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#102A43';
-        ctx.font = 'bold 18px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('🌀', 0, 6);
-      } else if (o.kind === 'flash') {
-        ctx.fillStyle = '#FFF3B0';
-        ctx.beginPath();
-        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.font = '18px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('📸', 0, 6);
+      if (o.kind === 'cometberg') {
+        // Long glowing icy comet tail pointing upward!
+        const tGrad = ctx.createLinearGradient(0, 0, 0, -90);
+        tGrad.addColorStop(0, 'rgba(155, 246, 255, 0.72)');
+        tGrad.addColorStop(1, 'rgba(155, 246, 255, 0)');
+        ctx.fillStyle = tGrad;
+        ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(0, -92); ctx.lineTo(22, 0); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#9BF6FF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(0, 0, o.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (o.kind === 'puff') {
+        ctx.fillStyle = '#6C649E'; ctx.strokeStyle = '#C77DFF'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, o.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFF'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('😴', 0, 5);
       } else {
-        ctx.fillStyle = o.gold ? '#8D6E63' : '#7A7285';
-        ctx.strokeStyle = '#2B241D';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        if (o.gold) {
-          ctx.fillStyle = '#FFD166';
-          ctx.beginPath();
-          ctx.arc(-8, -6, 7, 0, Math.PI * 2);
-          ctx.arc(10, 8, 5, 0, Math.PI * 2);
-          ctx.fill();
+        ctx.rotate(o.rot);
+        if (o.kind === 'jelly') {
+          ctx.fillStyle = '#C77DFF'; ctx.strokeStyle = '#FFF'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 0, o.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#2B241D';
+          ctx.beginPath(); ctx.arc(-7, -4, 3.5, 0, Math.PI * 2); ctx.arc(7, -4, 3.5, 0, Math.PI * 2); ctx.fill();
+        } else if (o.kind === 'sat') {
+          ctx.fillStyle = '#7BDFF2'; ctx.fillRect(-30, -8, 60, 16);
+          ctx.fillStyle = '#E0E1DD'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(-14, -14, 28, 28, 6); ctx.fill(); ctx.stroke();
+        } else if (o.kind === 'ice') {
+          ctx.fillStyle = o.color || '#9BF6FF'; ctx.strokeStyle = '#FFF'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(0, -o.r); ctx.lineTo(o.r * 0.85, 0); ctx.lineTo(0, o.r); ctx.lineTo(-o.r * 0.85, 0); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else if (o.kind === 'gust') {
+          ctx.fillStyle = '#63D2FF'; ctx.strokeStyle = '#FFF'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 0, o.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🌀', 0, 6);
+        } else if (o.kind === 'flash') {
+          ctx.fillStyle = '#FFF3B0'; ctx.beginPath(); ctx.arc(0, 0, o.r, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📸', 0, 6);
+        } else {
+          ctx.fillStyle = o.gold ? '#8D6E63' : '#7A7285'; ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(0, 0, o.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (o.gold) {
+            ctx.fillStyle = '#FFD166';
+            ctx.beginPath(); ctx.arc(-8, -6, 7, 0, Math.PI * 2); ctx.arc(10, 8, 5, 0, Math.PI * 2); ctx.fill();
+          }
         }
       }
       ctx.restore();
     });
 
-    // Boss at Top
+    // Boss
     if (boss) {
       ctx.save();
       ctx.translate(boss.x, boss.y);
       if (boss.dizzy) {
-        ctx.fillStyle = '#FF758F';
-        ctx.strokeStyle = '#FFF';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(0, 0, 56, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.font = '28px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('😵‍💫🎉', 0, 10);
+        ctx.fillStyle = '#FF758F'; ctx.strokeStyle = '#FFF'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('😵‍💫🎉', 0, 10);
       } else {
-        const bodyCol = boss.type === 'clank' ? '#F2B705'
-          : boss.type === 'slime' ? '#9B5DE5'
-          : boss.type === 'disco' ? '#FF595E'
-          : boss.type === 'pinwheel' ? '#52D18F' : '#4CC9F0';
-        ctx.fillStyle = bodyCol;
-        ctx.strokeStyle = '#FFF';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.ellipse(0, 12, 62, 26, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+        const bodyCol = boss.type === 'clank' ? '#F2B705' : (boss.type === 'slime' ? '#9B5DE5' : (boss.type === 'disco' ? '#FF595E' : (boss.type === 'pinwheel' ? '#52D18F' : '#4CC9F0')));
+        ctx.fillStyle = bodyCol; ctx.strokeStyle = '#FFF'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(0, 12, 62, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#D0F4FF';
-        ctx.beginPath();
-        ctx.arc(0, -5, 34, Math.PI, 0);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, -5, 34, Math.PI, 0); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#2B241D';
-        ctx.beginPath();
-        ctx.arc(-11, -13, 4.2, 0, Math.PI * 2);
-        ctx.arc(11, -13, 4.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#FFD166';
-        ctx.font = 'bold 15px sans-serif';
-        ctx.textAlign = 'center';
+        ctx.beginPath(); ctx.arc(-11, -13, 4.2, 0, Math.PI * 2); ctx.arc(11, -13, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFD166'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(`${cfg.bossLabel} (${boss.hp}${boss.type === 'clank' ? ' ⚽' : ''})`, 0, -48);
       }
       ctx.restore();
@@ -890,120 +934,72 @@ G.Screens.flight = function (root, missionId) {
       ctx.save();
       ctx.translate(orb.x, orb.y);
       ctx.fillStyle = orb.returned ? '#FFD166' : '#FFFFFF';
-      ctx.strokeStyle = orb.returned ? '#FF6B6B' : '#5CE1E6';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.arc(0, 0, orb.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.font = '23px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('⚽', 0, 8);
+      ctx.strokeStyle = orb.returned ? '#FF6B6B' : '#5CE1E6'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(0, 0, orb.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.font = '23px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('⚽', 0, 8);
       ctx.restore();
     });
 
-    // Player Bullets
+    // Bullets
     bullets.forEach(b => {
       ctx.save();
       ctx.translate(b.x, b.y);
       if (b.kind === 'sonic') {
-        ctx.strokeStyle = '#FFD166';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, b.r, 10, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = '#5CE1E6';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, b.r * 0.65, 6, 0, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.ellipse(0, 0, b.r, 10, 0, 0, Math.PI * 2); ctx.stroke();
       } else {
         ctx.fillStyle = b.color;
-        ctx.beginPath();
-        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
         if (b.kind === 'note') {
-          ctx.fillStyle = '#2B241D';
-          ctx.font = 'bold 13px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('♪', 0, 4);
+          ctx.fillStyle = '#2B241D'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('♪', 0, 4);
         }
       }
       ctx.restore();
     });
 
-    // Player Rocket (UPWARD Vertical Orientation!)
+    // Player Rocket (UPWARD Vertical!)
     ctx.save();
     ctx.translate(player.x, player.y);
     if (player.wobble > 0) ctx.rotate(Math.sin(player.wobble * 40) * 0.25);
 
-    const flameLen = player.turboTimer > 0 ? 52 : 26 + Math.random() * 10;
+    // Wide Star-Net aura in Star-Catcher mode or Magnet Shield!
+    if (cfg.mode === 'catcher' || player.magnetTimer > 0) {
+      ctx.strokeStyle = player.magnetTimer > 0 ? '#FFD166' : 'rgba(123, 223, 242, 0.7)';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    const flameLen = player.turboTimer > 0 ? 52 : 24 + Math.random() * 9;
     ctx.fillStyle = hasRainbow ? '#FF595E' : '#FF7B29';
-    ctx.beginPath();
-    ctx.moveTo(-14, 34); ctx.lineTo(0, 34 + flameLen); ctx.lineTo(14, 34);
-    ctx.closePath();
-    ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-14, 34); ctx.lineTo(0, 34 + flameLen); ctx.lineTo(14, 34); ctx.closePath(); ctx.fill();
     ctx.fillStyle = hasRainbow ? '#5CE1E6' : '#FFD166';
-    ctx.beginPath();
-    ctx.moveTo(-8, 34); ctx.lineTo(0, 34 + flameLen * 0.65); ctx.lineTo(8, 34);
-    ctx.closePath();
-    ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-8, 34); ctx.lineTo(0, 34 + flameLen * 0.65); ctx.lineTo(8, 34); ctx.closePath(); ctx.fill();
 
-    // Wings
-    ctx.fillStyle = paint.trim;
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(-16, 8); ctx.lineTo(-36, 36); ctx.lineTo(-16, 28);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(16, 8); ctx.lineTo(36, 36); ctx.lineTo(16, 28);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    ctx.fillStyle = paint.trim; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(-16, 8); ctx.lineTo(-36, 36); ctx.lineTo(-16, 28); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(16, 8); ctx.lineTo(36, 36); ctx.lineTo(16, 28); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    // Hull
     ctx.fillStyle = paint.hex;
-    ctx.beginPath();
-    ctx.roundRect(-18, -22, 36, 56, 14);
-    ctx.fill();
-    ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-18, -22, 36, 56, 14); ctx.fill(); ctx.stroke();
 
-    // Nose Cone pointing UP
     ctx.fillStyle = paint.trim;
-    ctx.beginPath();
-    ctx.moveTo(-18, -18);
-    ctx.quadraticCurveTo(0, -52, 18, -18);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-18, -18); ctx.quadraticCurveTo(0, -52, 18, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    // Cockpit Window
     ctx.fillStyle = '#C4EEFF';
-    ctx.beginPath();
-    ctx.arc(0, -4, 10, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#2B241D';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -4, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#2B241D'; ctx.lineWidth = 2.5; ctx.stroke();
 
     if (player.invuln > 0) {
-      ctx.strokeStyle = '#5CE1E6';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(0, 0, 48, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = '#5CE1E6'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 48, 0, Math.PI * 2); ctx.stroke();
     }
     ctx.restore();
 
     particles.forEach(p => {
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, p.life);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     });
     ctx.globalAlpha = 1;
 

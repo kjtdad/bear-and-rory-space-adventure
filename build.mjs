@@ -20,6 +20,8 @@ const jsFiles = [
   'src/screens/saturn.js',
   'src/screens/uranus.js',
   'src/screens/neptune.js',
+  'src/screens/kuiper.js',
+  'src/screens/oort.js',
   'src/app.js'
 ];
 const js = jsFiles.map(f => `\n/* ---- ${f} ---- */\n` + read(f)).join('\n');
@@ -29,7 +31,7 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bear & Rory's Solar System Adventure — Full Edition! Build a custom rocket and explore the Moon, Mars, Asteroid Belt, Europa, Saturn, Uranus, and Neptune!">
+  <meta name="description" content="Bear & Rory's Solar System Adventure — Solo or Co-op! Explore from Earth to Pluto, the Kuiper Belt, and the Oort Cloud!">
   <meta name="theme-color" content="#213462">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -42,6 +44,7 @@ ${css}
 </head>
 <body>
   <div id="app"></div>
+  <div id="autosave-toast" class="autosave-toast" aria-live="polite">💾 Saved!</div>
   <div id="sr-live" class="visually-hidden" aria-live="polite"></div>
 
   <dialog id="mission-log-dialog" closedby="any" aria-labelledby="mission-log-title"></dialog>
@@ -58,4 +61,4 @@ ${js}
 `;
 
 fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
-console.log('Built Full Edition index.html successfully (' + Math.round(html.length / 1024) + ' KB)');
+console.log('Built Extended Edition index.html successfully (' + Math.round(html.length / 1024) + ' KB)');

@@ -21,7 +21,7 @@ G.Screens.hangar = function (root) {
   ];
 
   let activeTab = 'nose';
-  let copilotLine = pilot.copilotLines.hangarWelcome;
+  let copilotLine = slot.turnBanner || pilot.copilotLines.hangarWelcome;
   let copilotMood = 'happy';
   let launchMode = false;
   let switches = [false, false, false];
@@ -30,7 +30,11 @@ G.Screens.hangar = function (root) {
   let popRocket = false;
 
   function unlockLabel(part) {
-    const names = { moon: '🌙 Moon', mars: '🔴 Mars', belt: '☄️ Belt', europa: '🧊 Europa', saturn: '🪐 Saturn', uranus: '💠 Uranus', neptune: '🔵 Neptune' };
+    const names = {
+      moon: '🌙 Moon', mars: '🔴 Mars', belt: '☄️ Belt', europa: '🧊 Europa',
+      saturn: '🪐 Saturn', uranus: '💠 Uranus', neptune: '🔵 Neptune',
+      kuiper: '💜 Kuiper', oort: '🌌 Oort'
+    };
     if (part.unlockMission) return `Win ${names[part.unlockMission] || part.unlockMission}`;
     if (part.cost) return `⭐ ${part.cost} Bolts`;
     return '';
@@ -158,7 +162,7 @@ G.Screens.hangar = function (root) {
 
     root.innerHTML = `
       <div class="screen-shell hangar-screen storybook-bg">
-        ${G.renderTopBar('Earth Hangar', { showMap: slot.completed.hangar })}
+        ${G.renderTopBar('Earth Hangar', { showMap: slot.completed.hangar, allowCoopSwap: true })}
         <main class="hangar-main">
           <section class="hangar-pad-panel" aria-label="Rocket launchpad">
             <div class="rocket-name-bar">

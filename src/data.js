@@ -1,5 +1,6 @@
 // ============================================================
-// Bear & Rory's Solar System Adventure — Full Game Data & Saves
+// Bear & Rory's Solar System Adventure — Full Solar System Data
+// 3 Auto-Save Slots (Bear, Rory, Co-op) + 9 Beacons (Earth -> Oort Cloud)
 // ============================================================
 
 window.G = window.G || {};
@@ -21,7 +22,7 @@ G.PILOTS = {
     hair: '#5A3A22',
     badgeIcon: '🎵🎨',
     tagline: 'Music & Art Explorer',
-    missionNote: 'Bringing music and color to the whole solar system!',
+    missionNote: 'Bringing music and color all the way to the Oort Cloud!',
     defaultRocketName: "Bear's Star Cruiser",
     rocketNameChoices: [
       "Bear's Star Cruiser",
@@ -41,18 +42,22 @@ G.PILOTS = {
         "Nice!! Can we put a soccer sticker on it too?"
       ],
       hangarLaunch: "Flip all 3 switches, Captain Bear! Ready for liftoff!",
-      mapIntro: "Tap any glowing planet or rocket route to blast off!",
-      flight1Start: "Slide left & right to steer upward, Bear! Boop that goofy UFO!",
+      mapIntro: "Tap any glowing planet or flight route to blast off!",
+      flight1Start: "Slide to steer upward & blast that Photobomb UFO, Bear!",
       flight1Win: "Haha! That UFO got dizzy! Moon landing time!",
-      flight2Start: "Surf the gold solar wind upward! Pop those jelly blobs!",
-      flight2Win: "Awesome flying, Bear! Planet Mars is right ahead!",
-      beltStart: "Whoa, the Asteroid Belt! Blast shiny gold rocks for bolts!",
-      beltBoss: "It's Captain Clank up top! Volley his glowing soccer orb right back UP!",
-      beltWin: "WHAT A GOAL!! We unlocked the Outer Solar System, Bear!!",
-      flight4Start: "Ice comets ahead, Bear! Watch out for the spinning Disco-Bot!",
-      flight4Win: "Groovy flying! Saturn's giant musical rings are right ahead!",
-      flight5Start: "Whoa, sideways comet gusts! Boop that silly Pinwheel UFO!",
+      flight2Start: "Ring Dash! Zip through golden speed rings & pop jelly bubbles!",
+      flight2Win: "Awesome ring surfing, Bear! Planet Mars is right ahead!",
+      beltStart: "Shields Up! Dodge & weave past the asteroids — no blasters needed!",
+      beltBoss: "It's Captain Clank! Volley his glowing soccer orb right back UP!",
+      beltWin: "WHAT A GOAL!! We dodged the Asteroid Belt, Bear!!",
+      flight4Start: "Blaster Gallery! Shatter the rainbow Ice Comets & boop Disco-Bot!",
+      flight4Win: "Groovy blasting! Saturn's giant musical rings are right ahead!",
+      flight5Start: "Sideways Gust Slalom! Ride the wind gusts & weave through gates!",
       flight5Win: "Woohoo! Onward to sideways Uranus and windy Neptune!",
+      flight6Start: "Kuiper Belt Dodge! Weave past giant icy comet tails & surf slipstreams!",
+      flight6Win: "Epic flying, Bear! Look — Pluto's heart is glowing ahead!",
+      flight7Start: "Oort Star-Catcher! Catch golden Wish-Comets with your Star-Net!",
+      flight7Win: "Magical flying, Bear! We reached the edge of the Solar System!",
       moonHint1: "Listen close, Bear! Tap 'Hear Again' anytime to replay the tune!",
       moonHint2: "Drag back on the Moon-Orb (or tap KICK!) to float a curved shot into the goal!",
       marsHint1: "Tap the silver mirrors to bounce sunlight right onto Beep's back!",
@@ -61,7 +66,9 @@ G.PILOTS = {
       europaHint2: "Tap every glowing sparkle on the ice block to chisel your masterpiece!",
       saturnHint: "Tap each glowing ring to spin its golden star-gate straight to the top!",
       uranusHint: "Tap the Gravity Tilt buttons to roll the ball sideways into the glowing goal!",
-      neptuneHint: "Match the wind clues to tune the vanes, then conduct the Solar Symphony!"
+      neptuneHint: "Match the wind clues to tune the vanes, then conduct the Solar Symphony!",
+      kuiperHint: "Connect the glowing stars in number order, then match the frozen space cards!",
+      oortHint: "Aim each baby comet into the glowing golden ring to give it a bright tail!"
     }
   },
   rory: {
@@ -79,7 +86,7 @@ G.PILOTS = {
     hair: '#6B4423',
     badgeIcon: '⚽ #19',
     tagline: 'Soccer Star & Clue Reader',
-    missionNote: 'Scoring cosmic goals & solving space clues!',
+    missionNote: 'Scoring cosmic goals & solving clues to the Oort Cloud!',
     defaultRocketName: "Rory's Goal Rocket",
     rocketNameChoices: [
       "Rory's Goal Rocket",
@@ -96,21 +103,25 @@ G.PILOTS = {
         "Whoa Rory, that looks like a champion's rocket!",
         "Cool choice! Adding my artistic approval!",
         "Ooh, slick! That's #19 style right there!",
-        "Nice pick, Rory! Ready to explore the galaxy!"
+        "Nice pick, Rory! Ready to explore the whole galaxy!"
       ],
       hangarLaunch: "Flip all 3 launch switches, Captain Rory! 3... 2... 1...",
       mapIntro: "You're the Captain, Rory! Tap a glowing stop to launch!",
-      flight1Start: "Slide to steer upward, Rory! Watch out for that silly UFO!",
+      flight1Start: "Slide to steer upward & boop that silly UFO, Rory!",
       flight1Win: "Great flying, Rory! Touchdown on the Moon!",
-      flight2Start: "Catch the gold speed streams! Pop those wobbly slime bubbles!",
+      flight2Start: "Golden Ring Dash! Fly through speed rings & pop jelly bubbles!",
       flight2Win: "Woohoo! We made it to the Red Planet, Rory!",
-      beltStart: "Asteroid Belt time! Blast space rocks for gold bolts!",
+      beltStart: "Dodge & Weave! Steer safely around the tumbling asteroids!",
       beltBoss: "Captain Clank is tossing space balls! Volley them straight UP like Lamine Yamal!",
-      beltWin: "GOLAZO!! Outer Solar System unlocked, Captain Rory!!",
-      flight4Start: "Dodge the icy comets, Rory! Boop that goofy Disco-Bot!",
-      flight4Win: "Super flying! Time to spin Saturn's musical rings!",
-      flight5Start: "Zoom past those gusty comets! Boop the Pinwheel UFO!",
-      flight5Win: "Awesome job, Rory! Ready for sideways gravity on Uranus!",
+      beltWin: "GOLAZO!! Asteroid Belt cleared, Captain Rory!!",
+      flight4Start: "Blaster Gallery! Blast the rainbow Ice Comets & boop Disco-Bot!",
+      flight4Win: "Super blasting! Time to spin Saturn's musical rings!",
+      flight5Start: "Sideways Gust Slalom! Watch the wind arrows & steer past Pinwheel UFO!",
+      flight5Win: "Awesome flying, Rory! Ready for sideways gravity on Uranus!",
+      flight6Start: "Kuiper Belt Dodge! Weave around the frozen comet tails!",
+      flight6Win: "Amazing dodging, Rory! Welcome to Pluto & the Kuiper Belt!",
+      flight7Start: "Oort Star-Catcher! Scoop up golden Wish-Comets into our Star-Net!",
+      flight7Win: "CHAMPION PILOT!! Welcome to the Oort Cloud, Rory!!",
       moonHint1: "Match the glowing crystal colors and notes! Tap 'Hear Again' anytime!",
       moonHint2: "Curve it just like Lamine! Pull back on the ball or tap KICK!",
       marsHint1: "Tap the silver mirrors to bounce sunlight onto Beep's solar panel!",
@@ -119,7 +130,9 @@ G.PILOTS = {
       europaHint2: "Tap the sparkling spots to carve a cool ice sculpture!",
       saturnHint: "Tap the colored rings so all three golden star-gates line up at the top!",
       uranusHint: "Tap Down, Left, Up, or Right to flip sideways gravity and score!",
-      neptuneHint: "Read the wind clues to aim the gusts, then tap the glowing chimes!"
+      neptuneHint: "Read the wind clues to aim the gusts, then tap the glowing chimes!",
+      kuiperHint: "Tap the glowing numbered stars to draw the constellation, then flip matching cards!",
+      oortHint: "Launch each sleepy comet through the glowing golden ring!"
     }
   }
 };
@@ -136,7 +149,8 @@ G.PARTS = {
     { id: 'body-explorer', name: 'Explorer Hull', icon: '🚀', unlockedByDefault: true, stat: 'Sturdy' },
     { id: 'body-stripe', name: 'Barça Stripes', icon: '🔴', unlockedByDefault: true, stat: 'Team #19!' },
     { id: 'body-studio', name: 'Art Studio Pod', icon: '🎨', unlockedByDefault: true, stat: 'Creative!' },
-    { id: 'body-mega', name: 'Mega Shield Hull', icon: '🛡️', unlockMission: 'belt', stat: '+2 Shields!' }
+    { id: 'body-mega', name: 'Mega Shield Hull', icon: '🛡️', unlockMission: 'belt', stat: '+2 Shields!' },
+    { id: 'body-oort', name: 'Oort Aurora Hull', icon: '🌌', unlockMission: 'oort', stat: '+2 Shields & Glow!' }
   ],
   wings: [
     { id: 'wings-classic', name: 'Swept Fins', icon: '✈️', unlockedByDefault: true, stat: 'Smooth' },
@@ -147,7 +161,8 @@ G.PARTS = {
   boosters: [
     { id: 'boost-dual', name: 'Twin Thrusters', icon: '🔥', unlockedByDefault: true, stat: 'Reliable' },
     { id: 'boost-rainbow', name: 'Paint Trail', icon: '🌈', cost: 20, stat: 'Colorful!' },
-    { id: 'boost-turbo', name: 'Moon Turbos', icon: '💫', unlockMission: 'moon', stat: 'Super Speed!' }
+    { id: 'boost-turbo', name: 'Moon Turbos', icon: '💫', unlockMission: 'moon', stat: 'Super Speed!' },
+    { id: 'boost-comet', name: 'Comet-Tail Jets', icon: '☄️', unlockMission: 'kuiper', stat: 'Ultra Glide!' }
   ],
   blaster: [
     { id: 'blast-bubble', name: 'Bubble Zapper', icon: '🫧', unlockedByDefault: true, stat: 'Pop! Pop!' },
@@ -174,100 +189,68 @@ G.PARTS = {
     { id: 'belt-trophy', name: 'Golden Goal', emoji: '🏆', unlockMission: 'belt' },
     { id: 'europa-ice', name: 'Ice Penguin', emoji: '🐧', unlockMission: 'europa' },
     { id: 'saturn-dj', name: 'Ring DJ', emoji: '🪐', unlockMission: 'saturn' },
-    { id: 'neptune-crown', name: 'Solar Champion', emoji: '👑', unlockMission: 'neptune' }
+    { id: 'neptune-crown', name: 'Neptune Star', emoji: '🌊', unlockMission: 'neptune' },
+    { id: 'pluto-heart', name: 'Pluto Heart', emoji: '💜', unlockMission: 'kuiper' },
+    { id: 'oort-crown', name: 'Galaxy Champion', emoji: '👑', unlockMission: 'oort' }
   ]
 };
 
 G.FACTS = {
-  earth: {
-    id: 'earth',
-    title: 'Earth — Our Home Base',
-    badge: '🌍',
-    color: '#3B9AC6',
-    headline: 'A Rocket Needs Speed!',
-    fact: 'To blast off from Earth into space, a real rocket zooms faster than 25,000 miles per hour — over 30 times faster than a jet airplane!'
-  },
-  moon: {
-    id: 'moon',
-    title: 'The Moon — Bouncy Gravity',
-    badge: '🌙',
-    color: '#7B74B8',
-    headline: 'Super High Soccer Kicks!',
-    fact: 'Gravity on the Moon is 6 times weaker than on Earth. If Rory kicked a soccer ball on the Moon, it would soar 6 times farther in slow motion!'
-  },
-  mars: {
-    id: 'mars',
-    title: 'Mars — The Red Planet',
-    badge: '🔴',
-    color: '#D96B43',
-    headline: 'Iron Dust Makes Mars Red!',
-    fact: 'Mars looks rusty red because its dust is packed with iron — and it is home to Olympus Mons, a volcano three times taller than Mount Everest!'
-  },
-  belt: {
-    id: 'belt',
-    title: 'The Asteroid Belt',
-    badge: '☄️',
-    color: '#E59F29',
-    headline: 'Tumbling Space Rocks!',
-    fact: 'Between Mars and Jupiter floats a giant ring of leftover space rocks from when our solar system formed — with tons of open space between them!'
-  },
-  europa: {
-    id: 'europa',
-    title: 'Europa — Jupiter’s Ice Moon',
-    badge: '🧊',
-    color: '#38A3D1',
-    headline: 'A Giant Hidden Ocean!',
-    fact: 'Europa is covered in a smooth shell of solid ice like a giant skating rink — and scientists believe a huge salty ocean hides underneath!'
-  },
-  saturn: {
-    id: 'saturn',
-    title: 'Saturn — The Ringed Giant',
-    badge: '🪐',
-    color: '#D49A3A',
-    headline: 'Millions of Spinning Ice Jewels!',
-    fact: 'Saturn’s famous rings stretch wider than 20 Earths side-by-side, made of billions of glittering chunks of ice and rock spinning like a giant record!'
-  },
-  uranus: {
-    id: 'uranus',
-    title: 'Uranus — The Sideways Planet',
-    badge: '💠',
-    color: '#2EA3B7',
-    headline: 'It Rolls Like a Soccer Ball!',
-    fact: 'Uranus is tilted almost completely on its side (98 degrees!), so instead of spinning upright like a top, it rolls around the Sun like a soccer ball!'
-  },
-  neptune: {
-    id: 'neptune',
-    title: 'Neptune — Supersonic Winds',
-    badge: '🔵',
-    color: '#3A5CCC',
-    headline: 'Fastest Winds in Space!',
-    fact: 'Deep-blue Neptune is the farthest major planet from the Sun and has howling supersonic winds zooming over 1,200 miles per hour!'
-  }
+  earth: { id: 'earth', title: 'Earth — Our Home Base', badge: '🌍', color: '#3B9AC6', headline: 'A Rocket Needs Speed!', fact: 'To blast off from Earth into space, a real rocket zooms faster than 25,000 miles per hour — over 30 times faster than a jet airplane!' },
+  moon: { id: 'moon', title: 'The Moon — Bouncy Gravity', badge: '🌙', color: '#7B74B8', headline: 'Super High Soccer Kicks!', fact: 'Gravity on the Moon is 6 times weaker than on Earth. If Rory kicked a soccer ball on the Moon, it would soar 6 times farther in slow motion!' },
+  mars: { id: 'mars', title: 'Mars — The Red Planet', badge: '🔴', color: '#D96B43', headline: 'Iron Dust Makes Mars Red!', fact: 'Mars looks rusty red because its dust is packed with iron — and it is home to Olympus Mons, a volcano three times taller than Mount Everest!' },
+  belt: { id: 'belt', title: 'The Asteroid Belt', badge: '☄️', color: '#E59F29', headline: 'Tumbling Space Rocks!', fact: 'Between Mars and Jupiter floats a giant ring of leftover space rocks from when our solar system formed — with tons of open space between them!' },
+  europa: { id: 'europa', title: 'Europa — Jupiter’s Ice Moon', badge: '🧊', color: '#38A3D1', headline: 'A Giant Hidden Ocean!', fact: 'Europa is covered in a smooth shell of solid ice like a giant skating rink — and scientists believe a huge salty ocean hides underneath!' },
+  saturn: { id: 'saturn', title: 'Saturn — The Ringed Giant', badge: '🪐', color: '#D49A3A', headline: 'Millions of Spinning Ice Jewels!', fact: 'Saturn’s famous rings stretch wider than 20 Earths side-by-side, made of billions of glittering chunks of ice and rock spinning like a giant record!' },
+  uranus: { id: 'uranus', title: 'Uranus — The Sideways Planet', badge: '💠', color: '#2EA3B7', headline: 'It Rolls Like a Soccer Ball!', fact: 'Uranus is tilted almost completely on its side (98 degrees!), so instead of spinning upright like a top, it rolls around the Sun like a soccer ball!' },
+  neptune: { id: 'neptune', title: 'Neptune — Supersonic Winds', badge: '🔵', color: '#3A5CCC', headline: 'Fastest Winds in Space!', fact: 'Deep-blue Neptune has howling supersonic winds zooming over 1,200 miles per hour — faster than the speed of sound on Earth!' },
+  kuiper: { id: 'kuiper', title: 'The Kuiper Belt & Pluto', badge: '💜', color: '#8E62C4', headline: 'Pluto Has a Giant Heart!', fact: 'Past Neptune lies the icy Kuiper Belt, home to dwarf planet Pluto — which has a real giant heart-shaped glacier made of frozen nitrogen!' },
+  oort: { id: 'oort', title: 'The Oort Cloud', badge: '🌌', color: '#4A6FE3', headline: 'Where Long-Tail Comets Live!', fact: 'Way out at the farthest edge of our Solar System floats the giant spherical Oort Cloud — a frosty nursery holding billions of icy comets!' }
 };
 
-G.BEACON_KEYS = ['moon', 'mars', 'belt', 'europa', 'saturn', 'uranus', 'neptune'];
+G.BEACON_KEYS = ['moon', 'mars', 'belt', 'europa', 'saturn', 'uranus', 'neptune', 'kuiper', 'oort'];
 
 G.countBeacons = function (slot) {
   return G.BEACON_KEYS.filter(k => slot.completed && slot.completed[k]).length;
 };
 
-G.createDefaultSlot = function (pilotId) {
-  const p = G.PILOTS[pilotId];
+// Pick a random puzzle variant index (0..count-1) avoiding repeating the last one!
+G.pickVariant = function (puzzleKey, count) {
+  const slot = G.getSlot();
+  slot.lastVariants = slot.lastVariants || {};
+  const prev = slot.lastVariants[puzzleKey];
+  let idx = Math.floor(Math.random() * count);
+  if (count > 1 && idx === prev) {
+    idx = (idx + 1 + Math.floor(Math.random() * (count - 1))) % count;
+  }
+  slot.lastVariants[puzzleKey] = idx;
+  G.saveStore(true); // silent save
+  return idx;
+};
+
+G.createDefaultSlot = function (slotId) {
+  const isCoop = slotId === 'coop';
+  const starterPilot = isCoop ? (Math.random() < 0.5 ? 'bear' : 'rory') : slotId;
+  const p = G.PILOTS[starterPilot];
   return {
-    pilotId,
+    slotId,
+    isCoop,
+    currentPilotId: starterPilot,
+    turnBanner: isCoop ? `Random draw: Captain ${p.name} goes first!` : '',
     bolts: 15,
     beacons: 0,
     rocket: {
-      name: p.defaultRocketName,
+      name: isCoop ? 'Team Bear & Rory #19' : p.defaultRocketName,
       nose: 'nose-classic',
-      body: pilotId === 'rory' ? 'body-stripe' : 'body-studio',
+      body: isCoop ? 'body-stripe' : (starterPilot === 'rory' ? 'body-stripe' : 'body-studio'),
       wings: 'wings-classic',
       boosters: 'boost-dual',
       blaster: 'blast-bubble',
-      paint: p.defaultPaint,
-      sticker: p.defaultSticker
+      paint: isCoop ? 'sunny-gold' : p.defaultPaint,
+      sticker: isCoop ? 'star19' : p.defaultSticker
     },
     purchasedParts: [],
+    lastVariants: {},
     completed: {
       hangar: false,
       flight1: false,
@@ -280,26 +263,28 @@ G.createDefaultSlot = function (pilotId) {
       saturn: false,
       flight5: false,
       uranus: false,
-      neptune: false
+      neptune: false,
+      flight6: false,
+      kuiper: false,
+      flight7: false,
+      oort: false
     },
     facts: ['earth'],
-    highScores: {
-      flight1: 0,
-      flight2: 0,
-      belt: 0,
-      flight4: 0,
-      flight5: 0
-    }
+    highScores: {}
   };
 };
 
-G.mergeSlot = function (pilotId, saved) {
-  const def = G.createDefaultSlot(pilotId);
+G.mergeSlot = function (slotId, saved) {
+  const def = G.createDefaultSlot(slotId);
   if (!saved) return def;
   const merged = Object.assign({}, def, saved);
+  merged.slotId = slotId;
+  merged.isCoop = slotId === 'coop';
+  merged.currentPilotId = saved.currentPilotId || (slotId === 'coop' ? def.currentPilotId : slotId);
   merged.rocket = Object.assign({}, def.rocket, saved.rocket || {});
   merged.completed = Object.assign({}, def.completed, saved.completed || {});
   merged.highScores = Object.assign({}, def.highScores, saved.highScores || {});
+  merged.lastVariants = Object.assign({}, saved.lastVariants || {});
   merged.facts = Array.isArray(saved.facts) ? saved.facts : def.facts;
   merged.purchasedParts = Array.isArray(saved.purchasedParts) ? saved.purchasedParts : [];
   merged.beacons = G.countBeacons(merged);
@@ -316,7 +301,8 @@ G.loadStore = function () {
         handedness: parsed.handedness === 'left' ? 'left' : 'right',
         slots: {
           bear: G.mergeSlot('bear', parsed.slots?.bear),
-          rory: G.mergeSlot('rory', parsed.slots?.rory)
+          rory: G.mergeSlot('rory', parsed.slots?.rory),
+          coop: G.mergeSlot('coop', parsed.slots?.coop)
         }
       };
     }
@@ -326,15 +312,31 @@ G.loadStore = function () {
     handedness: 'right',
     slots: {
       bear: G.createDefaultSlot('bear'),
-      rory: G.createDefaultSlot('rory')
+      rory: G.createDefaultSlot('rory'),
+      coop: G.createDefaultSlot('coop')
     }
   };
 };
 
-G.saveStore = function () {
+G.saveStore = function (silent = false) {
   try {
     localStorage.setItem(G.STORAGE_KEY, JSON.stringify(G.store));
+    if (!silent && typeof G.flashAutoSave === 'function') {
+      G.flashAutoSave();
+    }
   } catch (e) {}
+};
+
+// Advance Co-op turn after completing any mission!
+G.advanceCoopTurn = function () {
+  const slot = G.getSlot();
+  if (!slot.isCoop) return null;
+  const nextId = slot.currentPilotId === 'bear' ? 'rory' : 'bear';
+  slot.currentPilotId = nextId;
+  G.activePilotId = nextId;
+  slot.turnBanner = `Pass to Captain ${G.PILOTS[nextId].name} for the next mission!`;
+  G.saveStore();
+  return G.PILOTS[nextId];
 };
 
 G.isPartUnlocked = function (slot, part) {
