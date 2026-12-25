@@ -1,5 +1,5 @@
 // ============================================================
-// Screen 1: Title & Dual Save-Slot Pilot Selector
+// Screen 1: Title & Dual Save-Slot Pilot Selector (Zero-Scroll)
 // ============================================================
 
 window.G = window.G || {};
@@ -20,8 +20,8 @@ G.Screens.title = function (root) {
       <article class="slot-card ${pilotId}">
         <div class="slot-top">
           <div class="slot-portraits">
-            ${G.Art.astronautSVG(pilotId, { size: 92, mood: 'happy' })}
-            ${G.Art.rocketSVG(slot.rocket, { size: 58, flames: false })}
+            ${G.Art.astronautSVG(pilotId, { size: 84, mood: 'happy' })}
+            ${G.Art.rocketSVG(slot.rocket, { size: 52, flames: false })}
           </div>
           <div>
             <h2 class="slot-title">${p.name}’s Mission</h2>
@@ -29,19 +29,19 @@ G.Screens.title = function (root) {
           </div>
         </div>
 
-        <p style="font-weight:700; color: var(--ink-soft); font-size:0.96rem;">
+        <p style="font-weight:700; color: var(--ink-soft); font-size:0.92rem;">
           “${p.missionNote}”
         </p>
 
         <div class="slot-copilot-note">
-          ${G.Art.astronautSVG(copilot.id, { size: 32, mood: 'cheer' })}
+          ${G.Art.astronautSVG(copilot.id, { size: 28, mood: 'cheer' })}
           <span>Copilot: <strong>${copilot.name}</strong> rides with you!</span>
         </div>
 
         <div class="slot-stats">
           <span class="mini-pill">🚀 ${G.escapeHtml(slot.rocket.name)}</span>
           <span class="mini-pill">⭐ ${slot.bolts} Bolts</span>
-          <span class="mini-pill">💎 ${slot.beacons}/3 Beacons</span>
+          <span class="mini-pill">💎 ${G.countBeacons(slot)}/7 Beacons</span>
         </div>
 
         <button type="button" class="btn ${btnClass} slot-play-btn" data-play-slot="${pilotId}" id="play-slot-${pilotId}">
@@ -52,12 +52,12 @@ G.Screens.title = function (root) {
   }
 
   root.innerHTML = `
-    <main class="title-screen storybook-bg">
+    <main class="screen-shell title-screen storybook-bg">
       <div class="title-stars" aria-hidden="true"></div>
       <header class="title-header">
-        <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure</div>
-        <h1 class="title-h1">Build Your Rocket &amp; Explore Space!</h1>
-        <p class="title-sub">Pick your astronaut save slot — your brother jumps in as Copilot!</p>
+        <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure — Full Edition</div>
+        <h1 class="title-h1">Build Your Rocket &amp; Explore All 8 Worlds!</h1>
+        <p class="title-sub">Pick your astronaut save slot — your brother hops in as Copilot!</p>
       </header>
 
       <section class="slot-grid" aria-label="Choose your astronaut save slot">
@@ -68,6 +68,9 @@ G.Screens.title = function (root) {
       <footer class="title-footer">
         <button type="button" class="btn btn-soft" id="title-sound-btn">
           ${G.store.muted ? '🔇 Sound: Off' : '🔊 Sound: On'}
+        </button>
+        <button type="button" class="btn btn-soft" id="title-hand-btn">
+          🤚 Flight Buttons: ${G.store.handedness === 'left' ? 'Left Hand' : 'Right Hand'}
         </button>
         <button type="button" class="btn btn-soft" id="open-saves-btn">
           ⚙️ Manage Save Slots
@@ -80,20 +83,21 @@ G.Screens.title = function (root) {
     btn.addEventListener('click', () => {
       G.Audio.unlock();
       G.Audio.snap();
-      const pilotId = btn.getAttribute('data-play-slot');
-      G.activePilotId = pilotId;
+      G.activePilotId = btn.getAttribute('data-play-slot');
       const slot = G.getSlot();
-      // First time goes straight to Earth Rocket Hangar; returning goes to Solar System Map
-      if (!slot.completed.hangar) {
-        G.navigate('hangar');
-      } else {
-        G.navigate('map');
-      }
+      G.navigate(slot.completed.hangar ? 'map' : 'hangar');
     });
   });
 
   root.querySelector('#title-sound-btn').addEventListener('click', () => {
     G.toggleMute();
+    G.Screens.title(root);
+  });
+
+  root.querySelector('#title-hand-btn').addEventListener('click', () => {
+    G.Audio.tap();
+    G.store.handedness = G.store.handedness === 'left' ? 'right' : 'left';
+    G.saveStore();
     G.Screens.title(root);
   });
 

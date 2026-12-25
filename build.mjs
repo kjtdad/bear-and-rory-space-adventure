@@ -9,12 +9,17 @@ const jsFiles = [
   'src/data.js',
   'src/audio.js',
   'src/art.js',
+  'src/canvasArt.js',
   'src/screens/title.js',
   'src/screens/hangar.js',
   'src/screens/map.js',
   'src/screens/flight.js',
   'src/screens/moon.js',
   'src/screens/mars.js',
+  'src/screens/europa.js',
+  'src/screens/saturn.js',
+  'src/screens/uranus.js',
+  'src/screens/neptune.js',
   'src/app.js'
 ];
 const js = jsFiles.map(f => `\n/* ---- ${f} ---- */\n` + read(f)).join('\n');
@@ -24,7 +29,7 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bear & Rory's Solar System Adventure — Build a custom rocket, explore the Moon and Mars, and blast through the Asteroid Belt!">
+  <meta name="description" content="Bear & Rory's Solar System Adventure — Full Edition! Build a custom rocket and explore the Moon, Mars, Asteroid Belt, Europa, Saturn, Uranus, and Neptune!">
   <meta name="theme-color" content="#213462">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -53,4 +58,4 @@ ${js}
 `;
 
 fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
-console.log('Built index.html successfully (' + Math.round(html.length / 1024) + ' KB)');
+console.log('Built Full Edition index.html successfully (' + Math.round(html.length / 1024) + ' KB)');

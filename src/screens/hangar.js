@@ -1,5 +1,5 @@
 // ============================================================
-// Screen 2: Earth Rocket Hangar (Build, Customize & 3-Switch Launch!)
+// Screen 2: Earth Rocket Hangar (Zero-Scroll Workshop & Launch)
 // ============================================================
 
 window.G = window.G || {};
@@ -14,8 +14,8 @@ G.Screens.hangar = function (root) {
     { key: 'nose', label: '🔺 Nose' },
     { key: 'body', label: '🚀 Body' },
     { key: 'wings', label: '⚡ Wings' },
-    { key: 'boosters', label: '🔥 Boosters' },
-    { key: 'blaster', label: '🫧 Blaster' },
+    { key: 'boosters', label: '🔥 Boost' },
+    { key: 'blaster', label: '🫧 Zap' },
     { key: 'paint', label: '🎨 Paint' },
     { key: 'sticker', label: '⭐ Sticker' }
   ];
@@ -30,9 +30,8 @@ G.Screens.hangar = function (root) {
   let popRocket = false;
 
   function unlockLabel(part) {
-    if (part.unlockMission === 'moon') return '🌙 Unlock on Moon';
-    if (part.unlockMission === 'mars') return '🔴 Unlock on Mars';
-    if (part.unlockMission === 'belt') return '☄️ Unlock in Belt';
+    const names = { moon: '🌙 Moon', mars: '🔴 Mars', belt: '☄️ Belt', europa: '🧊 Europa', saturn: '🪐 Saturn', uranus: '💠 Uranus', neptune: '🔵 Neptune' };
+    if (part.unlockMission) return `Win ${names[part.unlockMission] || part.unlockMission}`;
     if (part.cost) return `⭐ ${part.cost} Bolts`;
     return '';
   }
@@ -59,17 +58,14 @@ G.Screens.hangar = function (root) {
       popRocket = true;
       copilotLine = `Awesome upgrade! We unlocked ${part.name}!`;
       copilotMood = 'amazed';
-      G.announce(`Unlocked and equipped ${part.name}`);
       render();
     } else if (part.cost) {
       G.Audio.gentleOops();
-      copilotLine = `We need ${part.cost} Star Bolts for ${part.name}! Let's collect more in space!`;
-      copilotMood = 'happy';
+      copilotLine = `We need ${part.cost} Star Bolts for ${part.name}! Collect more in space!`;
       render();
     } else {
       G.Audio.gentleOops();
-      copilotLine = `Complete the ${part.unlockMission.toUpperCase()} mission to unlock ${part.name}!`;
-      copilotMood = 'happy';
+      copilotLine = `Complete ${part.unlockMission.toUpperCase()} to unlock ${part.name}!`;
       render();
     }
   }
@@ -94,15 +90,10 @@ G.Screens.hangar = function (root) {
         G.saveStore();
         render();
         setTimeout(() => {
-          // First-time players launch right into Flight 1 to the Moon, or Solar Map if already done!
-          if (!slot.completed.flight1) {
-            G.navigate('flight1');
-          } else {
-            G.navigate('map');
-          }
-        }, 1450);
+          G.navigate(!slot.completed.flight1 ? 'flight1' : 'map');
+        }, 1400);
       }
-    }, 650);
+    }, 620);
   }
 
   function render() {
@@ -116,14 +107,10 @@ G.Screens.hangar = function (root) {
       if (activeTab === 'paint') {
         visual = `<span class="paint-swatch" style="background: linear-gradient(135deg, ${part.hex} 60%, ${part.trim} 60%);"></span>`;
       } else if (activeTab === 'sticker' && part.id === 'star19') {
-        visual = `<div class="part-icon" style="background:#0B4F9C;color:#F4C430;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:2px solid #2B241D;">19</div>`;
+        visual = `<div class="part-icon" style="background:#0B4F9C;color:#F4C430;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:1rem;border:2px solid #2B241D;">19</div>`;
       }
 
-      const metaText = equipped
-        ? '✓ On Rocket!'
-        : unlocked
-          ? (part.stat || 'Ready!')
-          : (canBuy ? `Tap to Buy: ⭐ ${part.cost}` : unlockLabel(part));
+      const metaText = equipped ? '✓ Equipped' : (unlocked ? (part.stat || 'Ready!') : (canBuy ? `Buy: ⭐ ${part.cost}` : unlockLabel(part)));
 
       return `
         <button type="button"
@@ -139,25 +126,19 @@ G.Screens.hangar = function (root) {
 
     const rightPanelContent = launchMode ? `
       <div class="ignition-panel">
-        <h2 style="font-size:1.45rem; font-weight:900;">🚀 Launch Control Panel</h2>
-        <p style="font-weight:700; color:var(--ink-soft); margin-top:4px;">
-          Flip all 3 glowing switches to blast off into space!
-        </p>
+        <h2 style="font-size:1.35rem; font-weight:900;">🚀 Launch Control Panel</h2>
+        <p style="font-weight:700; color:var(--ink-soft); margin-top:4px;">Flip all 3 switches to blast off!</p>
         <div class="switch-row">
           ${['⛽ Fuel', '🛡️ Shields', '🎵 Space Tunes'].map((lbl, idx) => `
             <button type="button" class="launch-switch ${switches[idx] ? 'on' : ''}" data-switch="${idx}" ${launching ? 'disabled' : ''}>
               <span class="switch-lamp" aria-hidden="true"></span>
               <span>${lbl}</span>
-              <span style="font-size:0.78rem;">${switches[idx] ? 'READY!' : 'TAP!'}</span>
+              <span style="font-size:0.75rem;">${switches[idx] ? 'READY!' : 'TAP!'}</span>
             </button>
           `).join('')}
         </div>
         ${countdownText ? `<div class="countdown-big" aria-live="polite">${countdownText}</div>` : ''}
-        ${!launching ? `
-          <div style="margin-top:10px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-soft" id="cancel-launch-btn">← Keep Building</button>
-          </div>
-        ` : ''}
+        ${!launching ? `<button type="button" class="btn btn-soft" id="cancel-launch-btn">← Keep Building</button>` : ''}
       </div>
     ` : `
       <div class="part-tabs" role="tablist" aria-label="Rocket parts">
@@ -168,43 +149,36 @@ G.Screens.hangar = function (root) {
           </button>
         `).join('')}
       </div>
-      <div class="part-grid" aria-label="Available parts">
-        ${partCardsHTML}
-      </div>
+      <div class="part-grid" aria-label="Available parts">${partCardsHTML}</div>
       <div class="launch-cta-row">
-        <span style="font-size:0.88rem; font-weight:800; color:var(--ink-soft);">
-          Tip: Tap (or drag!) any part onto your rocket!
-        </span>
-        <button type="button" class="btn btn-go" id="ready-launch-btn" style="font-size:1.15rem; padding:13px 26px;">
-          🚀 Ready to Launch!
-        </button>
+        <span style="font-size:0.84rem; font-weight:800; color:var(--ink-soft);">Tap or drag parts onto your rocket!</span>
+        <button type="button" class="btn btn-go" id="ready-launch-btn" style="font-size:1.08rem; padding:11px 22px;">🚀 Ready to Launch!</button>
       </div>
     `;
 
     root.innerHTML = `
-      <div class="hangar-screen storybook-bg">
-        ${G.renderTopBar('Earth Rocket Hangar', { showMap: slot.completed.hangar })}
+      <div class="screen-shell hangar-screen storybook-bg">
+        ${G.renderTopBar('Earth Hangar', { showMap: slot.completed.hangar })}
         <main class="hangar-main">
-          <section class="hangar-pad-panel" aria-label="Rocket launchpad preview">
+          <section class="hangar-pad-panel" aria-label="Rocket launchpad">
             <div class="rocket-name-bar">
               <label for="rocket-name-input" class="visually-hidden">Rocket Name</label>
-              <input id="rocket-name-input" class="rocket-name-input" type="text" maxlength="24"
-                value="${G.escapeHtml(slot.rocket.name)}" />
-              <button type="button" class="btn btn-soft" id="cycle-name-btn" aria-label="Pick a fun rocket name" title="Pick a fun name">🎲</button>
+              <input id="rocket-name-input" class="rocket-name-input" type="text" maxlength="24" value="${G.escapeHtml(slot.rocket.name)}" />
+              <button type="button" class="btn btn-soft" id="cycle-name-btn" aria-label="Pick a fun rocket name">🎲</button>
             </div>
 
             <div class="rocket-stage" id="rocket-drop-zone">
               <div class="rocket-stage-wrap">
-                <div class="float-gentle">${G.Art.astronautSVG(pilot.id, { size: 78, fullBody: true, mood: launching ? 'cheer' : 'happy' })}</div>
+                <div class="float-gentle">${G.Art.astronautSVG(pilot.id, { size: 70, fullBody: true, mood: launching ? 'cheer' : 'happy' })}</div>
                 <div class="${launching ? 'rocket-liftoff' : (popRocket ? 'rocket-pop' : '')}">
-                  ${G.Art.rocketSVG(slot.rocket, { size: 175, flames: launching || switches.every(Boolean) })}
+                  ${G.Art.rocketSVG(slot.rocket, { size: 158, flames: launching || switches.every(Boolean) })}
                 </div>
               </div>
             </div>
 
-            <div class="copilot-bar" style="width:100%;">
+            <div class="copilot-bar">
               <button type="button" class="copilot-avatar-btn ${copilot.id}" id="copilot-chat-btn" aria-label="Chat with Copilot ${copilot.name}">
-                ${G.Art.astronautSVG(copilot.id, { size: 62, mood: copilotMood })}
+                ${G.Art.astronautSVG(copilot.id, { size: 50, mood: copilotMood })}
               </button>
               <div class="copilot-text-wrap">
                 <div class="copilot-name">Copilot ${copilot.name}</div>
@@ -213,7 +187,7 @@ G.Screens.hangar = function (root) {
             </div>
           </section>
 
-          <section class="hangar-builder-panel" aria-label="Rocket parts workshop">
+          <section class="hangar-builder-panel" aria-label="Rocket workshop">
             ${rightPanelContent}
           </section>
         </main>
@@ -223,7 +197,6 @@ G.Screens.hangar = function (root) {
     popRocket = false;
     G.bindTopBar(root);
 
-    // Rocket name input & random fun name dice
     const nameInput = root.querySelector('#rocket-name-input');
     nameInput.addEventListener('input', () => {
       slot.rocket.name = nameInput.value.trim() || pilot.defaultRocketName;
@@ -232,13 +205,11 @@ G.Screens.hangar = function (root) {
     root.querySelector('#cycle-name-btn').addEventListener('click', () => {
       G.Audio.tap();
       const choices = pilot.rocketNameChoices;
-      const idx = choices.indexOf(slot.rocket.name);
-      slot.rocket.name = choices[(idx + 1) % choices.length];
+      slot.rocket.name = choices[(choices.indexOf(slot.rocket.name) + 1) % choices.length];
       G.saveStore();
       copilotLine = `"${slot.rocket.name}" — awesome ship name!`;
       render();
     });
-
     root.querySelector('#copilot-chat-btn').addEventListener('click', () => {
       G.Audio.tap();
       const lines = pilot.copilotLines.hangarPart;
@@ -249,36 +220,22 @@ G.Screens.hangar = function (root) {
 
     if (!launchMode) {
       root.querySelectorAll('[data-tab]').forEach(tab => {
-        tab.addEventListener('click', () => {
-          G.Audio.tap();
-          activeTab = tab.getAttribute('data-tab');
-          render();
-        });
+        tab.addEventListener('click', () => { G.Audio.tap(); activeTab = tab.getAttribute('data-tab'); render(); });
       });
-
       const dropZone = root.querySelector('#rocket-drop-zone');
-      dropZone.addEventListener('dragover', e => {
-        e.preventDefault();
-        dropZone.classList.add('drop-ready');
-      });
+      dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drop-ready'); });
       dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-ready'));
       dropZone.addEventListener('drop', e => {
         e.preventDefault();
         dropZone.classList.remove('drop-ready');
-        const partId = e.dataTransfer?.getData('text/plain');
-        const part = G.PARTS[activeTab].find(p => p.id === partId);
+        const part = G.PARTS[activeTab].find(p => p.id === e.dataTransfer?.getData('text/plain'));
         if (part) equipOrBuy(activeTab, part);
       });
-
       root.querySelectorAll('[data-part-id]').forEach(card => {
-        const partId = card.getAttribute('data-part-id');
-        const part = G.PARTS[activeTab].find(p => p.id === partId);
+        const part = G.PARTS[activeTab].find(p => p.id === card.getAttribute('data-part-id'));
         card.addEventListener('click', () => equipOrBuy(activeTab, part));
-        card.addEventListener('dragstart', e => {
-          e.dataTransfer?.setData('text/plain', partId);
-        });
+        card.addEventListener('dragstart', e => e.dataTransfer?.setData('text/plain', part.id));
       });
-
       root.querySelector('#ready-launch-btn').addEventListener('click', () => {
         G.Audio.snap();
         launchMode = true;
@@ -294,21 +251,12 @@ G.Screens.hangar = function (root) {
           const idx = Number(sw.getAttribute('data-switch'));
           switches[idx] = !switches[idx];
           G.Audio.switchFlip(idx);
-          if (switches.every(Boolean)) {
-            startCountdown();
-          } else {
-            render();
-          }
+          if (switches.every(Boolean)) startCountdown();
+          else render();
         });
       });
       const cancelBtn = root.querySelector('#cancel-launch-btn');
-      if (cancelBtn) {
-        cancelBtn.addEventListener('click', () => {
-          G.Audio.tap();
-          launchMode = false;
-          render();
-        });
-      }
+      if (cancelBtn) cancelBtn.addEventListener('click', () => { G.Audio.tap(); launchMode = false; render(); });
     }
   }
 
