@@ -1,0 +1,10 @@
+{
+  "name": "Bear & Rory's Solar System Adventure",
+  "short_name": "Bear & Rory Space",
+  "description": "Build a rocket and explore the Moon, Mars, and the Asteroid Belt!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#213462",
+  "theme_color": "#213462"
+}

@@ -1,0 +1,5216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bear & Rory's Solar System Adventure — Build a custom rocket, explore the Moon and Mars, and blast through the Asteroid Belt!">
+  <meta name="theme-color" content="#213462">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23213462'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='36'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+  <title>Bear &amp; Rory’s Solar System Adventure</title>
+  <style>
+/* ============================================================
+   Bear & Rory's Solar System Adventure — Stylesheet
+   PBS-Storybook World Aesthetic + Retro-Modern Arcade Mode
+   ============================================================ */
+
+:root {
+  --ink: #2B241D;
+  --ink-soft: #594C3F;
+  --cream: #FFFBF2;
+  --cream-warm: #F8EFE0;
+  --card-border: #D9C8AE;
+  --bear-yellow: #F6BD16;
+  --bear-light: #FFF3C4;
+  --rory-red: #D62839;
+  --rory-blue: #0B4F9C;
+  --rory-light: #FFE3E6;
+  --sky-blue: #6EC1E4;
+  --teal: #2A9D8F;
+  --gold: #F4B400;
+  --moon-sky: #252850;
+  --mars-sky: #C85A38;
+  --arcade-bg: #10162E;
+  --arcade-cyan: #5CE1E6;
+  --arcade-gold: #FFD166;
+  --target-size: 44px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-book: 0 6px 0 rgba(43, 36, 29, 0.16), 0 12px 24px rgba(43, 36, 29, 0.12);
+  --shadow-btn: 0 5px 0 #2B241D;
+  --font-rounded: 'SF Pro Rounded', 'Nunito', 'Fredoka', 'Arial Rounded MT Bold', 'Segoe UI Rounded', ui-rounded, system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-rounded);
+  color: var(--ink);
+  background: #1C2747;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+p, li {
+  margin: 0;
+  text-wrap: pretty;
+  line-height: 1.45;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+:where(button, [role="button"]) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  cursor: pointer;
+}
+
+button:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 4px solid #FFE066;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Main App Viewport Shell ---- */
+#app {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Subtle storybook paper grain overlay */
+.storybook-bg {
+  position: relative;
+}
+.storybook-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(#2B241D 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+  z-index: 0;
+}
+
+/* ---- Tactile Storybook Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.btn-primary {
+  background: #FFD166;
+}
+.btn-go {
+  background: #4CC38A;
+  color: #132A1E;
+}
+.btn-bear {
+  background: var(--bear-yellow);
+  color: var(--ink);
+}
+.btn-rory {
+  background: var(--rory-red);
+  color: #FFFDF8;
+}
+.btn-sky {
+  background: #7BDFF2;
+}
+.btn-soft {
+  background: var(--cream-warm);
+  font-size: 0.95rem;
+  padding: 9px 16px;
+}
+.btn-danger {
+  background: #F4A5AE;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+/* ---- Top HUD Bar ---- */
+.top-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(255, 251, 242, 0.96);
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.top-bar-left, .top-bar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-bar .btn-soft {
+  padding: 6px 12px;
+  font-size: 0.88rem;
+}
+
+.pilot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 5px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.pilot-chip.bear { background: var(--bear-light); }
+.pilot-chip.rory { background: var(--rory-light); }
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: #FFF9E6;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* ---- Copilot Bubble (Warm PBS Character Guide) ---- */
+.copilot-bar {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 10px 16px;
+  box-shadow: 0 5px 0 rgba(43, 36, 29, 0.18);
+  max-width: 720px;
+}
+
+.copilot-avatar-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EAF6FF;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.15s ease;
+}
+.copilot-avatar-btn:hover { transform: scale(1.06); }
+.copilot-avatar-btn.bear { background: var(--bear-light); }
+.copilot-avatar-btn.rory { background: var(--rory-light); }
+
+.copilot-text-wrap {
+  min-width: 0;
+  flex: 1;
+}
+.copilot-name {
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.copilot-msg {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ============================================================
+   SCREEN 1: TITLE / PILOT SAVE-SLOT SELECT
+   ============================================================ */
+.title-screen {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 18px 28px;
+  background: linear-gradient(180deg, #213462 0%, #34528A 52%, #597EB8 84%, #8EC2D6 100%);
+  overflow-x: hidden;
+}
+
+.title-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 12% 18%, #FFF7CC 90%, transparent),
+    radial-gradient(2px 2px at 28% 10%, #FFFFFF 90%, transparent),
+    radial-gradient(3px 3px at 45% 22%, #FFE066 90%, transparent),
+    radial-gradient(2px 2px at 66% 12%, #FFFFFF 90%, transparent),
+    radial-gradient(2.5px 2.5px at 84% 20%, #FFF7CC 90%, transparent),
+    radial-gradient(2px 2px at 92% 38%, #FFFFFF 90%, transparent),
+    radial-gradient(2px 2px at 8% 42%, #FFFFFF 90%, transparent),
+    radial-gradient(2.5px 2.5px at 76% 34%, #FFE066 90%, transparent);
+}
+
+.title-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 20px;
+  max-width: 780px;
+}
+
+.title-badge {
+  display: inline-block;
+  background: #FFF9E6;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 5px 16px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  box-shadow: 0 3px 0 var(--ink);
+  margin-bottom: 10px;
+}
+
+.title-h1 {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 900;
+  color: #FFFBF2;
+  text-shadow: 0 4px 0 #1B2440, 0 8px 18px rgba(0,0,0,0.28);
+  letter-spacing: -0.01em;
+}
+
+.title-sub {
+  margin-top: 8px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #EBF4FF;
+}
+
+.slot-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 820px;
+}
+
+.slot-card {
+  position: relative;
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  padding: 20px 20px 22px;
+  box-shadow: 0 8px 0 var(--ink), 0 16px 32px rgba(15, 22, 48, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.18s ease;
+}
+
+.slot-card:hover {
+  transform: translateY(-4px);
+}
+
+.slot-card.bear {
+  background: linear-gradient(180deg, #FFFDF4 0%, #FFF3C7 100%);
+}
+.slot-card.rory {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFE5E8 100%);
+}
+
+.slot-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.slot-portraits {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.slot-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+.slot-role {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.slot-copilot-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.slot-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-pill {
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.slot-play-btn {
+  width: 100%;
+  font-size: 1.25rem;
+  padding: 14px 20px;
+  margin-top: 4px;
+}
+
+.title-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ============================================================
+   SCREEN 2: EARTH ROCKET HANGAR
+   ============================================================ */
+.hangar-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #87CEEB 0%, #C7EBFB 48%, #9BD18B 48.5%, #7CB96E 65%, #E8D5B7 65.5%, #D8BE99 100%);
+}
+
+.hangar-main {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(320px, 1.25fr);
+  gap: 18px;
+  padding: 14px 18px 18px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+@media (max-width: 820px) {
+  .hangar-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hangar-pad-panel {
+  background: rgba(255, 251, 242, 0.88);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-book);
+}
+
+.rocket-name-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.rocket-name-input {
+  flex: 1;
+  max-width: 270px;
+  padding: 8px 14px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+  background: #FFFDF8;
+  color: var(--ink);
+}
+
+.rocket-stage {
+  position: relative;
+  width: 100%;
+  min-height: 265px;
+  border-radius: 22px;
+  border: 3px dashed #B59F7E;
+  background: linear-gradient(180deg, #A2DCF5 0%, #D9F2FC 68%, #9EC98B 68.5%, #B5A999 84%, #8F8476 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.rocket-stage.drop-ready {
+  border-color: #2A9D8F;
+  border-style: solid;
+  box-shadow: inset 0 0 0 4px rgba(42, 157, 143, 0.35);
+}
+
+.rocket-stage-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.rocket-pop {
+  animation: rocketBounce 0.35s ease;
+}
+
+@keyframes rocketBounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.09) translateY(-8px); }
+  100% { transform: scale(1); }
+}
+
+.rocket-liftoff {
+  animation: liftoffAnim 1.4s cubic-bezier(0.4, 0, 0.85, 0.2) forwards;
+}
+
+@keyframes liftoffAnim {
+  0% { transform: translateY(0) scale(1); }
+  20% { transform: translateY(6px) scale(1.03); }
+  100% { transform: translateY(-380px) scale(0.8); opacity: 0; }
+}
+
+.hangar-builder-panel {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-book);
+}
+
+.part-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.part-tab {
+  padding: 8px 13px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--cream-warm);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+.part-tab.active {
+  background: #FFD166;
+  transform: translateY(-2px);
+}
+
+.part-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  flex: 1;
+  align-content: start;
+}
+
+.part-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 4px 0 rgba(43, 36, 29, 0.2);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.part-card:hover {
+  transform: translateY(-2px);
+}
+.part-card.equipped {
+  background: #D8F5E3;
+  box-shadow: 0 4px 0 #2A9D8F;
+}
+.part-card.locked {
+  background: #EFE7D8;
+  opacity: 0.9;
+}
+
+.part-icon {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.paint-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  display: inline-block;
+}
+
+.part-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.part-meta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.launch-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 2px dashed var(--card-border);
+}
+
+/* 3-Switch Ignition Panel */
+.ignition-panel {
+  width: 100%;
+  background: #FFF6DC;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 14px;
+  text-align: center;
+}
+
+.switch-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.launch-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #E9DFCC;
+  font-weight: 900;
+  font-size: 0.96rem;
+  min-width: 106px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.launch-switch.on {
+  background: #67D59C;
+  transform: translateY(-2px);
+}
+.switch-lamp {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #D9534F;
+}
+.launch-switch.on .switch-lamp {
+  background: #FFF275;
+}
+
+.countdown-big {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #D62839;
+  margin: 6px 0;
+}
+
+/* ============================================================
+   SCREEN 3: SOLAR SYSTEM MAP
+   ============================================================ */
+.map-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 20% 20%, #2C4175 0%, #1A274A 58%, #111830 100%);
+  color: #FFFBF2;
+}
+
+.map-body {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.map-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+@media (max-width: 680px) {
+  .map-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stop-card {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 11px 12px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow: 0 6px 0 #0D1326;
+  transition: transform 0.16s ease;
+}
+
+.stop-card.available:hover {
+  transform: translateY(-4px);
+}
+
+.stop-card.next-up {
+  background: #FFF9DC;
+  box-shadow: 0 0 0 4px #FFD166, 0 8px 0 #0D1326;
+}
+
+.stop-card.done {
+  background: #E8F8EE;
+}
+
+.stop-card.locked {
+  background: #D8D4C8;
+  opacity: 0.72;
+}
+
+.stop-orb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+.stop-type-tag {
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink);
+  background: #FFF;
+}
+.stop-type-tag.arcade { background: #C2F8FF; }
+.stop-type-tag.story { background: #FFE8B6; }
+
+.stop-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.stop-desc {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.outer-teaser {
+  background: linear-gradient(90deg, rgba(255, 248, 224, 0.96), rgba(232, 247, 255, 0.96));
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 11px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ============================================================
+   SCREEN 4: ARCADE FLIGHT CANVAS MODE
+   ============================================================ */
+.arcade-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--arcade-bg);
+  color: #FFFBF2;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.arcade-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #18224A;
+  border-bottom: 4px solid #5CE1E6;
+}
+
+.arcade-progress-wrap {
+  flex: 1;
+  min-width: 170px;
+  max-width: 360px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 0.92rem;
+}
+
+.arcade-progress-bar {
+  flex: 1;
+  height: 18px;
+  background: #0B1024;
+  border: 2px solid #5CE1E6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.arcade-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5CE1E6, #FFD166);
+  transition: width 0.12s linear;
+}
+
+.arcade-stage {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px 14px;
+}
+
+#flight-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 1100px;
+  max-height: 610px;
+  border: 4px solid #5CE1E6;
+  border-radius: 22px;
+  background: #0D1229;
+  touch-action: none;
+  display: block;
+}
+
+.arcade-controls-overlay {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  right: 28px;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1068px;
+  margin: 0 auto;
+}
+
+.arcade-copilot-mini {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 251, 242, 0.94);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 6px 12px 6px 6px;
+  max-width: 340px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+}
+
+.arcade-action-btns {
+  pointer-events: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.arcade-btn {
+  min-width: 78px;
+  min-height: 60px;
+  border-radius: 20px;
+  border: 3px solid #FFF;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #10162E;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+  touch-action: manipulation;
+}
+.arcade-btn-zap { background: #5CE1E6; }
+.arcade-btn-turbo { background: #FFD166; }
+.arcade-btn-volley {
+  background: #FF6B6B;
+  color: #FFF;
+  animation: pulseSoft 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes pulseSoft {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+/* ============================================================
+   SCREEN 5 & 6: STORYBOOK PLANETS (MOON & MARS)
+   ============================================================ */
+.planet-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.moon-bg {
+  background: linear-gradient(180deg, #1E254D 0%, #373B75 46%, #7572A8 72%, #C9C3D8 72.5%, #B5AEC9 100%);
+}
+
+.mars-bg {
+  background: linear-gradient(180deg, #E88B5A 0%, #F4B07A 44%, #D96B43 44.5%, #BF5332 76%, #A84429 100%);
+}
+
+.planet-body {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.puzzle-card {
+  flex: 1;
+  background: rgba(255, 251, 242, 0.94);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-book);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.puzzle-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.step-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.step-pill {
+  padding: 5px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--cream-warm);
+}
+.step-pill.active { background: #FFD166; }
+.step-pill.done { background: #7EE0A3; }
+
+/* Moon Puzzle 1: Musical Crystals */
+.moon-choir-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #2B2F63 0%, #4E4D87 65%, #ADA7C4 65.5%, #9B94B4 100%);
+  border: 3px solid var(--ink);
+}
+
+.pebbles-row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 74px;
+}
+
+.crystal-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(68px, 128px));
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+}
+
+.crystal-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 1rem;
+  box-shadow: 0 6px 0 var(--ink);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.crystal-btn.lit {
+  transform: translateY(-8px) scale(1.07);
+  filter: brightness(1.18);
+  box-shadow: 0 0 22px #FFF7B2, 0 8px 0 var(--ink);
+}
+
+/* Moon Puzzle 2: Low-Gravity Soccer Canvas */
+.soccer-canvas-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#moon-soccer-canvas {
+  width: auto;
+  max-width: min(820px, 100%);
+  max-height: 46dvh;
+  aspect-ratio: 16 / 9;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: #22264B;
+  touch-action: none;
+  display: block;
+}
+
+/* Mars Puzzle 1: Solar Mirror Beam */
+#mars-mirror-canvas {
+  width: auto;
+  max-width: min(820px, 100%);
+  max-height: 52dvh;
+  aspect-ratio: 16 / 9;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: #D96B43;
+  touch-action: manipulation;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Mars Puzzle 2: Color Mixing Art Class */
+.mural-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(300px, 1.35fr);
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 780px) {
+  .mural-layout { grid-template-columns: 1fr; }
+}
+
+.mission-clue-card {
+  background: #FFF9E4;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paint-blobs-row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.paint-blob-btn {
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3.5px solid var(--ink);
+  color: #FFF;
+  font-weight: 900;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.12s ease;
+}
+.paint-blob-btn.selected {
+  transform: scale(1.08) translateY(-4px);
+  box-shadow: 0 0 0 4px #2B241D, 0 8px 0 var(--ink);
+}
+
+.mixer-bowl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #FFF;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 12px;
+}
+
+.bowl-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #F4EFE6;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mural-wall-wrap {
+  background: #E8A67D;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mural-svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #F7EDE2;
+  cursor: pointer;
+}
+
+.mural-zone {
+  transition: fill 0.25s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+.mural-zone:hover {
+  opacity: 0.88;
+}
+
+/* ============================================================
+   NATIVE <dialog> MODALS (Modern Web Guidance Compliant)
+   ============================================================ */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  padding: 0;
+  max-width: min(640px, 92vw);
+  width: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 12px 0 rgba(43, 36, 29, 0.25), 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(16, 22, 46, 0.62);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-inner {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.fact-card {
+  background: #FFFDF8;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fact-card.locked {
+  background: #EDE5D6;
+  opacity: 0.7;
+}
+
+/* Ambient Storybook Animations (Opt-in per prefers-reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .float-gentle {
+    animation: floatGentle 3.2s ease-in-out infinite alternate;
+  }
+  .pebble-jump {
+    animation: pebbleJump 0.45s ease-in-out infinite alternate;
+  }
+  .rocket-flame {
+    transform-origin: 100px 212px;
+    animation: flameFlicker 0.22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes floatGentle {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-7px); }
+}
+
+@keyframes pebbleJump {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-14px); }
+}
+
+@keyframes flameFlicker {
+  from { transform: scaleY(0.92) scaleX(0.98); }
+  to { transform: scaleY(1.1) scaleX(1.04); }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="sr-live" class="visually-hidden" aria-live="polite"></div>
+
+  <dialog id="mission-log-dialog" closedby="any" aria-labelledby="mission-log-title"></dialog>
+  <dialog id="manage-saves-dialog" closedby="any" aria-labelledby="manage-saves-title"></dialog>
+
+  <script>
+(function () {
+  'use strict';
+
+/* ---- src/data.js ---- */
+// ============================================================
+// Bear & Rory's Solar System Adventure — Game Data & Save Slots
+// ============================================================
+
+window.G = window.G || {};
+
+G.STORAGE_KEY = 'bear_rory_solar_adventure_v1';
+
+G.PILOTS = {
+  bear: {
+    id: 'bear',
+    name: 'Bear',
+    age: 9,
+    copilotId: 'rory',
+    suitPrimary: '#F6BD16',
+    suitSecondary: '#FFF0A6',
+    suitTrim: '#2D6A9F',
+    accent: '#D98A00',
+    helmetGlow: '#FFE680',
+    skin: '#F3C69F',
+    hair: '#5A3A22',
+    badgeIcon: '🎵🎨',
+    tagline: 'Music & Art Explorer',
+    missionNote: 'Bringing music and color to the stars!',
+    defaultRocketName: "Bear's Star Cruiser",
+    rocketNameChoices: [
+      "Bear's Star Cruiser",
+      'The Golden Melody',
+      'Super Sketch Ship',
+      'Yellow Comet 9',
+      'Solar Symphony'
+    ],
+    defaultPaint: 'sunny-gold',
+    defaultSticker: 'music',
+    copilotLines: {
+      hangarWelcome: "Hey Bear! Let's build an awesome rocket! Tap any part to snap it on!",
+      hangarPart: [
+        "Whoa Bear, that looks super fast!",
+        "Ooh, great pick! Let's test it in space!",
+        "My brother builds the coolest rockets!",
+        "Nice!! Can we put a soccer sticker on it too?"
+      ],
+      hangarLaunch: "Flip all 3 switches, Captain Bear! Ready for liftoff!",
+      mapIntro: "Where to next, Captain Bear? Tap a glowing mission!",
+      flight1Start: "Slide to steer, Bear! Boop that goofy UFO!",
+      flight1Win: "Haha! That UFO got dizzy! Moon landing time!",
+      flight2Start: "Surf the gold solar wind, Bear! Watch out for jelly blobs!",
+      flight2Win: "Awesome flying, Bear! Mars is right ahead!",
+      beltStart: "Whoa, the Asteroid Belt! Blast those shiny gold rocks!",
+      beltBoss: "It's Captain Clank! Volley his glowing orb right back at him!",
+      beltWin: "WHAT A GOAL!! We beat the Asteroid Belt, Bear!!",
+      moonHint1: "Listen close, Bear! Tap 'Hear Again' anytime to replay the tune!",
+      moonHint2: "Drag back on the Moon-Orb to aim a high floaty curve into the goal!",
+      marsHint1: "Tap the shiny mirror dishes to turn the sunbeam toward Beep!",
+      marsHint2: "Read the Mission Card! Mix two paints in the bowl to make new colors!"
+    }
+  },
+  rory: {
+    id: 'rory',
+    name: 'Rory',
+    age: 7,
+    copilotId: 'bear',
+    suitPrimary: '#D62839',
+    suitSecondary: '#FFD6DC',
+    suitTrim: '#0B4F9C',
+    suitGold: '#F4C430',
+    accent: '#A81C2A',
+    helmetGlow: '#FF9EAA',
+    skin: '#F3C69F',
+    hair: '#6B4423',
+    badgeIcon: '⚽ #19',
+    tagline: 'Soccer Star & Clue Reader',
+    missionNote: 'Scoring cosmic goals & reading space clues!',
+    defaultRocketName: "Rory's Goal Rocket",
+    rocketNameChoices: [
+      "Rory's Goal Rocket",
+      'Barça Blaster #19',
+      'Red Comet Striker',
+      'Super Reader Ship',
+      'Cosmic Kickoff'
+    ],
+    defaultPaint: 'barca-red',
+    defaultSticker: 'star19',
+    copilotLines: {
+      hangarWelcome: "Awesome, Rory! You're Captain! Let's build our rocket together!",
+      hangarPart: [
+        "Whoa Rory, that looks like a champion's rocket!",
+        "Cool choice! Adding my artistic approval!",
+        "Ooh, slick! That's #19 style right there!",
+        "Nice pick, Rory! Ready to paint the galaxy!"
+      ],
+      hangarLaunch: "Flip all 3 launch switches, Captain Rory! 3... 2... 1...",
+      mapIntro: "You're the Captain, Rory! Tap the next glowing stop!",
+      flight1Start: "Drag your rocket, Rory! Watch out for that silly UFO!",
+      flight1Win: "Great flying, Rory! Touchdown on the Moon!",
+      flight2Start: "Catch the gold speed streams, Rory! Pop those slime bubbles!",
+      flight2Win: "Woohoo! We made it to the Red Planet, Rory!",
+      beltStart: "Asteroid Belt time! Let's blast space rocks for gold bolts!",
+      beltBoss: "Captain Clank is throwing a space ball! Volley it like Lamine Yamal!",
+      beltWin: "GOLAZO!! Top corner victory, Captain Rory!!",
+      moonHint1: "Match the glowing crystal colors and notes! Tap 'Hear Again' if you want!",
+      moonHint2: "Curve it just like Lamine! Pull back on the ball and aim for the goal!",
+      marsHint1: "Tap the silver mirrors to bounce the sunlight right onto Beep's back!",
+      marsHint2: "Check the Mission Card, Rory! Mix two colors in the bowl, then tap the wall!"
+    }
+  }
+};
+
+G.PARTS = {
+  nose: [
+    { id: 'nose-classic', name: 'Classic Cone', icon: '🔺', unlockedByDefault: true, stat: 'Balanced', color: '#E85D4A' },
+    { id: 'nose-dome', name: 'Bubble Dome', icon: '🫧', unlockedByDefault: true, stat: 'Cozy View', color: '#45A5D5' },
+    { id: 'nose-shark', name: 'Shark Fin', icon: '🦈', cost: 25, stat: 'Zippy!', color: '#3C7A9E' },
+    { id: 'nose-crown', name: 'Star Crown', icon: '👑', cost: 40, stat: 'Sparkly!', color: '#F2B705' }
+  ],
+  body: [
+    { id: 'body-explorer', name: 'Explorer Hull', icon: '🚀', unlockedByDefault: true, stat: 'Sturdy' },
+    { id: 'body-stripe', name: 'Barça Stripes', icon: '🔴', unlockedByDefault: true, stat: 'Team #19!' },
+    { id: 'body-studio', name: 'Art Studio Pod', icon: '🎨', unlockedByDefault: true, stat: 'Creative!' },
+    { id: 'body-mega', name: 'Mega Shield Hull', icon: '🛡️', unlockMission: 'belt', stat: '+2 Shields!' }
+  ],
+  wings: [
+    { id: 'wings-classic', name: 'Swept Fins', icon: '✈️', unlockedByDefault: true, stat: 'Smooth' },
+    { id: 'wings-lightning', name: 'Bolt Wings', icon: '⚡', unlockedByDefault: true, stat: 'Agile' },
+    { id: 'wings-guitar', name: 'Rockin’ Wings', icon: '🎸', cost: 30, stat: 'Groovy!' }
+  ],
+  boosters: [
+    { id: 'boost-dual', name: 'Twin Thrusters', icon: '🔥', unlockedByDefault: true, stat: 'Reliable' },
+    { id: 'boost-rainbow', name: 'Paint Trail', icon: '🌈', cost: 20, stat: 'Colorful!' },
+    { id: 'boost-turbo', name: 'Moon Turbos', icon: '💫', unlockMission: 'moon', stat: 'Super Speed!' }
+  ],
+  blaster: [
+    { id: 'blast-bubble', name: 'Bubble Zapper', icon: '🫧', unlockedByDefault: true, stat: 'Pop! Pop!' },
+    { id: 'blast-note', name: 'Note Blaster', icon: '🎵', cost: 25, stat: 'Musical!' },
+    { id: 'blast-spread', name: 'Triple Spread', icon: '✨', unlockMission: 'mars', stat: '3-Way Blast!' }
+  ],
+  paint: [
+    { id: 'sunny-gold', name: 'Sunny Yellow', hex: '#F6BD16', trim: '#2E6FA3', unlockedByDefault: true },
+    { id: 'barca-red', name: 'Barça Red & Blue', hex: '#D62839', trim: '#0B4F9C', unlockedByDefault: true },
+    { id: 'sky-teal', name: 'Ocean Teal', hex: '#2A9D8F', trim: '#F4A261', unlockedByDefault: true },
+    { id: 'berry-pop', name: 'Cosmic Berry', hex: '#C84B8A', trim: '#FFD166', cost: 15 },
+    { id: 'mint-star', name: 'Mint Comet', hex: '#4CC38A', trim: '#2B59C3', cost: 15 },
+    { id: 'cloud-nasa', name: 'Classic White', hex: '#F5F2EA', trim: '#E63946', unlockedByDefault: true }
+  ],
+  sticker: [
+    { id: 'music', name: 'Music Note', emoji: '🎵', unlockedByDefault: true },
+    { id: 'brush', name: 'Paintbrush', emoji: '🎨', unlockedByDefault: true },
+    { id: 'soccer', name: 'Soccer Ball', emoji: '⚽', unlockedByDefault: true },
+    { id: 'star19', name: 'Champion #19', emoji: '19', unlockedByDefault: true },
+    { id: 'moon-music', name: 'Moon Choir', emoji: '🌙', unlockMission: 'moon' },
+    { id: 'mars-paint', name: 'Mars Mural', emoji: '🖌️', unlockMission: 'mars' },
+    { id: 'belt-trophy', name: 'Golden Goal', emoji: '🏆', unlockMission: 'belt' }
+  ]
+};
+
+G.FACTS = {
+  earth: {
+    id: 'earth',
+    title: 'Earth — Our Home Base',
+    badge: '🌍',
+    color: '#3B9AC6',
+    headline: 'A Rocket Needs Speed!',
+    fact: 'To blast off from Earth into space, a real rocket zooms faster than 25,000 miles per hour — more than 30 times faster than a jet airplane!'
+  },
+  moon: {
+    id: 'moon',
+    title: 'The Moon — Bouncy Gravity',
+    badge: '🌙',
+    color: '#7B74B8',
+    headline: 'Super High Soccer Kicks!',
+    fact: 'Gravity on the Moon is 6 times weaker than on Earth. If Rory kicked a soccer ball on the Moon, it would soar 6 times farther in slow motion!'
+  },
+  mars: {
+    id: 'mars',
+    title: 'Mars — The Dusty Red Planet',
+    badge: '🔴',
+    color: '#D96B43',
+    headline: 'Iron Rust Makes Mars Red!',
+    fact: 'Mars looks rusty red because its dust is packed with iron — and it is home to Olympus Mons, a volcano three times taller than Mount Everest!'
+  },
+  belt: {
+    id: 'belt',
+    title: 'The Asteroid Belt — Space Rocks!',
+    badge: '☄️',
+    color: '#E59F29',
+    headline: 'Millions of Tumbling Rocks!',
+    fact: 'Between Mars and Jupiter floats a giant ring of leftover space rocks from when our solar system formed — and there is tons of open room to fly safely through!'
+  }
+};
+
+G.createDefaultSlot = function (pilotId) {
+  const p = G.PILOTS[pilotId];
+  return {
+    pilotId,
+    bolts: 15,
+    beacons: 0,
+    rocket: {
+      name: p.defaultRocketName,
+      nose: 'nose-classic',
+      body: pilotId === 'rory' ? 'body-stripe' : 'body-studio',
+      wings: 'wings-classic',
+      boosters: 'boost-dual',
+      blaster: 'blast-bubble',
+      paint: p.defaultPaint,
+      sticker: p.defaultSticker
+    },
+    purchasedParts: [],
+    completed: {
+      hangar: false,
+      flight1: false,
+      moon: false,
+      flight2: false,
+      mars: false,
+      belt: false
+    },
+    facts: ['earth'],
+    highScores: {
+      flight1: 0,
+      flight2: 0,
+      belt: 0
+    }
+  };
+};
+
+G.loadStore = function () {
+  try {
+    const raw = localStorage.getItem(G.STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        muted: Boolean(parsed.muted),
+        slots: {
+          bear: Object.assign(G.createDefaultSlot('bear'), parsed.slots?.bear || {}),
+          rory: Object.assign(G.createDefaultSlot('rory'), parsed.slots?.rory || {})
+        }
+      };
+    }
+  } catch (e) {
+    // Fallback to clean defaults if storage is unavailable
+  }
+  return {
+    muted: false,
+    slots: {
+      bear: G.createDefaultSlot('bear'),
+      rory: G.createDefaultSlot('rory')
+    }
+  };
+};
+
+G.saveStore = function () {
+  try {
+    localStorage.setItem(G.STORAGE_KEY, JSON.stringify(G.store));
+  } catch (e) {
+    // Ignore quota/private mode errors gracefully
+  }
+};
+
+G.isPartUnlocked = function (slot, part) {
+  if (part.unlockedByDefault) return true;
+  if (part.unlockMission && slot.completed[part.unlockMission]) return true;
+  if (slot.purchasedParts && slot.purchasedParts.includes(part.id)) return true;
+  return false;
+};
+
+G.getPaint = function (paintId) {
+  return G.PARTS.paint.find(p => p.id === paintId) || G.PARTS.paint[0];
+};
+
+G.getSticker = function (stickerId) {
+  return G.PARTS.sticker.find(s => s.id === stickerId) || G.PARTS.sticker[0];
+};
+
+
+/* ---- src/audio.js ---- */
+// ============================================================
+// Procedural Web Audio Synthesizer (Storybook + Arcade SFX)
+// Zero external audio files — works offline & strict CSP!
+// ============================================================
+
+window.G = window.G || {};
+
+G.Audio = (function () {
+  let ctx = null;
+  let arcadeTimer = null;
+  let arcadeStep = 0;
+
+  function ensureCtx() {
+    if (G.store && G.store.muted) return null;
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, duration = 0.14, type = 'sine', vol = 0.14, delay = 0, slideTo = null) {
+    const c = ensureCtx();
+    if (!c) return;
+    const t = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (slideTo) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(t);
+    osc.stop(t + duration + 0.02);
+  }
+
+  return {
+    unlock() {
+      ensureCtx();
+    },
+    tap() {
+      tone(520, 0.07, 'triangle', 0.11, 0, 660);
+    },
+    snap() {
+      tone(440, 0.08, 'triangle', 0.14, 0, 620);
+      tone(660, 0.11, 'sine', 0.12, 0.05, 880);
+    },
+    switchFlip(idx) {
+      const notes = [440, 554.37, 659.25];
+      tone(notes[idx % 3], 0.13, 'triangle', 0.15, 0, notes[idx % 3] * 1.15);
+    },
+    countdown(n) {
+      if (n > 0) {
+        tone(380 + (3 - n) * 90, 0.18, 'triangle', 0.16);
+      } else {
+        // Blast off!
+        tone(180, 0.55, 'sawtooth', 0.10, 0, 760);
+        tone(523.25, 0.18, 'triangle', 0.15, 0.08);
+        tone(659.25, 0.18, 'triangle', 0.15, 0.18);
+        tone(783.99, 0.35, 'triangle', 0.17, 0.28);
+      }
+    },
+    crystal(idx) {
+      // Cheerful C-major pentatonic: C5, D5, E5, G5
+      const freqs = [523.25, 587.33, 659.25, 783.99];
+      const f = freqs[idx % freqs.length];
+      tone(f, 0.36, 'sine', 0.18, 0);
+      tone(f * 2, 0.24, 'triangle', 0.07, 0.01);
+    },
+    gentleOops() {
+      tone(330, 0.16, 'sine', 0.12, 0, 260);
+    },
+    kick() {
+      tone(200, 0.16, 'triangle', 0.2, 0, 480);
+      tone(120, 0.12, 'sine', 0.18, 0, 70);
+    },
+    boing() {
+      tone(260, 0.22, 'sine', 0.16, 0, 580);
+      tone(580, 0.16, 'triangle', 0.11, 0.1, 420);
+    },
+    mirrorPlink() {
+      tone(740, 0.1, 'sine', 0.12, 0, 920);
+    },
+    splash() {
+      tone(360, 0.12, 'sine', 0.14, 0, 540);
+      tone(540, 0.14, 'triangle', 0.12, 0.05, 680);
+    },
+    zap() {
+      tone(780, 0.09, 'square', 0.055, 0, 320);
+    },
+    pop() {
+      tone(420, 0.1, 'triangle', 0.13, 0, 820);
+    },
+    bolt() {
+      tone(880, 0.08, 'sine', 0.11, 0);
+      tone(1174.66, 0.12, 'sine', 0.11, 0.05);
+    },
+    ring() {
+      tone(587.33, 0.1, 'triangle', 0.13, 0);
+      tone(880, 0.12, 'triangle', 0.13, 0.06);
+      tone(1174.66, 0.16, 'sine', 0.13, 0.12);
+    },
+    bonk() {
+      tone(240, 0.18, 'sawtooth', 0.09, 0, 120);
+      tone(320, 0.14, 'sine', 0.12, 0.08, 460);
+    },
+    fanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => {
+        tone(n, i === 3 ? 0.45 : 0.16, 'triangle', 0.16, i * 0.11);
+        tone(n * 0.5, i === 3 ? 0.42 : 0.14, 'sine', 0.09, i * 0.11);
+      });
+    },
+    startArcadeBeat() {
+      this.stopArcadeBeat();
+      const pattern = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0];
+      arcadeStep = 0;
+      arcadeTimer = setInterval(() => {
+        if (G.store && G.store.muted) return;
+        const n = pattern[arcadeStep % pattern.length];
+        tone(n * 0.5, 0.11, 'triangle', 0.04);
+        if (arcadeStep % 2 === 0) {
+          tone(n, 0.08, 'square', 0.02);
+        }
+        arcadeStep++;
+      }, 210);
+    },
+    stopArcadeBeat() {
+      if (arcadeTimer) {
+        clearInterval(arcadeTimer);
+        arcadeTimer = null;
+      }
+    }
+  };
+})();
+
+
+/* ---- src/art.js ---- */
+// ============================================================
+// Handcrafted PBS-Storybook SVG Art Generators
+// Bear, Rory, Customizable Rocket, Planets, & Aliens
+// ============================================================
+
+window.G = window.G || {};
+
+G.Art = {
+  // Friendly rounded PBS-style astronaut portrait/character (Bear or Rory)
+  astronautSVG(pilotId, opts = {}) {
+    const p = G.PILOTS[pilotId];
+    const size = opts.size || 120;
+    const mood = opts.mood || 'happy'; // happy | cheer | amazed
+    const fullBody = Boolean(opts.fullBody);
+    const vb = fullBody ? '0 0 140 175' : '0 0 120 120';
+
+    const mouth = mood === 'cheer'
+      ? '<path d="M51 64 Q60 76 69 64 Z" fill="#D94E4E" stroke="#472B1C" stroke-width="2.2" stroke-linejoin="round"/>'
+      : mood === 'amazed'
+        ? '<ellipse cx="60" cy="67" rx="5.5" ry="6.5" fill="#D94E4E" stroke="#472B1C" stroke-width="2.2"/>'
+        : '<path d="M51 64 Q60 72 69 64" fill="none" stroke="#472B1C" stroke-width="2.8" stroke-linecap="round"/>';
+
+    const hairSVG = pilotId === 'bear'
+      ? `<path d="M38 47 C38 30 50 24 62 25 C75 26 83 34 82 47 C77 41 70 38 61 39 C51 39 44 42 38 47 Z" fill="${p.hair}"/>
+         <path d="M55 26 Q60 19 66 25" fill="${p.hair}"/>`
+      : `<path d="M39 48 C39 33 49 26 61 27 C74 28 81 36 81 48 C76 43 68 40 60 40 C51 40 44 43 39 48 Z" fill="${p.hair}"/>
+         <path d="M47 29 Q54 21 60 28 Q66 22 72 30" fill="${p.hair}"/>`;
+
+    const chestPatch = pilotId === 'bear'
+      ? `<circle cx="70" cy="116" r="10" fill="#FFFDF5" stroke="#2D6A9F" stroke-width="2"/>
+         <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#2D6A9F">♪</text>`
+      : `<rect x="58" y="106" width="24" height="20" rx="6" fill="#0B4F9C" stroke="#F4C430" stroke-width="2"/>
+         <text x="70" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#F4C430">19</text>`;
+
+    const bodySVG = fullBody ? `
+      <g transform="translate(10,0)">
+        <!-- Backpack -->
+        <rect x="24" y="96" width="72" height="44" rx="16" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="3"/>
+        <!-- Legs & Boots -->
+        <rect x="37" y="136" width="18" height="24" rx="8" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
+        <rect x="65" y="136" width="18" height="24" rx="8" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
+        <rect x="34" y="152" width="24" height="14" rx="7" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="3"/>
+        <rect x="62" y="152" width="24" height="14" rx="7" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="3"/>
+        <!-- Torso -->
+        <rect x="32" y="93" width="56" height="50" rx="18" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
+        ${pilotId === 'rory' ? `<rect x="44" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/><rect x="66" y="95" width="10" height="46" fill="#0B4F9C" opacity="0.85"/>` : `<path d="M35 128 H85" stroke="#FFF0A6" stroke-width="6"/>`}
+        <!-- Belt -->
+        <rect x="31" y="128" width="58" height="10" rx="5" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
+        <rect x="54" y="126" width="12" height="14" rx="4" fill="#FFD166" stroke="#2B241D" stroke-width="2"/>
+        <!-- Arms -->
+        <path d="M33 105 Q16 112 18 128" fill="none" stroke="${p.suitPrimary}" stroke-width="14" stroke-linecap="round"/>
+        <path d="M33 105 Q16 112 18 128" fill="none" stroke="#2B241D" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="18" cy="129" r="8" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
+        <path d="M87 105 Q106 96 108 82" fill="none" stroke="${p.suitPrimary}" stroke-width="14" stroke-linecap="round"/>
+        <path d="M87 105 Q106 96 108 82" fill="none" stroke="#2B241D" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="108" cy="80" r="8" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
+        ${chestPatch}
+      </g>` : `
+      <!-- Shoulders for portrait -->
+      <path d="M22 118 C24 93 40 86 60 86 C80 86 96 93 98 118 Z" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="3"/>
+      ${pilotId === 'rory' ? `<rect x="44" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/><rect x="67" y="88" width="9" height="30" fill="#0B4F9C" opacity="0.85"/>` : `<path d="M30 105 Q60 112 90 105" fill="none" stroke="#FFF0A6" stroke-width="5"/>`}
+      <rect x="42" y="84" width="36" height="10" rx="5" fill="${p.suitTrim}" stroke="#2B241D" stroke-width="2.5"/>
+    `;
+
+    const headTransform = fullBody ? 'transform="translate(10,6)"' : '';
+
+    return `<svg viewBox="${vb}" width="${size}" height="${fullBody ? Math.round(size * 1.25) : size}" aria-hidden="true" class="astro-svg">
+      ${bodySVG}
+      <g ${headTransform}>
+        <!-- Helmet Outer Ring -->
+        <circle cx="60" cy="54" r="36" fill="#FAF6EE" stroke="#2B241D" stroke-width="3.2"/>
+        <!-- Helmet Ear Comms -->
+        <rect x="20" y="45" width="9" height="18" rx="4.5" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="2.5"/>
+        <rect x="91" y="45" width="9" height="18" rx="4.5" fill="${p.suitPrimary}" stroke="#2B241D" stroke-width="2.5"/>
+        <!-- Visor Interior -->
+        <circle cx="60" cy="54" r="29" fill="#DCEFF8" stroke="#2B241D" stroke-width="2.5"/>
+        <!-- Face -->
+        <circle cx="60" cy="56" r="22" fill="${p.skin}"/>
+        ${hairSVG}
+        <!-- Eyes -->
+        <circle cx="51" cy="54" r="3.4" fill="#2B241D"/>
+        <circle cx="69" cy="54" r="3.4" fill="#2B241D"/>
+        <circle cx="52.2" cy="52.8" r="1.2" fill="#FFF"/>
+        <circle cx="70.2" cy="52.8" r="1.2" fill="#FFF"/>
+        <!-- Rosy Cheeks -->
+        <ellipse cx="44" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
+        <ellipse cx="76" cy="60" rx="4.2" ry="2.6" fill="#F28C8C" opacity="0.55"/>
+        ${mouth}
+        <!-- Glass Shine -->
+        <path d="M40 36 Q48 28 60 28" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+        <circle cx="36" cy="43" r="2.2" fill="#FFFFFF" opacity="0.72"/>
+      </g>
+    </svg>`;
+  },
+
+  // Customizable Rocket SVG used in Hangar, Title Cards, and Map!
+  rocketSVG(rocket, opts = {}) {
+    const size = opts.size || 220;
+    const flames = opts.flames !== false;
+    const paint = G.getPaint(rocket.paint);
+    const sticker = G.getSticker(rocket.sticker);
+    const cMain = paint.hex;
+    const cTrim = paint.trim;
+
+    // Nose cone variants
+    let noseSVG = '';
+    if (rocket.nose === 'nose-dome') {
+      noseSVG = `<path d="M68 82 C68 38 132 38 132 82 Z" fill="${cTrim}" stroke="#2B241D" stroke-width="3.5"/>
+                 <ellipse cx="92" cy="58" rx="8" ry="13" fill="#FFF" opacity="0.28" transform="rotate(-18 92 58)"/>`;
+    } else if (rocket.nose === 'nose-shark') {
+      noseSVG = `<path d="M68 82 C72 44 92 22 106 16 C112 32 128 52 132 82 Z" fill="#4682A9" stroke="#2B241D" stroke-width="3.5"/>
+                 <path d="M77 68 L84 62 L90 68 L97 62 L103 68 L110 62 L117 68 L123 64" fill="none" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
+                 <circle cx="92" cy="51" r="4" fill="#2B241D"/><circle cx="93" cy="50" r="1.4" fill="#FFF"/>`;
+    } else if (rocket.nose === 'nose-crown') {
+      noseSVG = `<path d="M68 82 Q100 32 132 82 Z" fill="${cTrim}" stroke="#2B241D" stroke-width="3.5"/>
+                 <path d="M78 44 L86 24 L100 36 L114 24 L122 44 Z" fill="#F9C74F" stroke="#2B241D" stroke-width="3" stroke-linejoin="round"/>
+                 <circle cx="100" cy="38" r="3.5" fill="#E63946"/>`;
+    } else {
+      noseSVG = `<path d="M68 82 Q100 18 132 82 Z" fill="${cTrim}" stroke="#2B241D" stroke-width="3.5"/>
+                 <path d="M88 55 Q95 36 100 30" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>`;
+    }
+
+    // Wings variants
+    let wingsSVG = '';
+    if (rocket.wings === 'wings-lightning') {
+      wingsSVG = `
+        <path d="M68 145 L24 176 L46 182 L30 206 L72 192 Z" fill="#F9C74F" stroke="#2B241D" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M132 145 L176 176 L154 182 L170 206 L128 192 Z" fill="#F9C74F" stroke="#2B241D" stroke-width="3.5" stroke-linejoin="round"/>`;
+    } else if (rocket.wings === 'wings-guitar') {
+      wingsSVG = `
+        <path d="M68 140 C38 138 22 162 34 180 C24 192 42 212 72 194 Z" fill="#E76F51" stroke="#2B241D" stroke-width="3.5"/>
+        <circle cx="48" cy="176" r="6" fill="#2B241D"/>
+        <path d="M132 140 C162 138 178 162 166 180 C176 192 158 212 128 194 Z" fill="#E76F51" stroke="#2B241D" stroke-width="3.5"/>
+        <circle cx="152" cy="176" r="6" fill="#2B241D"/>`;
+    } else {
+      wingsSVG = `
+        <path d="M68 142 C42 152 32 178 36 202 C50 194 60 192 70 192 Z" fill="${cTrim}" stroke="#2B241D" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M132 142 C158 152 168 178 164 202 C150 194 140 192 130 192 Z" fill="${cTrim}" stroke="#2B241D" stroke-width="3.5" stroke-linejoin="round"/>`;
+    }
+
+    // Body decor variants
+    let bodyDecor = '';
+    if (rocket.body === 'body-stripe') {
+      bodyDecor = `
+        <rect x="78" y="82" width="12" height="114" fill="#0B4F9C" opacity="0.88"/>
+        <rect x="110" y="82" width="12" height="114" fill="#0B4F9C" opacity="0.88"/>`;
+    } else if (rocket.body === 'body-studio') {
+      bodyDecor = `
+        <circle cx="80" cy="168" r="7" fill="#FF6B6B" opacity="0.85"/>
+        <circle cx="122" cy="160" r="6" fill="#4ECDC4" opacity="0.85"/>
+        <circle cx="94" cy="182" r="5" fill="#FFE66D" opacity="0.9"/>`;
+    } else if (rocket.body === 'body-mega') {
+      bodyDecor = `
+        <rect x="65" y="80" width="70" height="118" rx="22" fill="none" stroke="#5CE1E6" stroke-width="4" stroke-dasharray="9 6"/>`;
+    }
+
+    // Blaster mounted on nose/side
+    let blasterSVG = '';
+    if (rocket.blaster === 'blast-spread') {
+      blasterSVG = `
+        <rect x="52" y="106" width="14" height="22" rx="6" fill="#5CE1E6" stroke="#2B241D" stroke-width="3"/>
+        <rect x="134" y="106" width="14" height="22" rx="6" fill="#5CE1E6" stroke="#2B241D" stroke-width="3"/>
+        <circle cx="59" cy="105" r="5" fill="#FFF"/>
+        <circle cx="141" cy="105" r="5" fill="#FFF"/>`;
+    } else if (rocket.blaster === 'blast-note') {
+      blasterSVG = `
+        <rect x="55" y="114" width="12" height="18" rx="5" fill="#F9C74F" stroke="#2B241D" stroke-width="2.5"/>
+        <rect x="133" y="114" width="12" height="18" rx="5" fill="#F9C74F" stroke="#2B241D" stroke-width="2.5"/>`;
+    } else {
+      blasterSVG = `
+        <circle cx="61" cy="122" r="7" fill="#7BDFF2" stroke="#2B241D" stroke-width="2.5"/>
+        <circle cx="139" cy="122" r="7" fill="#7BDFF2" stroke="#2B241D" stroke-width="2.5"/>`;
+    }
+
+    // Boosters + flames
+    let boostersSVG = '';
+    const flameColors = rocket.boosters === 'boost-rainbow'
+      ? ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4']
+      : rocket.boosters === 'boost-turbo'
+        ? ['#5CE1E6', '#FFF066', '#FF6B6B']
+        : ['#FF7B29', '#FFD166'];
+
+    if (rocket.boosters === 'boost-turbo') {
+      boostersSVG = `
+        <rect x="66" y="194" width="22" height="18" rx="6" fill="#3D405B" stroke="#2B241D" stroke-width="3"/>
+        <rect x="89" y="196" width="22" height="20" rx="6" fill="#3D405B" stroke="#2B241D" stroke-width="3"/>
+        <rect x="112" y="194" width="22" height="18" rx="6" fill="#3D405B" stroke="#2B241D" stroke-width="3"/>`;
+    } else {
+      boostersSVG = `
+        <rect x="73" y="194" width="22" height="16" rx="6" fill="#4A4E69" stroke="#2B241D" stroke-width="3"/>
+        <rect x="105" y="194" width="22" height="16" rx="6" fill="#4A4E69" stroke="#2B241D" stroke-width="3"/>`;
+    }
+
+    const flameSVG = flames ? `
+      <g class="rocket-flame">
+        <path d="M77 212 Q100 256 123 212 Z" fill="${flameColors[0]}" opacity="0.92"/>
+        <path d="M85 212 Q100 242 115 212 Z" fill="${flameColors[1]}" opacity="0.95"/>
+        ${flameColors[2] ? `<path d="M92 212 Q100 230 108 212 Z" fill="${flameColors[2]}"/>` : ''}
+      </g>` : '';
+
+    const stickerBadge = sticker.id === 'star19'
+      ? `<circle cx="100" cy="168" r="16" fill="#0B4F9C" stroke="#F4C430" stroke-width="3"/>
+         <text x="100" y="174" text-anchor="middle" font-size="14" font-weight="900" fill="#F4C430">19</text>`
+      : `<circle cx="100" cy="168" r="16" fill="#FFFDF7" stroke="#2B241D" stroke-width="2.5"/>
+         <text x="100" y="175" text-anchor="middle" font-size="18">${sticker.emoji}</text>`;
+
+    return `<svg viewBox="0 0 200 260" width="${size}" height="${Math.round(size * 1.3)}" aria-hidden="true" class="rocket-svg">
+      ${flameSVG}
+      ${wingsSVG}
+      ${boostersSVG}
+      ${blasterSVG}
+      <!-- Rocket Main Hull -->
+      <path d="M68 82 H132 V186 C132 195 124 200 116 200 H84 C76 200 68 195 68 186 Z" fill="${cMain}" stroke="#2B241D" stroke-width="3.5"/>
+      ${bodyDecor}
+      <!-- Hull Gloss -->
+      <path d="M76 92 V184" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
+      ${noseSVG}
+      <!-- Cockpit Window -->
+      <circle cx="100" cy="118" r="22" fill="#8CD7F5" stroke="#2B241D" stroke-width="3.5"/>
+      <circle cx="100" cy="118" r="17" fill="#C4EEFF"/>
+      <path d="M90 108 Q96 102 104 103" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+      ${stickerBadge}
+    </svg>`;
+  },
+
+  // Cute storybook Moon-Pebble Alien
+  moonPebbleSVG(color = '#B8B5E8', size = 64, jumping = false) {
+    return `<svg viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true" class="${jumping ? 'pebble-jump' : ''}">
+      <line x1="30" y1="22" x2="24" y2="10" stroke="#3D3554" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="23" cy="9" r="4.5" fill="#FFE066" stroke="#3D3554" stroke-width="2"/>
+      <line x1="50" y1="22" x2="56" y2="10" stroke="#3D3554" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="57" cy="9" r="4.5" fill="#FFE066" stroke="#3D3554" stroke-width="2"/>
+      <ellipse cx="40" cy="48" rx="26" ry="22" fill="${color}" stroke="#3D3554" stroke-width="3"/>
+      <ellipse cx="32" cy="40" rx="6" ry="3.5" fill="#FFF" opacity="0.35" transform="rotate(-15 32 40)"/>
+      <circle cx="31" cy="47" r="4.2" fill="#2B241D"/><circle cx="32.2" cy="45.8" r="1.4" fill="#FFF"/>
+      <circle cx="49" cy="47" r="4.2" fill="#2B241D"/><circle cx="50.2" cy="45.8" r="1.4" fill="#FFF"/>
+      <path d="M35 56 Q40 62 45 56" fill="none" stroke="#2B241D" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="24" cy="53" rx="4" ry="2.2" fill="#F28C8C" opacity="0.5"/>
+      <ellipse cx="56" cy="53" rx="4" ry="2.2" fill="#F28C8C" opacity="0.5"/>
+    </svg>`;
+  },
+
+  // Sleepy / Awake Mars Rover "Beep"
+  beepRoverSVG(awake = false, size = 110) {
+    return `<svg viewBox="0 0 130 110" width="${size}" height="${Math.round(size * 0.85)}" aria-hidden="true">
+      <!-- Solar Panel on back -->
+      <rect x="20" y="34" width="44" height="14" rx="4" fill="${awake ? '#FFD166' : '#4E6E8E'}" stroke="#2B241D" stroke-width="3"/>
+      <line x1="34" y1="34" x2="34" y2="48" stroke="#2B241D" stroke-width="2"/>
+      <line x1="48" y1="34" x2="48" y2="48" stroke="#2B241D" stroke-width="2"/>
+      <!-- Body -->
+      <rect x="18" y="46" width="84" height="36" rx="14" fill="#F6F1E3" stroke="#2B241D" stroke-width="3.2"/>
+      <rect x="26" y="54" width="68" height="12" rx="6" fill="#EE6C4D"/>
+      <!-- Neck & Head -->
+      <rect x="78" y="22" width="10" height="26" rx="4" fill="#98A6B8" stroke="#2B241D" stroke-width="2.8"/>
+      <rect x="64" y="10" width="46" height="28" rx="10" fill="#2F3E46" stroke="#2B241D" stroke-width="3"/>
+      <!-- LED Eyes -->
+      ${awake
+        ? `<circle cx="78" cy="24" r="5.5" fill="#7BF1A8"/><circle cx="96" cy="24" r="5.5" fill="#7BF1A8"/>
+           <path d="M81 32 Q87 36 93 32" fill="none" stroke="#7BF1A8" stroke-width="2.5" stroke-linecap="round"/>`
+        : `<line x1="73" y1="24" x2="83" y2="24" stroke="#FFADAD" stroke-width="3" stroke-linecap="round"/>
+           <line x1="91" y1="24" x2="101" y2="24" stroke="#FFADAD" stroke-width="3" stroke-linecap="round"/>
+           <text x="112" y="14" font-size="13" font-weight="800" fill="#FFF3D6">zZ</text>`}
+      <!-- Wheels -->
+      <circle cx="34" cy="86" r="13" fill="#4A4E69" stroke="#2B241D" stroke-width="3"/><circle cx="34" cy="86" r="5" fill="#E0E1DD"/>
+      <circle cx="62" cy="86" r="13" fill="#4A4E69" stroke="#2B241D" stroke-width="3"/><circle cx="62" cy="86" r="5" fill="#E0E1DD"/>
+      <circle cx="90" cy="86" r="13" fill="#4A4E69" stroke="#2B241D" stroke-width="3"/><circle cx="90" cy="86" r="5" fill="#E0E1DD"/>
+    </svg>`;
+  }
+};
+
+
+/* ---- src/screens/title.js ---- */
+// ============================================================
+// Screen 1: Title & Dual Save-Slot Pilot Selector
+// ============================================================
+
+window.G = window.G || {};
+G.Screens = G.Screens || {};
+
+G.Screens.title = function (root) {
+  const bearSlot = G.store.slots.bear;
+  const rorySlot = G.store.slots.rory;
+
+  function slotCardHTML(pilotId, slot) {
+    const p = G.PILOTS[pilotId];
+    const copilot = G.PILOTS[p.copilotId];
+    const progressCount = Object.values(slot.completed).filter(Boolean).length;
+    const isStarted = progressCount > 0;
+    const btnClass = pilotId === 'bear' ? 'btn-bear' : 'btn-rory';
+
+    return `
+      <article class="slot-card ${pilotId}">
+        <div class="slot-top">
+          <div class="slot-portraits">
+            ${G.Art.astronautSVG(pilotId, { size: 92, mood: 'happy' })}
+            ${G.Art.rocketSVG(slot.rocket, { size: 58, flames: false })}
+          </div>
+          <div>
+            <h2 class="slot-title">${p.name}’s Mission</h2>
+            <p class="slot-role">${p.badgeIcon} ${p.tagline}</p>
+          </div>
+        </div>
+
+        <p style="font-weight:700; color: var(--ink-soft); font-size:0.96rem;">
+          “${p.missionNote}”
+        </p>
+
+        <div class="slot-copilot-note">
+          ${G.Art.astronautSVG(copilot.id, { size: 32, mood: 'cheer' })}
+          <span>Copilot: <strong>${copilot.name}</strong> rides with you!</span>
+        </div>
+
+        <div class="slot-stats">
+          <span class="mini-pill">🚀 ${G.escapeHtml(slot.rocket.name)}</span>
+          <span class="mini-pill">⭐ ${slot.bolts} Bolts</span>
+          <span class="mini-pill">💎 ${slot.beacons}/3 Beacons</span>
+        </div>
+
+        <button type="button" class="btn ${btnClass} slot-play-btn" data-play-slot="${pilotId}" id="play-slot-${pilotId}">
+          ${isStarted ? `Continue as Captain ${p.name}!` : `Play as Captain ${p.name}!`}
+        </button>
+      </article>
+    `;
+  }
+
+  root.innerHTML = `
+    <main class="title-screen storybook-bg">
+      <div class="title-stars" aria-hidden="true"></div>
+      <header class="title-header">
+        <div class="title-badge">🚀 Bear &amp; Rory’s Solar System Adventure</div>
+        <h1 class="title-h1">Build Your Rocket &amp; Explore Space!</h1>
+        <p class="title-sub">Pick your astronaut save slot — your brother jumps in as Copilot!</p>
+      </header>
+
+      <section class="slot-grid" aria-label="Choose your astronaut save slot">
+        ${slotCardHTML('bear', bearSlot)}
+        ${slotCardHTML('rory', rorySlot)}
+      </section>
+
+      <footer class="title-footer">
+        <button type="button" class="btn btn-soft" id="title-sound-btn">
+          ${G.store.muted ? '🔇 Sound: Off' : '🔊 Sound: On'}
+        </button>
+        <button type="button" class="btn btn-soft" id="open-saves-btn">
+          ⚙️ Manage Save Slots
+        </button>
+      </footer>
+    </main>
+  `;
+
+  root.querySelectorAll('[data-play-slot]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      G.Audio.unlock();
+      G.Audio.snap();
+      const pilotId = btn.getAttribute('data-play-slot');
+      G.activePilotId = pilotId;
+      const slot = G.getSlot();
+      // First time goes straight to Earth Rocket Hangar; returning goes to Solar System Map
+      if (!slot.completed.hangar) {
+        G.navigate('hangar');
+      } else {
+        G.navigate('map');
+      }
+    });
+  });
+
+  root.querySelector('#title-sound-btn').addEventListener('click', () => {
+    G.toggleMute();
+    G.Screens.title(root);
+  });
+
+  root.querySelector('#open-saves-btn').addEventListener('click', () => {
+    G.Audio.tap();
+    G.openManageSavesDialog();
+  });
+};
+
+
+/* ---- src/screens/hangar.js ---- */
+// ============================================================
+// Screen 2: Earth Rocket Hangar (Build, Customize & 3-Switch Launch!)
+// ============================================================
+
+window.G = window.G || {};
+G.Screens = G.Screens || {};
+
+G.Screens.hangar = function (root) {
+  const pilot = G.getPilot();
+  const copilot = G.getCopilot();
+  const slot = G.getSlot();
+
+  const categories = [
+    { key: 'nose', label: '🔺 Nose' },
+    { key: 'body', label: '🚀 Body' },
+    { key: 'wings', label: '⚡ Wings' },
+    { key: 'boosters', label: '🔥 Boosters' },
+    { key: 'blaster', label: '🫧 Blaster' },
+    { key: 'paint', label: '🎨 Paint' },
+    { key: 'sticker', label: '⭐ Sticker' }
+  ];
+
+  let activeTab = 'nose';
+  let copilotLine = pilot.copilotLines.hangarWelcome;
+  let copilotMood = 'happy';
+  let launchMode = false;
+  let switches = [false, false, false];
+  let launching = false;
+  let countdownText = '';
+  let popRocket = false;
+
+  function unlockLabel(part) {
+    if (part.unlockMission === 'moon') return '🌙 Unlock on Moon';
+    if (part.unlockMission === 'mars') return '🔴 Unlock on Mars';
+    if (part.unlockMission === 'belt') return '☄️ Unlock in Belt';
+    if (part.cost) return `⭐ ${part.cost} Bolts`;
+    return '';
+  }
+
+  function equipOrBuy(catKey, part) {
+    if (G.isPartUnlocked(slot, part)) {
+      slot.rocket[catKey] = part.id;
+      G.saveStore();
+      G.Audio.snap();
+      popRocket = true;
+      const lines = pilot.copilotLines.hangarPart;
+      copilotLine = lines[Math.floor(Math.random() * lines.length)];
+      copilotMood = 'cheer';
+      G.announce(`Equipped ${part.name}`);
+      render();
+      return;
+    }
+    if (part.cost && slot.bolts >= part.cost) {
+      slot.bolts -= part.cost;
+      slot.purchasedParts.push(part.id);
+      slot.rocket[catKey] = part.id;
+      G.saveStore();
+      G.Audio.fanfare();
+      popRocket = true;
+      copilotLine = `Awesome upgrade! We unlocked ${part.name}!`;
+      copilotMood = 'amazed';
+      G.announce(`Unlocked and equipped ${part.name}`);
+      render();
+    } else if (part.cost) {
+      G.Audio.gentleOops();
+      copilotLine = `We need ${part.cost} Star Bolts for ${part.name}! Let's collect more in space!`;
+      copilotMood = 'happy';
+      render();
+    } else {
+      G.Audio.gentleOops();
+      copilotLine = `Complete the ${part.unlockMission.toUpperCase()} mission to unlock ${part.name}!`;
+      copilotMood = 'happy';
+      render();
+    }
+  }
+
+  function startCountdown() {
+    launching = true;
+    let count = 3;
+    countdownText = '3...';
+    G.Audio.countdown(3);
+    render();
+    const t = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownText = `${count}...`;
+        G.Audio.countdown(count);
+        render();
+      } else {
+        clearInterval(t);
+        countdownText = 'BLAST OFF!! 🚀';
+        G.Audio.countdown(0);
+        slot.completed.hangar = true;
+        G.saveStore();
+        render();
+        setTimeout(() => {
+          // First-time players launch right into Flight 1 to the Moon, or Solar Map if already done!
+          if (!slot.completed.flight1) {
+            G.navigate('flight1');
+          } else {
+            G.navigate('map');
+          }
+        }, 1450);
+      }
+    }, 650);
+  }
+
+  function render() {
+    const parts = G.PARTS[activeTab];
+    const partCardsHTML = parts.map(part => {
+      const unlocked = G.isPartUnlocked(slot, part);
+      const equipped = slot.rocket[activeTab] === part.id;
+      const canBuy = !unlocked && part.cost && slot.bolts >= part.cost;
+
+      let visual = `<div class="part-icon">${part.icon || part.emoji || '✨'}</div>`;
+      if (activeTab === 'paint') {
+        visual = `<span class="paint-swatch" style="background: linear-gradient(135deg, ${part.hex} 60%, ${part.trim} 60%);"></span>`;
+      } else if (activeTab === 'sticker' && part.id === 'star19') {
+        visual = `<div class="part-icon" style="background:#0B4F9C;color:#F4C430;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:2px solid #2B241D;">19</div>`;
+      }
+
+      const metaText = equipped
+        ? '✓ On Rocket!'
+        : unlocked
+          ? (part.stat || 'Ready!')
+          : (canBuy ? `Tap to Buy: ⭐ ${part.cost}` : unlockLabel(part));
+
+      return `
+        <button type="button"
+          class="part-card ${equipped ? 'equipped' : ''} ${unlocked ? '' : 'locked'}"
+          data-part-id="${part.id}"
+          draggable="${unlocked ? 'true' : 'false'}">
+          ${visual}
+          <span class="part-name">${part.name}</span>
+          <span class="part-meta">${metaText}</span>
+        </button>
+      `;
+    }).join('');
+
+    const rightPanelContent = launchMode ? `
+      <div class="ignition-panel">
+        <h2 style="font-size:1.45rem; font-weight:900;">🚀 Launch Control Panel</h2>
+        <p style="font-weight:700; color:var(--ink-soft); margin-top:4px;">
+          Flip all 3 glowing switches to blast off into space!
+        </p>
+        <div class="switch-row">
+          ${['⛽ Fuel', '🛡️ Shields', '🎵 Space Tunes'].map((lbl, idx) => `
+            <button type="button" class="launch-switch ${switches[idx] ? 'on' : ''}" data-switch="${idx}" ${launching ? 'disabled' : ''}>
+              <span class="switch-lamp" aria-hidden="true"></span>
+              <span>${lbl}</span>
+              <span style="font-size:0.78rem;">${switches[idx] ? 'READY!' : 'TAP!'}</span>
+            </button>
+          `).join('')}
+        </div>
+        ${countdownText ? `<div class="countdown-big" aria-live="polite">${countdownText}</div>` : ''}
+        ${!launching ? `
+          <div style="margin-top:10px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" id="cancel-launch-btn">← Keep Building</button>
+          </div>
+        ` : ''}
+      </div>
+    ` : `
+      <div class="part-tabs" role="tablist" aria-label="Rocket parts">
+        ${categories.map(c => `
+          <button type="button" role="tab" aria-selected="${activeTab === c.key}"
+            class="part-tab ${activeTab === c.key ? 'active' : ''}" data-tab="${c.key}">
+            ${c.label}
+          </button>
+        `).join('')}
+      </div>
+      <div class="part-grid" aria-label="Available parts">
+        ${partCardsHTML}
+      </div>
+      <div class="launch-cta-row">
+        <span style="font-size:0.88rem; font-weight:800; color:var(--ink-soft);">
+          Tip: Tap (or drag!) any part onto your rocket!
+        </span>
+        <button type="button" class="btn btn-go" id="ready-launch-btn" style="font-size:1.15rem; padding:13px 26px;">
+          🚀 Ready to Launch!
+        </button>
+      </div>
+    `;
+
+    root.innerHTML = `
+      <div class="hangar-screen storybook-bg">
+        ${G.renderTopBar('Earth Rocket Hangar', { showMap: slot.completed.hangar })}
+        <main class="hangar-main">
+          <section class="hangar-pad-panel" aria-label="Rocket launchpad preview">
+            <div class="rocket-name-bar">
+              <label for="rocket-name-input" class="visually-hidden">Rocket Name</label>
+              <input id="rocket-name-input" class="rocket-name-input" type="text" maxlength="24"
+                value="${G.escapeHtml(slot.rocket.name)}" />
+              <button type="button" class="btn btn-soft" id="cycle-name-btn" aria-label="Pick a fun rocket name" title="Pick a fun name">🎲</button>
+            </div>
+
+            <div class="rocket-stage" id="rocket-drop-zone">
+              <div class="rocket-stage-wrap">
+                <div class="float-gentle">${G.Art.astronautSVG(pilot.id, { size: 78, fullBody: true, mood: launching ? 'cheer' : 'happy' })}</div>
+                <div class="${launching ? 'rocket-liftoff' : (popRocket ? 'rocket-pop' : '')}">
+                  ${G.Art.rocketSVG(slot.rocket, { size: 175, flames: launching || switches.every(Boolean) })}
+                </div>
+              </div>
+            </div>
+
+            <div class="copilot-bar" style="width:100%;">
+              <button type="button" class="copilot-avatar-btn ${copilot.id}" id="copilot-chat-btn" aria-label="Chat with Copilot ${copilot.name}">
+                ${G.Art.astronautSVG(copilot.id, { size: 62, mood: copilotMood })}
+              </button>
+              <div class="copilot-text-wrap">
+                <div class="copilot-name">Copilot ${copilot.name}</div>
+                <p class="copilot-msg">${copilotLine}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="hangar-builder-panel" aria-label="Rocket parts workshop">
+            ${rightPanelContent}
+          </section>
+        </main>
+      </div>
+    `;
+
+    popRocket = false;
+    G.bindTopBar(root);
+
+    // Rocket name input & random fun name dice
+    const nameInput = root.querySelector('#rocket-name-input');
+    nameInput.addEventListener('input', () => {
+      slot.rocket.name = nameInput.value.trim() || pilot.defaultRocketName;
+      G.saveStore();
+    });
+    root.querySelector('#cycle-name-btn').addEventListener('click', () => {
+      G.Audio.tap();
+      const choices = pilot.rocketNameChoices;
+      const idx = choices.indexOf(slot.rocket.name);
+      slot.rocket.name = choices[(idx + 1) % choices.length];
+      G.saveStore();
+      copilotLine = `"${slot.rocket.name}" — awesome ship name!`;
+      render();
+    });
+
+    root.querySelector('#copilot-chat-btn').addEventListener('click', () => {
+      G.Audio.tap();
+      const lines = pilot.copilotLines.hangarPart;
+      copilotLine = lines[Math.floor(Math.random() * lines.length)];
+      copilotMood = 'cheer';
+      render();
+    });
+
+    if (!launchMode) {
+      root.querySelectorAll('[data-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          G.Audio.tap();
+          activeTab = tab.getAttribute('data-tab');
+          render();
+        });
+      });
+
+      const dropZone = root.querySelector('#rocket-drop-zone');
+      dropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        dropZone.classList.add('drop-ready');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-ready'));
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('drop-ready');
+        const partId = e.dataTransfer?.getData('text/plain');
+        const part = G.PARTS[activeTab].find(p => p.id === partId);
+        if (part) equipOrBuy(activeTab, part);
+      });
+
+      root.querySelectorAll('[data-part-id]').forEach(card => {
+        const partId = card.getAttribute('data-part-id');
+        const part = G.PARTS[activeTab].find(p => p.id === partId);
+        card.addEventListener('click', () => equipOrBuy(activeTab, part));
+        card.addEventListener('dragstart', e => {
+          e.dataTransfer?.setData('text/plain', partId);
+        });
+      });
+
+      root.querySelector('#ready-launch-btn').addEventListener('click', () => {
+        G.Audio.snap();
+        launchMode = true;
+        switches = [false, false, false];
+        copilotLine = pilot.copilotLines.hangarLaunch;
+        copilotMood = 'amazed';
+        render();
+      });
+    } else {
+      root.querySelectorAll('[data-switch]').forEach(sw => {
+        sw.addEventListener('click', () => {
+          if (launching) return;
+          const idx = Number(sw.getAttribute('data-switch'));
+          switches[idx] = !switches[idx];
+          G.Audio.switchFlip(idx);
+          if (switches.every(Boolean)) {
+            startCountdown();
+          } else {
+            render();
+          }
+        });
+      });
+      const cancelBtn = root.querySelector('#cancel-launch-btn');
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+          G.Audio.tap();
+          launchMode = false;
+          render();
+        });
+      }
+    }
+  }
+
+  render();
+};
+
+
+/* ---- src/screens/map.js ---- */
+// ============================================================
+// Screen 3: Solar System Mission Map
+// ============================================================
+
+window.G = window.G || {};
+G.Screens = G.Screens || {};
+
+G.Screens.map = function (root) {
+  const pilot = G.getPilot();
+  const copilot = G.getCopilot();
+  const slot = G.getSlot();
+
+  const stops = [
+    {
+      id: 'hangar',
+      title: 'Earth Hangar',
+      type: 'Workshop',
+      typeClass: 'story',
+      emoji: '🌍',
+      orbBg: 'linear-gradient(135deg, #5BB6E5, #6CC47E)',
+      desc: 'Customize & upgrade your rocket!',
+      unlocked: true,
+      done: slot.completed.hangar,
+      btnText: 'Visit Hangar'
+    },
+    {
+      id: 'flight1',
+      title: 'Launch to Moon',
+      type: 'Arcade Flight',
+      typeClass: 'arcade',
+      emoji: '🛸',
+      orbBg: 'linear-gradient(135deg, #273C75, #5CE1E6)',
+      desc: 'Dodge rings & boop the Photobomb UFO!',
+      unlocked: slot.completed.hangar,
+      done: slot.completed.flight1,
+      btnText: slot.completed.flight1 ? 'Fly Again' : 'Blast Off!'
+    },
+    {
+      id: 'moon',
+      title: 'The Moon',
+      type: 'Story World',
+      typeClass: 'story',
+      emoji: '🌙',
+      orbBg: 'linear-gradient(135deg, #D9D5E8, #9A93BE)',
+      desc: 'Moon Choir music & low-gravity soccer!',
+      unlocked: slot.completed.flight1,
+      done: slot.completed.moon,
+      btnText: slot.completed.moon ? 'Explore Again' : 'Land on Moon!'
+    },
+    {
+      id: 'flight2',
+      title: 'Flight to Mars',
+      type: 'Arcade Flight',
+      typeClass: 'arcade',
+      emoji: '🫧',
+      orbBg: 'linear-gradient(135deg, #4E2A6E, #F4A261)',
+      desc: 'Surf solar wind & pop Jelly Saucers!',
+      unlocked: slot.completed.moon,
+      done: slot.completed.flight2,
+      btnText: slot.completed.flight2 ? 'Fly Again' : 'Fly to Mars!'
+    },
+    {
+      id: 'mars',
+      title: 'Planet Mars',
+      type: 'Story World',
+      typeClass: 'story',
+      emoji: '🔴',
+      orbBg: 'linear-gradient(135deg, #F08A5D, #B83B28)',
+      desc: 'Wake up Beep & paint the Canyon Mural!',
+      unlocked: slot.completed.flight2,
+      done: slot.completed.mars,
+      btnText: slot.completed.mars ? 'Visit Again' : 'Land on Mars!'
+    },
+    {
+      id: 'belt',
+      title: 'Asteroid Belt',
+      type: 'Arcade Finale',
+      typeClass: 'arcade',
+      emoji: '☄️',
+      orbBg: 'linear-gradient(135deg, #F2B705, #D95D39)',
+      desc: 'Blast gold rocks & volley Captain Clank!',
+      unlocked: slot.completed.mars,
+      done: slot.completed.belt,
+      btnText: slot.completed.belt ? 'Replay Finale' : 'Enter Belt!'
+    }
+  ];
+
+  // Determine next recommended mission
+  const nextStop = stops.find(s => s.unlocked && !s.done) || stops[stops.length - 1];
+
+  root.innerHTML = `
+    <div class="map-screen">
+      ${G.renderTopBar('Solar System Map', { showHangar: true })}
+      <main class="map-body">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+          <div class="copilot-bar" style="flex:1;">
+            <button type="button" class="copilot-avatar-btn ${copilot.id}" id="map-copilot-btn" aria-label="Copilot ${copilot.name}">
+              ${G.Art.astronautSVG(copilot.id, { size: 62, mood: slot.completed.belt ? 'cheer' : 'happy' })}
+            </button>
+            <div class="copilot-text-wrap">
+              <div class="copilot-name">Copilot ${copilot.name}</div>
+              <p class="copilot-msg">
+                ${slot.completed.belt
+                  ? `Woohoo, Captain ${pilot.name}! We unlocked the Outer Planets Jump Gate! Replay any mission or upgrade our ship!`
+                  : `${pilot.copilotLines.mapIntro} Next stop: <strong>${nextStop.title}</strong>!`}
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; background:rgba(255,251,242,0.14); border:2px solid rgba(255,251,242,0.35); border-radius:20px; padding:8px 14px;">
+            ${G.Art.rocketSVG(slot.rocket, { size: 46, flames: false })}
+            <div>
+              <div style="font-weight:900; font-size:0.95rem;">${G.escapeHtml(slot.rocket.name)}</div>
+              <div style="font-size:0.82rem; opacity:0.88;">Beacons Lit: ${slot.beacons} / 3 💎</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="map-track" aria-label="Solar System missions">
+          ${stops.map(s => {
+            const isNext = s.id === nextStop.id && !s.done;
+            const cls = s.done ? 'done' : (isNext ? 'next-up available' : (s.unlocked ? 'available' : 'locked'));
+            return `
+              <article class="stop-card ${cls}">
+                <span class="stop-type-tag ${s.typeClass}">${s.type}</span>
+                <div class="stop-orb" style="background:${s.orbBg};">${s.emoji}</div>
+                <h2 class="stop-title">${s.title}</h2>
+                <p class="stop-desc">${s.desc}</p>
+                <div style="margin-top:auto; width:100%; padding-top:6px;">
+                  ${s.unlocked
+                    ? `<button type="button" class="btn ${isNext ? 'btn-go' : 'btn-primary'}" style="width:100%; padding:10px 12px; font-size:0.95rem;" data-go="${s.id}" id="map-go-${s.id}">
+                        ${s.done ? '★ ' : ''}${s.btnText}
+                      </button>`
+                    : `<button type="button" class="btn btn-soft" style="width:100%; padding:10px 12px; font-size:0.88rem;" disabled>🔒 Locked</button>`
+                  }
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </section>
+
+        <section class="outer-teaser" aria-label="Outer Planets Jump Gate">
+          <div>
+            <h2 style="font-size:1.15rem; font-weight:900;">
+              ${slot.completed.belt ? '🌌 Outer Planets Jump Gate: UNLOCKED!' : '🌌 Outer Planets Jump Gate (Coming in Chapter 2!)'}
+            </h2>
+            <p style="font-size:0.92rem; font-weight:700; color:var(--ink-soft);">
+              ${slot.completed.belt
+                ? 'Amazing work! Jupiter’s Ice Moon Europa, Saturn’s Musical Rings, Sideways Uranus, and Windy Neptune await in your next expansion!'
+                : 'Clear the Asteroid Belt to open the Jump Gate toward Jupiter, Saturn, Uranus, and Neptune!'}
+            </p>
+          </div>
+          <div style="font-size:1.7rem;" aria-hidden="true">🪐 🧊 🌀 🔵</div>
+        </section>
+      </main>
+    </div>
+  `;
+
+  G.bindTopBar(root);
+
+  root.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      G.Audio.snap();
+      G.navigate(btn.getAttribute('data-go'));
+    });
+  });
+
+  root.querySelector('#map-copilot-btn').addEventListener('click', () => {
+    G.Audio.tap();
+    G.openMissionLogDialog();
+  });
+};
+
+
+/* ---- src/screens/flight.js ---- */
+// ============================================================
+// Screen 4: Retro-Modern Arcade Flights
+//   - flight1: Earth -> Moon (Photobomb UFO)
+//   - flight2: Moon -> Mars (Solar Wind + Slime Saucers)
+//   - belt:    Asteroid Belt Finale (Cracking Gold Rocks + Captain Clank!)
+// ============================================================
+
+window.G = window.G || {};
+G.Screens = G.Screens || {};
+
+G.Screens.flight = function (root, missionId) {
+  const pilot = G.getPilot();
+  const copilot = G.getCopilot();
+  const slot = G.getSlot();
+  const paint = G.getPaint(slot.rocket.paint);
+
+  const configs = {
+    flight1: {
+      title: 'Earth → The Moon',
+      fromLabel: '🌍 Earth',
+      toLabel: '🌙 Moon',
+      duration: 28, // seconds before boss/arrival
+      nextScreen: 'moon',
+      bgTop: '#0B1332',
+      bgBot: '#1E2C5E',
+      startLine: pilot.copilotLines.flight1Start,
+      winLine: pilot.copilotLines.flight1Win,
+      bossType: 'ufo',
+      bossMaxHp: 4,
+      bonusBolts: 30
+    },
+    flight2: {
+      title: 'The Moon → Mars',
+      fromLabel: '🌙 Moon',
+      toLabel: '🔴 Mars',
+      duration: 34,
+      nextScreen: 'mars',
+      bgTop: '#1A1438',
+      bgBot: '#46223A',
+      startLine: pilot.copilotLines.flight2Start,
+      winLine: pilot.copilotLines.flight2Win,
+      bossType: 'slime',
+      bossMaxHp: 6,
+      bonusBolts: 40
+    },
+    belt: {
+      title: 'The Asteroid Belt!',
+      fromLabel: '🔴 Mars',
+      toLabel: '🌌 Gate',
+      duration: 32,
+      nextScreen: 'map',
+      bgTop: '#1A192E',
+      bgBot: '#382B1E',
+      startLine: pilot.copilotLines.beltStart,
+      winLine: pilot.copilotLines.beltWin,
+      bossType: 'clank',
+      bossMaxHp: 3, // 3 super-orb volleys!
+      bonusBolts: 75
+    }
+  };
+
+  const cfg = configs[missionId] || configs.flight1;
+  const W = 960, H = 540;
+
+  const maxShields = slot.rocket.body === 'body-mega' ? 5 : 3;
+  const hasSpread = slot.rocket.blaster === 'blast-spread';
+  const hasNotes = slot.rocket.blaster === 'blast-note';
+  const hasTurbo = slot.rocket.boosters === 'boost-turbo';
+  const hasRainbow = slot.rocket.boosters === 'boost-rainbow';
+
+  let rafId = null;
+  let keys = {};
+  let autoFire = true;
+
+  function cleanup() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    G.Audio.stopArcadeBeat();
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+  }
+  G.registerCleanup(cleanup);
+
+  root.innerHTML = `
+    <div class="arcade-screen">
+      <header class="arcade-hud">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="btn btn-soft" id="flight-exit-btn" style="padding:6px 12px; font-size:0.86rem;">← Map</button>
+          <span id="hud-shields" style="font-size:1.25rem; letter-spacing:2px;" aria-label="Shields"></span>
+        </div>
+
+        <div class="arcade-progress-wrap">
+          <span>${cfg.fromLabel}</span>
+          <div class="arcade-progress-bar" role="progressbar" aria-label="Flight progress">
+            <div class="arcade-progress-fill" id="hud-progress"></div>
+          </div>
+          <span>${cfg.toLabel}</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="stat-pill" id="hud-bolts" style="color:var(--ink); padding:4px 12px;">⭐ +0</span>
+          <button type="button" class="btn btn-soft" id="autofire-btn" style="padding:6px 12px; font-size:0.84rem;">
+            🫧 Auto-Zap: ON
+          </button>
+          <button type="button" class="btn btn-soft" id="flight-sound-btn" style="padding:6px 12px; font-size:0.84rem;">
+            ${G.store.muted ? '🔇' : '🔊'}
+          </button>
+        </div>
+      </header>
+
+      <main class="arcade-stage">
+        <canvas id="flight-canvas" width="${W}" height="${H}" aria-label="Arcade space flight"></canvas>
+
+        <div class="arcade-controls-overlay">
+          <div class="arcade-copilot-mini">
+            ${G.Art.astronautSVG(copilot.id, { size: 46, mood: 'cheer' })}
+            <div>
+              <div style="font-size:0.7rem; text-transform:uppercase; color:var(--ink-soft);">Copilot ${copilot.name}</div>
+              <div id="arcade-comms">${cfg.startLine}</div>
+            </div>
+          </div>
+
+          <div class="arcade-action-btns">
+            <button type="button" class="arcade-btn arcade-btn-volley" id="volley-btn" style="display:none;">
+              ⚽ VOLLEY!
+            </button>
+            <button type="button" class="arcade-btn arcade-btn-turbo" id="turbo-btn">
+              ⚡ TURBO
+            </button>
+            <button type="button" class="arcade-btn arcade-btn-zap" id="zap-btn">
+              🫧 ZAP!
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  `;
+
+  const canvas = root.querySelector('#flight-canvas');
+  const ctx = canvas.getContext('2d');
+  const shieldsEl = root.querySelector('#hud-shields');
+  const progressEl = root.querySelector('#hud-progress');
+  const boltsEl = root.querySelector('#hud-bolts');
+  const commsEl = root.querySelector('#arcade-comms');
+  const volleyBtn = root.querySelector('#volley-btn');
+  const autoFireBtn = root.querySelector('#autofire-btn');
+
+  // Game State
+  let shields = maxShields;
+  let boltsCollected = 0;
+  let elapsed = 0;
+  let bossPhase = false;
+  let bossDefeated = false;
+  let winDelay = 0;
+
+  const player = {
+    x: 150,
+    y: H / 2,
+    targetX: 150,
+    targetY: H / 2,
+    invuln: 0,
+    turboTimer: 0,
+    turboCooldown: 0,
+    fireCooldown: 0,
+    assistTimer: 2.2,
+    wobble: 0
+  };
+
+  let bullets = [];
+  let obstacles = []; // satellites, rocks, jelly blobs
+  let pickups = [];   // star bolts, speed rings, solar wind
+  let particles = [];
+  let stars = [];
+  let superOrbs = []; // Captain Clank's volley orbs!
+  let boss = null;
+  let spawnTimer = 0.7;
+  let pickupTimer = 0.9;
+  let pointerActive = false;
+
+  for (let i = 0; i < 65; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      spd: 45 + Math.random() * 190,
+      r: 1 + Math.random() * 2.2,
+      col: i % 4 === 0 ? '#FFE066' : (i % 5 === 0 ? '#7BDFF2' : '#FFFFFF')
+    });
+  }
+
+  function updateHud() {
+    shieldsEl.textContent = '🫧'.repeat(Math.max(0, shields)) + '○'.repeat(Math.max(0, maxShields - shields));
+    boltsEl.textContent = `⭐ +${boltsCollected}`;
+    const pct = bossPhase ? 100 : Math.min(98, Math.round((elapsed / cfg.duration) * 100));
+    progressEl.style.width = `${pct}%`;
+  }
+  updateHud();
+
+  function say(text) {
+    commsEl.textContent = text;
+  }
+
+  function burst(x, y, colors, count = 14) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 70 + Math.random() * 210;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        r: 3 + Math.random() * 5,
+        color: colors[i % colors.length],
+        life: 0.65 + Math.random() * 0.35
+      });
+    }
+  }
+
+  function firePlayerShot(isAssist = false) {
+    const bx = player.x + 42;
+    const by = isAssist ? player.y - 26 : player.y;
+    const kind = hasNotes ? 'note' : 'bubble';
+    if (hasSpread && !isAssist) {
+      [-120, 0, 120].forEach(vy => {
+        bullets.push({ x: bx, y: by, vx: 620, vy, r: 9, kind, color: '#5CE1E6' });
+      });
+    } else {
+      bullets.push({
+        x: bx, y: by,
+        vx: 620, vy: 0,
+        r: isAssist ? 8 : 10,
+        kind: isAssist ? 'star' : kind,
+        color: isAssist ? '#FFD166' : (hasNotes ? '#FFE066' : '#7BDFF2')
+      });
+    }
+    if (!isAssist) G.Audio.zap();
+  }
+
+  function triggerTurbo() {
+    if (player.turboCooldown > 0) return;
+    player.turboTimer = hasTurbo ? 2.4 : 1.6;
+    player.turboCooldown = hasTurbo ? 4.2 : 5.5;
+    player.invuln = Math.max(player.invuln, player.turboTimer);
+    G.Audio.ring();
+    say('TURBO BOOST!! Wheeeee!!');
+  }
+
+  function triggerVolley() {
+    let hitAny = false;
+    superOrbs.forEach(orb => {
+      if (!orb.returned && orb.x < W * 0.62) {
+        orb.returned = true;
+        orb.vx = 680;
+        orb.vy = boss ? (boss.y - orb.y) * 1.4 : 0;
+        hitAny = true;
+        G.Audio.kick();
+        burst(orb.x, orb.y, ['#FFD166', '#FFFFFF', '#5CE1E6'], 16);
+        say(pilot.id === 'rory' ? 'WHAT A VOLLEY, RORY!!' : 'BOOM! SUPER RETURN, BEAR!!');
+      }
+    });
+    if (!hitAny) {
+      firePlayerShot(false);
+    }
+  }
+
+  function bonkPlayer() {
+    if (player.invuln > 0) return;
+    shields--;
+    player.wobble = 0.45;
+    player.invuln = 1.4;
+    G.Audio.bonk();
+    burst(player.x, player.y, ['#FF758F', '#FFD166', '#FFFFFF'], 14);
+
+    if (shields <= 0) {
+      // Friendly Rescue Bubble — never a scary game over!
+      shields = maxShields;
+      player.invuln = 2.4;
+      G.Audio.boing();
+      say('Rescue Bounce Bubble deployed!! Shields refilled — keep going!');
+      burst(player.x, player.y, ['#7BDFF2', '#67D59C', '#FFD166'], 26);
+    } else {
+      say('Boing! Good thing we have bounce shields!');
+    }
+    updateHud();
+  }
+
+  function spawnBoss() {
+    bossPhase = true;
+    if (cfg.bossType === 'ufo') {
+      boss = { type: 'ufo', x: W + 90, y: H / 2, tx: W - 165, hp: cfg.bossMaxHp, maxHp: cfg.bossMaxHp, t: 0, shotCd: 2.0, dizzy: false };
+      say('Haha! It’s the Photobomb UFO! Boop it with 4 bubble blasts!');
+    } else if (cfg.bossType === 'slime') {
+      boss = { type: 'slime', x: W + 90, y: H / 2, tx: W - 175, hp: cfg.bossMaxHp, maxHp: cfg.bossMaxHp, t: 0, shotCd: 1.5, dizzy: false };
+      say('King Jelly Saucer! Pop his wobbly bubbles and boop him!');
+    } else {
+      boss = { type: 'clank', x: W + 100, y: H / 2, tx: W - 170, hp: cfg.bossMaxHp, maxHp: cfg.bossMaxHp, t: 0, shotCd: 1.8, dizzy: false };
+      volleyBtn.style.display = 'inline-flex';
+      say(pilot.copilotLines.beltBoss);
+    }
+    G.Audio.ring();
+    updateHud();
+  }
+
+  // Input listeners
+  function canvasPt(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * W,
+      y: ((e.clientY - r.top) / r.height) * H
+    };
+  }
+  canvas.addEventListener('pointerdown', e => {
+    pointerActive = true;
+    const pt = canvasPt(e);
+    player.targetX = Math.max(70, Math.min(W * 0.56, pt.x + 25));
+    player.targetY = Math.max(55, Math.min(H - 55, pt.y));
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!pointerActive) return;
+    const pt = canvasPt(e);
+    player.targetX = Math.max(70, Math.min(W * 0.56, pt.x + 25));
+    player.targetY = Math.max(55, Math.min(H - 55, pt.y));
+  });
+  canvas.addEventListener('pointerup', () => { pointerActive = false; });
+
+  function onKeyDown(e) {
+    keys[e.code] = true;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (cfg.bossType === 'clank' && bossPhase && superOrbs.some(o => !o.returned && o.x < W * 0.62)) {
+        triggerVolley();
+      } else {
+        firePlayerShot(false);
+      }
+    }
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') triggerTurbo();
+  }
+  function onKeyUp(e) { keys[e.code] = false; }
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+
+  root.querySelector('#zap-btn').addEventListener('click', () => firePlayerShot(false));
+  root.querySelector('#turbo-btn').addEventListener('click', triggerTurbo);
+  volleyBtn.addEventListener('click', triggerVolley);
+  autoFireBtn.addEventListener('click', () => {
+    autoFire = !autoFire;
+    G.Audio.tap();
+    autoFireBtn.textContent = autoFire ? '🫧 Auto-Zap: ON' : '🫧 Auto-Zap: OFF';
+  });
+  root.querySelector('#flight-sound-btn').addEventListener('click', () => {
+    G.toggleMute();
+    root.querySelector('#flight-sound-btn').textContent = G.store.muted ? '🔇' : '🔊';
+  });
+  root.querySelector('#flight-exit-btn').addEventListener('click', () => {
+    G.Audio.tap();
+    G.navigate('map');
+  });
+
+  G.Audio.startArcadeBeat();
+
+  function finishFlight() {
+    cleanup();
+    const firstTime = !slot.completed[missionId];
+    slot.completed[missionId] = true;
+    const earned = boltsCollected + cfg.bonusBolts;
+    slot.bolts += earned;
+    if (missionId === 'belt') {
+      if (!slot.facts.includes('belt')) slot.facts.push('belt');
+    }
+    slot.beacons = [slot.completed.moon, slot.completed.mars, slot.completed.belt].filter(Boolean).length;
+    slot.highScores[missionId] = Math.max(slot.highScores[missionId] || 0, earned);
+    G.saveStore();
+    G.Audio.fanfare();
+
+    const isBelt = missionId === 'belt';
+    root.innerHTML = `
+      <div class="planet-screen storybook-bg" style="background:linear-gradient(180deg, #1E2C5E 0%, #3A5BA0 100%);">
+        ${G.renderTopBar(`${cfg.title} — Cleared!`, { showMap: true })}
+        <main class="planet-body" style="justify-content:center; align-items:center;">
+          <section class="puzzle-card" style="max-width:740px; text-align:center; align-items:center;">
+            <div style="font-size:3rem;">${isBelt ? '🏆☄️🎉🚀' : '🚀✨⭐'}</div>
+            <h1 style="font-size:1.85rem; font-weight:900;">
+              ${isBelt ? `ASTEROID BELT CHAMPIONS, ${pilot.name.toUpperCase()} & ${copilot.name.toUpperCase()}!!` : `Awesome Flying, Captain ${pilot.name}!`}
+            </h1>
+            <p style="font-size:1.08rem; font-weight:700; color:var(--ink-soft);">
+              ${cfg.winLine}
+            </p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+              <span class="stat-pill">⭐ +${earned} Star Bolts!</span>
+              ${isBelt ? `<span class="stat-pill">🛡️ Unlocked: Mega Shield Hull!</span>` : ''}
+              ${isBelt ? `<span class="stat-pill">🏆 Unlocked: Golden Goal Sticker!</span>` : ''}
+            </div>
+
+            ${isBelt ? `
+              <div class="fact-card" style="width:100%; text-align:left; background:#FFF9E4;">
+                <strong style="font-size:1.05rem;">📘 Space Fact Unlocked: ${G.FACTS.belt.headline}</strong>
+                <p>${G.FACTS.belt.fact}</p>
+              </div>
+              <div class="fact-card" style="width:100%; text-align:left; background:#E8F8EE;">
+                <strong style="font-size:1.05rem;">🌌 Outer Planets Jump Gate Opened!</strong>
+                <p>You cleared all of Chapter 1! Visit the Hangar to equip your Mega Shield Hull, check your Mission Log, or let your brother play his save slot!</p>
+              </div>
+            ` : ''}
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:6px;">
+              ${isBelt
+                ? `<button type="button" class="btn btn-primary" id="flight-done-hangar">🔧 Upgrade Rocket</button>
+                   <button type="button" class="btn btn-go" id="flight-done-next" style="font-size:1.12rem;">🗺️ Solar System Map</button>`
+                : `<button type="button" class="btn btn-go" id="flight-done-next" style="font-size:1.15rem;">
+                     ${missionId === 'flight1' ? '🌙 Land on The Moon!' : '🔴 Land on Mars!'}
+                   </button>`
+              }
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+    G.bindTopBar(root);
+    const hBtn = root.querySelector('#flight-done-hangar');
+    if (hBtn) hBtn.addEventListener('click', () => { G.Audio.snap(); G.navigate('hangar'); });
+    root.querySelector('#flight-done-next').addEventListener('click', () => {
+      G.Audio.snap();
+      G.navigate(cfg.nextScreen);
+    });
+  }
+
+  let lastTs = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.035, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    const speedMult = player.turboTimer > 0 ? 1.85 : 1.0;
+
+    // Keyboard movement
+    const kSpd = 380;
+    if (keys['ArrowUp'] || keys['KeyW']) player.targetY = Math.max(55, player.targetY - kSpd * dt);
+    if (keys['ArrowDown'] || keys['KeyS']) player.targetY = Math.min(H - 55, player.targetY + kSpd * dt);
+    if (keys['ArrowLeft'] || keys['KeyA']) player.targetX = Math.max(70, player.targetX - kSpd * dt);
+    if (keys['ArrowRight'] || keys['KeyD']) player.targetX = Math.min(W * 0.56, player.targetX + kSpd * dt);
+
+    // Smooth rocket follow
+    player.x += (player.targetX - player.x) * Math.min(1, dt * 11);
+    player.y += (player.targetY - player.y) * Math.min(1, dt * 11);
+
+    if (player.invuln > 0) player.invuln -= dt;
+    if (player.turboTimer > 0) player.turboTimer -= dt;
+    if (player.turboCooldown > 0) player.turboCooldown -= dt;
+    if (player.wobble > 0) player.wobble -= dt;
+
+    // Auto-fire & Copilot assist
+    player.fireCooldown -= dt;
+    if (autoFire && player.fireCooldown <= 0 && !bossDefeated) {
+      firePlayerShot(false);
+      player.fireCooldown = hasSpread ? 0.34 : 0.28;
+    }
+    player.assistTimer -= dt;
+    if (player.assistTimer <= 0 && !bossDefeated) {
+      firePlayerShot(true);
+      player.assistTimer = 2.6;
+    }
+
+    // Progress & Boss Trigger
+    if (!bossPhase) {
+      elapsed += dt * speedMult;
+      if (elapsed >= cfg.duration) {
+        spawnBoss();
+      }
+      updateHud();
+
+      // Spawn obstacles
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnTimer = missionId === 'belt' ? 0.72 : (missionId === 'flight2' ? 0.95 : 1.15);
+        const y = 65 + Math.random() * (H - 130);
+        if (missionId === 'flight1') {
+          obstacles.push({ kind: 'sat', x: W + 45, y, vx: -220, vy: (Math.random() - 0.5) * 40, r: 26, hp: 2, rot: 0 });
+        } else if (missionId === 'flight2') {
+          const isJelly = Math.random() < 0.55;
+          obstacles.push({
+            kind: isJelly ? 'jelly' : 'rock',
+            x: W + 45, y,
+            vx: isJelly ? -185 : -240,
+            vy: Math.sin(y) * 45,
+            r: isJelly ? 28 : 26,
+            hp: isJelly ? 1 : 2,
+            rot: 0
+          });
+        } else {
+          // Cracking gold-veined asteroid!
+          const big = Math.random() < 0.65;
+          obstacles.push({
+            kind: 'asteroid',
+            x: W + 55, y,
+            vx: big ? -200 : -260,
+            vy: (Math.random() - 0.5) * 65,
+            r: big ? 38 : 22,
+            hp: big ? 3 : 1,
+            gold: big,
+            rot: Math.random() * 6
+          });
+        }
+      }
+
+      // Spawn pickups (Star Bolts & Speed Rings / Solar Wind)
+      pickupTimer -= dt;
+      if (pickupTimer <= 0) {
+        pickupTimer = 1.05;
+        const y = 70 + Math.random() * (H - 140);
+        const roll = Math.random();
+        if (roll < 0.32) {
+          pickups.push({ kind: 'ring', x: W + 50, y, vx: -210, r: 38 });
+        } else {
+          pickups.push({ kind: 'bolt', x: W + 40, y, vx: -215, r: 18 });
+        }
+      }
+    }
+
+    // Update Stars
+    stars.forEach(s => {
+      s.x -= s.spd * speedMult * dt;
+      if (s.x < -5) { s.x = W + 5; s.y = Math.random() * H; }
+    });
+
+    // Update Bullets
+    bullets.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; });
+    bullets = bullets.filter(b => b.x < W + 40 && b.y > -30 && b.y < H + 30);
+
+    // Update Pickups
+    pickups.forEach(p => {
+      p.x += p.vx * speedMult * dt;
+      if (Math.hypot(p.x - player.x, p.y - player.y) < p.r + 34) {
+        p.collected = true;
+        if (p.kind === 'ring') {
+          boltsCollected += 5;
+          player.turboTimer = Math.max(player.turboTimer, 1.0);
+          G.Audio.ring();
+          burst(p.x, p.y, ['#FFD166', '#5CE1E6', '#FFF'], 12);
+        } else {
+          boltsCollected += 2;
+          G.Audio.bolt();
+          burst(p.x, p.y, ['#FFD166', '#FFF7B2'], 8);
+        }
+        updateHud();
+      }
+    });
+    pickups = pickups.filter(p => !p.collected && p.x > -60);
+
+    // Update Obstacles
+    const newSmallRocks = [];
+    obstacles.forEach(o => {
+      o.x += o.vx * speedMult * dt;
+      o.y += o.vy * dt;
+      o.rot += dt * 1.8;
+      if (o.y < 40 || o.y > H - 40) o.vy *= -1;
+
+      // Bullet hits
+      bullets.forEach(b => {
+        if (!b.dead && !o.dead && Math.hypot(b.x - o.x, b.y - o.y) < b.r + o.r) {
+          b.dead = true;
+          o.hp--;
+          burst(b.x, b.y, ['#7BDFF2', '#FFD166'], 6);
+          if (o.hp <= 0) {
+            o.dead = true;
+            G.Audio.pop();
+            boltsCollected += o.gold ? 4 : 2;
+            updateHud();
+            burst(o.x, o.y, ['#FFD166', '#FF758F', '#67D59C', '#7BDFF2'], 16);
+            // Large asteroids crack into 2 sparkling mini-rocks + drop a bolt!
+            if (o.kind === 'asteroid' && o.gold) {
+              pickups.push({ kind: 'bolt', x: o.x, y: o.y, vx: -150, r: 18 });
+              newSmallRocks.push(
+                { kind: 'asteroid', x: o.x, y: o.y - 14, vx: -220, vy: -95, r: 18, hp: 1, gold: false, rot: 0 },
+                { kind: 'asteroid', x: o.x, y: o.y + 14, vx: -220, vy: 95, r: 18, hp: 1, gold: false, rot: 1 }
+              );
+            }
+          }
+        }
+      });
+
+      // Player collision
+      if (!o.dead && Math.hypot(o.x - player.x, o.y - player.y) < o.r + 26) {
+        o.dead = true;
+        bonkPlayer();
+      }
+    });
+    obstacles = obstacles.filter(o => !o.dead && o.x > -70).concat(newSmallRocks);
+    bullets = bullets.filter(b => !b.dead);
+
+    // Update Boss!
+    if (boss) {
+      boss.t += dt;
+      if (!boss.dizzy) {
+        boss.x += (boss.tx - boss.x) * Math.min(1, dt * 3);
+        boss.y = H / 2 + Math.sin(boss.t * 1.9) * 130;
+
+        // Boss attacks (silly & gentle!)
+        boss.shotCd -= dt;
+        if (boss.shotCd <= 0) {
+          if (boss.type === 'ufo') {
+            boss.shotCd = 2.2;
+            obstacles.push({ kind: 'flash', x: boss.x - 45, y: boss.y, vx: -270, vy: (player.y - boss.y) * 0.45, r: 20, hp: 1, rot: 0 });
+          } else if (boss.type === 'slime') {
+            boss.shotCd = 1.65;
+            obstacles.push({ kind: 'jelly', x: boss.x - 45, y: boss.y, vx: -230, vy: (player.y - boss.y) * 0.5, r: 26, hp: 1, rot: 0 });
+          } else if (boss.type === 'clank') {
+            boss.shotCd = 2.6;
+            // Toss a glowing Super-Orb Soccer Ball to volley back!
+            superOrbs.push({
+              x: boss.x - 55,
+              y: boss.y,
+              vx: -290,
+              vy: (player.y - boss.y) * 0.45,
+              r: 26,
+              returned: false
+            });
+            say('Incoming Super-Orb!! Tap VOLLEY! or kick it back!');
+          }
+        }
+
+        // Direct blaster hits on UFO / Slime boss
+        if (boss.type !== 'clank') {
+          bullets.forEach(b => {
+            if (!b.dead && Math.hypot(b.x - boss.x, b.y - boss.y) < 58) {
+              b.dead = true;
+              boss.hp--;
+              G.Audio.boing();
+              burst(b.x, b.y, ['#FFD166', '#FF758F', '#5CE1E6'], 14);
+              if (boss.hp <= 0) {
+                boss.dizzy = true;
+                bossDefeated = true;
+                G.Audio.fanfare();
+                burst(boss.x, boss.y, ['#FFD166', '#67D59C', '#FF758F', '#7BDFF2'], 36);
+                say(boss.type === 'ufo' ? 'UFO: "Cheese! Too dizzy! Wheeee!"' : 'Jelly Saucer popped into confetti!!');
+              }
+            }
+          });
+        }
+      } else {
+        // Silly floating away confetti balloon exit!
+        boss.y -= 110 * dt;
+        boss.x += 55 * dt;
+        winDelay += dt;
+        if (winDelay > 1.8) {
+          finishFlight();
+          return;
+        }
+      }
+    }
+
+    // Update Captain Clank's Super-Orbs
+    superOrbs.forEach(orb => {
+      orb.x += orb.vx * dt;
+      orb.y += orb.vy * dt;
+      if (orb.y < 40 || orb.y > H - 40) orb.vy *= -1;
+
+      // Rocket touches orb -> automatic super kick volley!
+      if (!orb.returned && Math.hypot(orb.x - player.x, orb.y - player.y) < orb.r + 44) {
+        orb.returned = true;
+        orb.vx = 680;
+        orb.vy = boss ? (boss.y - orb.y) * 1.4 : 0;
+        G.Audio.kick();
+        burst(orb.x, orb.y, ['#FFD166', '#FFFFFF', '#5CE1E6'], 16);
+        say('WHOA!! Rocket Kick Volley!!');
+      }
+
+      // Returned orb hits Captain Clank!
+      if (orb.returned && boss && !boss.dizzy && Math.hypot(orb.x - boss.x, orb.y - boss.y) < 68) {
+        orb.dead = true;
+        boss.hp--;
+        G.Audio.boing();
+        burst(boss.x, boss.y, ['#FFD166', '#67D59C', '#FF6B6B', '#7BDFF2'], 26);
+        if (boss.hp <= 0) {
+          boss.dizzy = true;
+          bossDefeated = true;
+          volleyBtn.style.display = 'none';
+          G.Audio.fanfare();
+          say('Captain Clank: "WHAT A GOAL!! Okay, okay, you win!!"');
+        } else {
+          say(`BOOM! Direct hit! ${boss.hp} more super volleys to win!`);
+        }
+      }
+    });
+    superOrbs = superOrbs.filter(o => !o.dead && o.x > -60 && o.x < W + 80);
+
+    // Update particles
+    particles.forEach(p => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+    });
+    particles = particles.filter(p => p.life > 0);
+
+    // ==================== RENDER ARCADE CANVAS ====================
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, cfg.bgTop);
+    bgGrad.addColorStop(1, cfg.bgBot);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Solar Wind streaks in Flight 2
+    if (missionId === 'flight2') {
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.14)';
+      ctx.lineWidth = 6;
+      for (let i = 0; i < 4; i++) {
+        const wy = 90 + i * 115;
+        ctx.beginPath();
+        ctx.moveTo(0, wy);
+        ctx.bezierCurveTo(W * 0.3, wy - 22, W * 0.7, wy + 22, W, wy);
+        ctx.stroke();
+      }
+    }
+
+    // Parallax Stars
+    stars.forEach(s => {
+      ctx.fillStyle = s.col;
+      ctx.fillRect(s.x, s.y, s.r * (player.turboTimer > 0 ? 4 : 1.4), s.r);
+    });
+
+    // Pickups
+    pickups.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      if (p.kind === 'ring') {
+        ctx.strokeStyle = '#FFD166';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 14, p.r, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = '#5CE1E6';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 9, p.r - 6, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#FFD166';
+        ctx.strokeStyle = '#2B241D';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#2B241D';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('★', 0, 5);
+      }
+      ctx.restore();
+    });
+
+    // Obstacles
+    obstacles.forEach(o => {
+      ctx.save();
+      ctx.translate(o.x, o.y);
+      ctx.rotate(o.rot);
+      if (o.kind === 'jelly') {
+        ctx.fillStyle = '#C77DFF';
+        ctx.strokeStyle = '#FFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#2B241D';
+        ctx.beginPath();
+        ctx.arc(-7, -4, 3.5, 0, Math.PI * 2);
+        ctx.arc(7, -4, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (o.kind === 'sat') {
+        ctx.fillStyle = '#7BDFF2';
+        ctx.fillRect(-30, -8, 60, 16);
+        ctx.fillStyle = '#E0E1DD';
+        ctx.strokeStyle = '#2B241D';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(-14, -14, 28, 28, 6);
+        ctx.fill();
+        ctx.stroke();
+      } else if (o.kind === 'flash') {
+        ctx.fillStyle = '#FFF3B0';
+        ctx.beginPath();
+        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#2B241D';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('📸', 0, 6);
+      } else {
+        // Asteroid
+        ctx.fillStyle = o.gold ? '#8D6E63' : '#7A7285';
+        ctx.strokeStyle = '#2B241D';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        if (o.gold) {
+          ctx.fillStyle = '#FFD166';
+          ctx.beginPath();
+          ctx.arc(-8, -6, 7, 0, Math.PI * 2);
+          ctx.arc(10, 8, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    });
+
+    // Boss Render
+    if (boss) {
+      ctx.save();
+      ctx.translate(boss.x, boss.y);
+      if (boss.dizzy) {
+        // Confetti balloon mode!
+        ctx.fillStyle = '#FF758F';
+        ctx.strokeStyle = '#FFF';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 62, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#FFF';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('😵‍💫🎉', 0, 8);
+      } else {
+        // Saucer body
+        ctx.fillStyle = boss.type === 'clank' ? '#F2B705' : (boss.type === 'slime' ? '#9B5DE5' : '#4CC9F0');
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(0, 12, 64, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Glass dome
+        ctx.fillStyle = '#D0F4FF';
+        ctx.beginPath();
+        ctx.arc(0, -6, 36, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+        // Cute alien face inside
+        ctx.fillStyle = '#2B241D';
+        ctx.beginPath();
+        ctx.arc(-11, -14, 4.5, 0, Math.PI * 2);
+        ctx.arc(11, -14, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        // HP Hearts / Bubbles above boss
+        ctx.fillStyle = '#FFD166';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center';
+        const label = boss.type === 'clank' ? `CAPTAIN CLANK (${boss.hp} ⚽)` : (boss.type === 'ufo' ? `PHOTOBOMB UFO (${boss.hp})` : `JELLY SAUCER (${boss.hp})`);
+        ctx.fillText(label, 0, -52);
+      }
+      ctx.restore();
+    }
+
+    // Super-Orbs (Captain Clank)
+    superOrbs.forEach(orb => {
+      ctx.save();
+      ctx.translate(orb.x, orb.y);
+      ctx.fillStyle = orb.returned ? '#FFD166' : '#FFFFFF';
+      ctx.strokeStyle = orb.returned ? '#FF6B6B' : '#5CE1E6';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 0, orb.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('⚽', 0, 9);
+      ctx.restore();
+    });
+
+    // Player Bullets
+    bullets.forEach(b => {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (b.kind === 'note') {
+        ctx.fillStyle = '#2B241D';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('♪', 0, 4);
+      }
+      ctx.restore();
+    });
+
+    // Player Rocket (Horizontal Arcade Orientation with Equipped Paint!)
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    if (player.wobble > 0) ctx.rotate(Math.sin(player.wobble * 40) * 0.25);
+
+    // Booster Flame
+    const flameLen = player.turboTimer > 0 ? 52 : 28 + Math.random() * 10;
+    ctx.fillStyle = hasRainbow ? '#FF595E' : '#FF7B29';
+    ctx.beginPath();
+    ctx.moveTo(-34, -14);
+    ctx.lineTo(-34 - flameLen, 0);
+    ctx.lineTo(-34, 14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = hasRainbow ? '#5CE1E6' : '#FFD166';
+    ctx.beginPath();
+    ctx.moveTo(-34, -8);
+    ctx.lineTo(-34 - flameLen * 0.65, 0);
+    ctx.lineTo(-34, 8);
+    ctx.closePath();
+    ctx.fill();
+
+    // Wings
+    ctx.fillStyle = paint.trim;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-26, -16);
+    ctx.lineTo(-42, -34);
+    ctx.lineTo(-8, -16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-26, 16);
+    ctx.lineTo(-42, 34);
+    ctx.lineTo(-8, 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Rocket Hull
+    ctx.fillStyle = paint.hex;
+    ctx.beginPath();
+    ctx.roundRect(-34, -18, 56, 36, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    // Nose Cone
+    ctx.fillStyle = paint.trim;
+    ctx.beginPath();
+    ctx.moveTo(18, -18);
+    ctx.quadraticCurveTo(50, 0, 18, 18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Cockpit Window
+    ctx.fillStyle = '#C4EEFF';
+    ctx.beginPath();
+    ctx.arc(4, 0, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#2B241D';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Invulnerable / Turbo Bounce Shield Halo
+    if (player.invuln > 0) {
+      ctx.strokeStyle = '#5CE1E6';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Particles
+    particles.forEach(p => {
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    rafId = requestAnimationFrame(loop);
+  }
+
+  rafId = requestAnimationFrame(loop);
+};
+
+
+/* ---- src/screens/moon.js ---- */
+// ============================================================
+// Screen 5: The Moon — "Musical Crater Choir & Low-Gravity Kick"
+// ============================================================
+
+window.G = window.G || {};
+G.Screens = G.Screens || {};
+
+G.Screens.moon = function (root) {
+  const pilot = G.getPilot();
+  const copilot = G.getCopilot();
+  const slot = G.getSlot();
+
+  let phase = 'choir'; // 'choir' | 'soccer' | 'celebrate'
+  let rafId = null;
+
+  function cleanup() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+  G.registerCleanup(cleanup);
+
+  // ---- PUZZLE 1: MUSICAL CRATER ECHO (Bear's Music Class) ----
+  const crystals = [
+    { id: 0, name: 'Coral Do', note: '♪ Do', color: '#FF758F', shape: '◆' },
+    { id: 1, name: 'Sunny Re', note: '♫ Re', color: '#FFD166', shape: '★' },
+    { id: 2, name: 'Mint Mi', note: '♪ Mi', color: '#67D59C', shape: '▲' },
+    { id: 3, name: 'Sky Sol', note: '♫ Sol', color: '#7BDFF2', shape: '●' }
+  ];
+  const choirRounds = [
+    [0, 1, 2],
+    [1, 3, 2, 0],
+    [0, 2, 3, 1, 3]
+  ];
+  let choirRound = 0;
+  let choirInput = [];
+  let isPlayingDemo = false;
+  let pebblesJumping = false;
+  let choirMsg = `Teach the Moon-Pebbles a happy tune! Watch & listen, then tap the crystals in order!`;
+
+  function renderChoir() {
+    const seq = choirRounds[choirRound];
+    root.innerHTML = `
+      <div class="planet-screen moon-bg storybook-bg">
+        ${G.renderTopBar('The Moon — Crater Choir', { showMap: true })}
+        <main class="planet-body">
+          <section class="puzzle-card">
+            <div class="puzzle-header">
+              <div>
+                <h1 style="font-size:1.5rem; font-weight:900;">🌙 Moon Music Class (${choirRound + 1} of ${choirRounds.length})</h1>
+                <p style="font-weight:700; color:var(--ink-soft);">Tap the glowing Moon-Crystals in the same musical order!</p>
+              </div>
+              <div class="step-pills">
+                <span class="step-pill active">1. 🎵 Crater Choir</span>
+                <span class="step-pill">2. ⚽ Moon Free Kick</span>
+              </div>
+            </div>
+
+            <div class="moon-choir-stage">
+              <div style="display:flex; align-items:center; justify-content:space-between; width:100%; padding:0 8px;">
+                <span style="background:#FFF9E6; border:2.5px solid var(--ink); border-radius:999px; padding:4px 12px; font-weight:900; font-size:0.88rem;">
+                  Notes: ${choirInput.length} / ${seq.length}
+                </span>
+                <button type="button" class="btn btn-sky" id="hear-again-btn" style="padding:8px 16px; font-size:0.94rem;">
+                  🔊 Hear Again
+                </button>
+              </div>
+
+              <div class="pebbles-row" aria-hidden="true">
+                ${G.Art.moonPebbleSVG('#B8B5E8', 66, pebblesJumping)}
+                ${G.Art.moonPebbleSVG('#A3D9D3', 74, pebblesJumping)}
+                ${G.Art.moonPebbleSVG('#F4B8D2', 66, pebblesJumping)}
+              </div>
+
+              <div class="crystal-row" role="group" aria-label="Musical Moon Crystals">
+                ${crystals.map(c => `
+                  <button type="button" class="crystal-btn" data-crystal="${c.id}" id="crystal-${c.id}" style="background:${c.color};">
+                    <span style="font-size:1.9rem;">${c.shape}</span>
+                    <span>${c.note}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="copilot-bar" style="max-width:none;">
+              <button type="button" class="copilot-avatar-btn ${copilot.id}" id="moon-hint-btn" aria-label="Ask Copilot ${copilot.name} for a hint">
+                ${G.Art.astronautSVG(copilot.id, { size: 62, mood: pebblesJumping ? 'cheer' : 'happy' })}
+              </button>
+              <div class="copilot-text-wrap">
+                <div class="copilot-name">Copilot ${copilot.name} — Tap me for a hint!</div>
+                <p class="copilot-msg" id="choir-msg">${choirMsg}</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+
+    G.bindTopBar(root);
+
+    root.querySelector('#hear-again-btn').addEventListener('click', () => {
+      if (!isPlayingDemo) playSequence();
+    });
+
+    root.querySelector('#moon-hint-btn').addEventListener('click', () => {
+      G.Audio.tap();
+      choirMsg = pilot.copilotLines.moonHint1;
+      const msgEl = root.querySelector('#choir-msg');
+      if (msgEl) msgEl.textContent = choirMsg;
+      if (!isPlayingDemo) playSequence();
+    });
+
+    root.querySelectorAll('[data-crystal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isPlayingDemo) return;
+        const idx = Number(btn.getAttribute('data-crystal'));
+        flashCrystal(idx);
+        G.Audio.crystal(idx);
+        const expected = seq[choirInput.length];
+        if (idx === expected) {
+          choirInput.push(idx);
+          if (choirInput.length === seq.length) {
+            // Round cleared!
+            isPlayingDemo = true;
+            pebblesJumping = true;
+            choirMsg = choirRound < choirRounds.length - 1
+              ? 'Woohoo!! The Moon-Pebbles love that song! Get ready for the next tune!'
+              : 'AMAZING! The Moon-Pebbles learned music! Now let’s kick the Moon-Orb into the Beacon Goal!';
+            renderChoir();
+            G.Audio.fanfare();
+            setTimeout(() => {
+              pebblesJumping = false;
+              isPlayingDemo = false;
+              if (choirRound < choirRounds.length - 1) {
+                choirRound++;
+                choirInput = [];
+                choirMsg = `Awesome! Here comes Song #${choirRound + 1}!`;
+                renderChoir();
+                playSequence();
+              } else {
+                phase = 'soccer';
+                startSoccer();
+              }
+            }, 1350);
+          } else {
+            // Update counter quietly without full re-render flicker
+            const pill = root.querySelector('.moon-choir-stage span');
+            if (pill) pill.textContent = `Notes: ${choirInput.length} / ${seq.length}`;
+          }
+        } else {
+          G.Audio.gentleOops();
+          choirInput = [];
+          choirMsg = 'Hehe, close one! Listen again — you’ve got this!';
+          const msgEl = root.querySelector('#choir-msg');
+          if (msgEl) msgEl.textContent = choirMsg;
+          const pill = root.querySelector('.moon-choir-stage span');
+          if (pill) pill.textContent = `Notes: 0 / ${seq.length}`;
+          setTimeout(() => playSequence(), 550);
+        }
+      });
+    });
+  }
+
+  function flashCrystal(idx) {
+    const el = root.querySelector(`#crystal-${idx}`);
+    if (!el) return;
+    el.classList.add('lit');
+    setTimeout(() => el.classList.remove('lit'), 320);
+  }
+
+  function playSequence() {
+    const seq = choirRounds[choirRound];
+    isPlayingDemo = true;
+    choirInput = [];
+    seq.forEach((cIdx, step) => {
+      setTimeout(() => {
+        if (phase !== 'choir') return;
+        flashCrystal(cIdx);
+        G.Audio.crystal(cIdx);
+      }, 360 + step * 520);
+    });
+    setTimeout(() => {
+      isPlayingDemo = false;
+    }, 450 + seq.length * 520);
+  }
+
+  // ---- PUZZLE 2: LOW-GRAVITY FREE KICK (Rory's Soccer Skills) ----
+  let soccerStage = 0; // 0 = crater lob, 1 = bouncy moon-rock trick shot / goalie!
+  let soccerMsg = `Pull back on the Moon-Orb (or slide Aim & tap KICK!) to float a low-gravity shot into the goal!`;
+
+  function startSoccer() {
+    cleanup();
+    const W = 880, H = 495;
+    const gravity = 240; // Low Moon gravity! Floaty & fun!
+
+    const stages = [
+      {
+        title: 'Shot 1 of 2: Crater Rainbow Lob!',
+        ballStart: { x: 145, y: 382 },
+        mound: { x: 430, y: 392, rx: 82, ry: 68 },
+        bumper: { x: 485, y: 155, r: 34 },
+        goal: { x: 720, y: 270, w: 92, h: 122 },
+        goalie: null,
+        defaultAngle: 46,
+        defaultPower: 72
+      },
+      {
+        title: 'Shot 2 of 2: Curl Past the Moon-Pebble Goalie!',
+        ballStart: { x: 135, y: 382 },
+        mound: { x: 350, y: 398, rx: 65, ry: 45 },
+        bumper: { x: 520, y: 130, r: 38 },
+        goal: { x: 730, y: 255, w: 94, h: 136 },
+        goalie: { x: 675, baseY: 315, amp: 52, r: 26, speed: 2.0 },
+        defaultAngle: 52,
+        defaultPower: 78
+      }
+    ];
+
+    const st = stages[soccerStage];
+    let aimAngle = st.defaultAngle; // degrees upward-right (15..78)
+    let aimPower = st.defaultPower; // 35..100
+    let ball = { x: st.ballStart.x, y: st.ballStart.y, vx: 0, vy: 0, flying: false, trail: [] };
+    let scored = false;
+    let dragging = false;
+    let tNow = 0;
+    let particles = [];
+
+    root.innerHTML = `
+      <div class="planet-screen moon-bg storybook-bg">
+        ${G.renderTopBar('The Moon — Low-Gravity Soccer', { showMap: true })}
+        <main class="planet-body">
+          <section class="puzzle-card">
+            <div class="puzzle-header">
+              <div>
+                <h1 style="font-size:1.45rem; font-weight:900;">⚽ ${st.title}</h1>
+                <p style="font-weight:700; color:var(--ink-soft);">Drag back on the glowing ball — OR use the aim controls below!</p>
+              </div>
+              <div class="step-pills">
+                <span class="step-pill done">✓ 1. Crater Choir</span>
+                <span class="step-pill active">2. ⚽ Moon Free Kick</span>
+              </div>
+            </div>
+
+            <div class="soccer-canvas-wrap">
+              <canvas id="moon-soccer-canvas" width="${W}" height="${H}" aria-label="Low-gravity Moon soccer field"></canvas>
+
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; width:100%;">
+                <label style="display:flex; align-items:center; gap:8px; font-weight:800; background:#FFF9E6; border:2.5px solid var(--ink); border-radius:999px; padding:6px 14px;">
+                  📐 Angle
+                  <input id="aim-angle" type="range" min="18" max="76" value="${aimAngle}" style="width:110px;">
+                </label>
+                <label style="display:flex; align-items:center; gap:8px; font-weight:800; background:#FFF9E6; border:2.5px solid var(--ink); border-radius:999px; padding:6px 14px;">
+                  💨 Power
+                  <input id="aim-power" type="range" min="40" max="100" value="${aimPower}" style="width:110px;">
+                </label>
+                <button type="button" class="btn btn-go" id="kick-btn" style="font-size:1.12rem; padding:10px 26px;">
+                  ⚽ KICK!
+                </button>
+                <button type="button" class="btn btn-soft" id="reset-ball-btn">↺ Reset Ball</button>
+              </div>
+            </div>
+
+            <div class="copilot-bar" style="max-width:none;">
+              <button type="button" class="copilot-avatar-btn ${copilot.id}" id="soccer-hint-btn" aria-label="Ask Copilot ${copilot.name} for a hint">
+                ${G.Art.astronautSVG(copilot.id, { size: 62, mood: scored ? 'cheer' : 'happy' })}
+              </button>
+              <div class="copilot-text-wrap">
+                <div class="copilot-name">Copilot ${copilot.name}</div>
+                <p class="copilot-msg" id="soccer-msg">${soccerMsg}</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+
+    G.bindTopBar(root);
+
+    const canvas = root.querySelector('#moon-soccer-canvas');
+    const ctx = canvas.getContext('2d');
+    const angleInput = root.querySelector('#aim-angle');
+    const powerInput = root.querySelector('#aim-power');
+
+    function getLaunchVel() {
+      const rad = (aimAngle * Math.PI) / 180;
+      const speed = 260 + aimPower * 3.85;
+      return { vx: Math.cos(rad) * speed, vy: -Math.sin(rad) * speed };
+    }
+
+    function resetBall() {
+      ball = { x: st.ballStart.x, y: st.ballStart.y, vx: 0, vy: 0, flying: false, trail: [] };
+    }
+
+    function kickBall() {
+      if (ball.flying || scored) return;
+      const v = getLaunchVel();
+      ball.vx = v.vx;
+      ball.vy = v.vy;
+      ball.flying = true;
+      ball.trail = [];
+      G.Audio.kick();
+    }
+
+    angleInput.addEventListener('input', () => { aimAngle = Number(angleInput.value); });
+    powerInput.addEventListener('input', () => { aimPower = Number(powerInput.value); });
+    root.querySelector('#kick-btn').addEventListener('click', kickBall);
+    root.querySelector('#reset-ball-btn').addEventListener('click', () => { G.Audio.tap(); resetBall(); });
+    root.querySelector('#soccer-hint-btn').addEventListener('click', () => {
+      G.Audio.tap();
+      soccerMsg = pilot.copilotLines.moonHint2;
+      const el = root.querySelector('#soccer-msg');
+      if (el) el.textContent = soccerMsg;
+    });
+
+    // Pointer slingshot drag on canvas
+    function canvasPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * W,
+        y: ((e.clientY - rect.top) / rect.height) * H
+      };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (ball.flying || scored) return;
+      const pt = canvasPoint(e);
+      if (Math.hypot(pt.x - ball.x, pt.y - ball.y) < 110) {
+        dragging = true;
+        canvas.setPointerCapture(e.pointerId);
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const pt = canvasPoint(e);
+      const dx = ball.x - pt.x;
+      const dy = ball.y - pt.y;
+      if (dx > 8) {
+        const deg = Math.max(18, Math.min(76, Math.round((Math.atan2(-dy, dx) * 180) / Math.PI)));
+        const pwr = Math.max(40, Math.min(100, Math.round(Math.hypot(dx, dy) * 0.72)));
+        aimAngle = deg;
+        aimPower = pwr;
+        angleInput.value = aimAngle;
+        powerInput.value = aimPower;
+      }
+    });
+    canvas.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false;
+      kickBall();
+    });
+
+    function spawnConfetti(x, y) {
+      const cols = ['#FFD166', '#FF6B6B', '#67D59C', '#7BDFF2', '#F4B8D2'];
+      for (let i = 0; i < 36; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 80 + Math.random() * 240;
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 80,
+          r: 4 + Math.random() * 5,
+          color: cols[i % cols.length],
+          life: 1.4
+        });
+      }
+    }
+
+    let lastTs = performance.now();
+    function loop(ts) {
+      const dt = Math.min(0.035, (ts - lastTs) / 1000);
+      lastTs = ts;
+      tNow += dt;
+
+      // Update goalie
+      const goalieY = st.goalie ? st.goalie.baseY + Math.sin(tNow * st.goalie.speed) * st.goalie.amp : 0;
+
+      // Update ball
+      if (ball.flying && !scored) {
+        ball.vy += gravity * dt;
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+        ball.trail.push({ x: ball.x, y: ball.y });
+        if (ball.trail.length > 26) ball.trail.shift();
+
+        // Bouncy Moon-Rock bumper
+        const distB = Math.hypot(ball.x - st.bumper.x, ball.y - st.bumper.y);
+        if (distB < st.bumper.r + 16) {
+          const nx = (ball.x - st.bumper.x) / (distB || 1);
+          const ny = (ball.y - st.bumper.y) / (distB || 1);
+          ball.x = st.bumper.x + nx * (st.bumper.r + 18);
+          ball.y = st.bumper.y + ny * (st.bumper.r + 18);
+          const dot = ball.vx * nx + ball.vy * ny;
+          ball.vx = (ball.vx - 2 * dot * nx) * 0.95 + 40;
+          ball.vy = (ball.vy - 2 * dot * ny) * 0.95;
+          G.Audio.boing();
+        }
+
+        // Crater mound collision
+        const mx = (ball.x - st.mound.x) / st.mound.rx;
+        const my = (ball.y - st.mound.y) / st.mound.ry;
+        if (mx * mx + my * my < 1.05 && ball.y < st.mound.y + 10) {
+          ball.vy = -Math.abs(ball.vy) * 0.65 - 60;
+          ball.vx *= 0.85;
+          ball.y -= 10;
+          G.Audio.boing();
+        }
+
+        // Moon-Pebble goalie gentle bounce
+        if (st.goalie) {
+          const dg = Math.hypot(ball.x - st.goalie.x, ball.y - goalieY);
+          if (dg < st.goalie.r + 16) {
+            ball.vx = -Math.abs(ball.vx) * 0.6;
+            ball.vy = -120;
+            G.Audio.boing();
+            soccerMsg = 'Hehe! The Moon-Pebble goalie blocked it! Try curving higher or bouncing off the Moon-Rock!';
+            const el = root.querySelector('#soccer-msg');
+            if (el) el.textContent = soccerMsg;
+          }
+        }
+
+        // Goal check!
+        if (
+          ball.x > st.goal.x &&
+          ball.x < st.goal.x + st.goal.w &&
+          ball.y > st.goal.y &&
+          ball.y < st.goal.y + st.goal.h
+        ) {
+          scored = true;
+          ball.flying = false;
+          G.Audio.fanfare();
+          spawnConfetti(st.goal.x + 36, st.goal.y + 50);
+          soccerMsg = pilot.id === 'rory'
+            ? 'GOLAZO!! Curved right into the top corner like Lamine Yamal!!'
+            : 'GOOOAL!! Awesome low-gravity curve, Captain Bear!!';
+          const el = root.querySelector('#soccer-msg');
+          if (el) el.textContent = soccerMsg;
+
+          setTimeout(() => {
+            if (soccerStage < stages.length - 1) {
+              soccerStage++;
+              soccerMsg = 'Nice shot! Now try curving past the playful Moon-Pebble goalie!';
+              startSoccer();
+            } else {
+              completeMoon();
+            }
+          }, 1550);
+        }
+
+        // Out of bounds / floor settle -> gentle auto-reset
+        if (ball.y > 410 || ball.x > W + 30 || ball.x < -30) {
+          if (ball.y > 410 && Math.abs(ball.vy) > 90 && ball.x < W - 20) {
+            ball.y = 408;
+            ball.vy = -ball.vy * 0.55;
+            ball.vx *= 0.8;
+            G.Audio.boing();
+          } else {
+            resetBall();
+          }
+        }
+      }
+
+      // Update confetti
+      particles.forEach(p => {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 260 * dt;
+        p.life -= dt;
+      });
+      particles = particles.filter(p => p.life > 0);
+
+      // ---- DRAW STORYBOOK MOON SCENE ----
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+      skyGrad.addColorStop(0, '#222752');
+      skyGrad.addColorStop(0.7, '#4B4C85');
+      skyGrad.addColorStop(1, '#7974A8');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft stars
+      ctx.fillStyle = '#FFF9D6';
+      for (let i = 0; i < 24; i++) {
+        const sx = (i * 173) % W;
+        const sy = (i * 67) % 240;
+        ctx.beginPath();
+        ctx.arc(sx, sy, (i % 3) + 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Smiling painterly Earth in background
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(140, 100, 48, 0, Math.PI * 2);
+      ctx.fillStyle = '#5BB6E5';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#2B241D';
+      ctx.stroke();
+      ctx.fillStyle = '#75C97B';
+      ctx.beginPath();
+      ctx.ellipse(125, 92, 18, 13, 0.3, 0, Math.PI * 2);
+      ctx.ellipse(158, 112, 15, 11, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Moon ground
+      ctx.fillStyle = '#C8C2DA';
+      ctx.fillRect(0, 392, W, H - 392);
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 392);
+      ctx.lineTo(W, 392);
+      ctx.stroke();
+
+      // Crater Mound
+      ctx.save();
+      ctx.fillStyle = '#B2AAC9';
+      ctx.beginPath();
+      ctx.ellipse(st.mound.x, st.mound.y, st.mound.rx, st.mound.ry, 0, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#2B241D';
+      ctx.stroke();
+      ctx.restore();
+
+      // Bouncy Moon-Rock Bumper
+      ctx.save();
+      ctx.fillStyle = '#FFD166';
+      ctx.beginPath();
+      ctx.arc(st.bumper.x, st.bumper.y, st.bumper.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#2B241D';
+      ctx.stroke();
+      ctx.fillStyle = '#2B241D';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BOUNCE!', st.bumper.x, st.bumper.y + 5);
+      ctx.restore();
+
+      // Beacon Goal Net
+      ctx.save();
+      ctx.fillStyle = 'rgba(123, 223, 242, 0.25)';
+      ctx.fillRect(st.goal.x, st.goal.y, st.goal.w, st.goal.h);
+      ctx.strokeStyle = '#FFFDF5';
+      ctx.lineWidth = 2;
+      for (let gx = st.goal.x + 18; gx < st.goal.x + st.goal.w; gx += 18) {
+        ctx.beginPath();
+        ctx.moveTo(gx, st.goal.y);
+        ctx.lineTo(gx, st.goal.y + st.goal.h);
+        ctx.stroke();
+      }
+      for (let gy = st.goal.y + 22; gy < st.goal.y + st.goal.h; gy += 22) {
+        ctx.beginPath();
+        ctx.moveTo(st.goal.x, gy);
+        ctx.lineTo(st.goal.x + st.goal.w, gy);
+        ctx.stroke();
+      }
+      // Goal frame
+      ctx.strokeStyle = '#FFD166';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(st.goal.x, st.goal.y + st.goal.h);
+      ctx.lineTo(st.goal.x, st.goal.y);
+      ctx.lineTo(st.goal.x + st.goal.w, st.goal.y);
+      ctx.lineTo(st.goal.x + st.goal.w, st.goal.y + st.goal.h);
+      ctx.stroke();
+      ctx.fillStyle = '#FFD166';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('💎 GOAL', st.goal.x + st.goal.w / 2, st.goal.y - 14);
+      ctx.restore();
+
+      // Playful Moon-Pebble Goalie (Stage 2)
+      if (st.goalie) {
+        ctx.save();
+        ctx.fillStyle = '#F4B8D2';
+        ctx.beginPath();
+        ctx.arc(st.goalie.x, goalieY, st.goalie.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#2B241D';
+        ctx.stroke();
+        ctx.fillStyle = '#2B241D';
+        ctx.beginPath();
+        ctx.arc(st.goalie.x - 8, goalieY - 4, 3.5, 0, Math.PI * 2);
+        ctx.arc(st.goalie.x + 8, goalieY - 4, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(st.goalie.x, goalieY + 5, 6, 0.1, Math.PI - 0.1);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Astronaut Kicker silhouette next to ball
+      ctx.save();
+      ctx.fillStyle = pilot.suitPrimary;
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.roundRect(62, 336, 40, 48, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FAF6EE';
+      ctx.beginPath();
+      ctx.arc(82, 318, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#C4EEFF';
+      ctx.beginPath();
+      ctx.arc(86, 318, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Dotted Low-Gravity Aim Preview Arc
+      if (!ball.flying && !scored) {
+        const v = getLaunchVel();
+        ctx.save();
+        for (let i = 1; i <= 16; i++) {
+          const t = i * 0.085;
+          const px = ball.x + v.vx * t;
+          const py = ball.y + v.vy * t + 0.5 * gravity * t * t;
+          if (py > 400 || px > W) break;
+          ctx.fillStyle = `rgba(255, 224, 102, ${Math.max(0.2, 1 - i * 0.05)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(3, 6.5 - i * 0.2), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Ball trail
+      ball.trail.forEach((pt, idx) => {
+        ctx.fillStyle = `rgba(123, 223, 242, ${(idx / ball.trail.length) * 0.6})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Glowing Moon-Orb Soccer Ball
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(0, 0, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = '#2B241D';
+      ctx.stroke();
+      // Pentagon pattern
+      ctx.fillStyle = '#2B241D';
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Confetti
+      particles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      rafId = requestAnimationFrame(loop);
+    }
+
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function completeMoon() {
+    cleanup();
+    phase = 'celebrate';
+    const firstTime = !slot.completed.moon;
+    slot.completed.moon = true;
+    slot.bolts += firstTime ? 50 : 20;
+    if (!slot.facts.includes('moon')) slot.facts.push('moon');
+    slot.beacons = [slot.completed.moon, slot.completed.mars, slot.completed.belt].filter(Boolean).length;
+    G.saveStore();
+    G.Audio.fanfare();
+
+    const fact = G.FACTS.moon;
+    root.innerHTML = `
+      <div class="planet-screen moon-bg storybook-bg">
+        ${G.renderTopBar('The Moon — Mission Complete!', { showMap: true })}
+        <main class="planet-body" style="justify-content:center; align-items:center;">
+          <section class="puzzle-card" style="max-width:740px; text-align:center; align-items:center;">
+            <div style="font-size:3rem;">🌙💎🎵⚽</div>
+            <h1 style="font-size:1.85rem; font-weight:900;">Moon Beacon Lit, Captain ${pilot.name}!</h1>
+            <p style="font-size:1.08rem; font-weight:700; color:var(--ink-soft);">
+              The Moon-Pebbles are dancing and cheering for your awesome free kick!
+            </p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+              <span class="stat-pill">💫 Unlocked: Moon Turbo Boosters!</span>
+              <span class="stat-pill">🌙 Unlocked: Moon Choir Sticker!</span>
+              <span class="stat-pill">⭐ +${firstTime ? 50 : 20} Star Bolts!</span>
+            </div>
+
+            <div class="fact-card" style="width:100%; text-align:left; background:#FFF9E4;">
+              <strong style="font-size:1.05rem;">📘 Space Fact Unlocked: ${fact.headline}</strong>
+              <p>${fact.fact}</p>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:6px;">
+              <button type="button" class="btn btn-primary" id="moon-hangar-btn">🔧 Equip Turbo Boosters</button>
+              <button type="button" class="btn btn-go" id="moon-next-btn" style="font-size:1.12rem;">🚀 Next: Flight to Mars!</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+    G.bindTopBar(root);
+    root.querySelector('#moon-hangar-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('hangar'); });
+    root.querySelector('#moon-next-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('flight2'); });
+  }
+
+  renderChoir();
+  playSequence();
+};
+
+
+/* ---- src/screens/mars.js ---- */
+// ============================================================
+// Screen 6: Mars — "Wake Up Beep & The Canyon Mural"
+// ============================================================
+
+window.G = window.G || {};
+G.Screens = G.Screens || {};
+
+G.Screens.mars = function (root) {
+  const pilot = G.getPilot();
+  const copilot = G.getCopilot();
+  const slot = G.getSlot();
+
+  let phase = 'mirrors'; // 'mirrors' | 'mural' | 'celebrate'
+
+  // ---- PUZZLE 1: SOLAR MIRROR BEAM (Wake Up Beep!) ----
+  let mirrorStage = 0;
+  let mirrorMsg = 'Beep the Mars Rover is out of battery! Tap the silver mirror dishes to bounce sunlight onto Beep!';
+
+  const mirrorStages = [
+    {
+      title: 'Solar Beam 1 of 2: Bounce Around the Red Rock!',
+      cols: 6, rows: 4,
+      sun: { x: 0, y: 0, dx: 1, dy: 0 },
+      beep: { x: 4, y: 1 },
+      boulders: [{ x: 3, y: 0 }, { x: 3, y: 2 }, { x: 1, y: 2 }],
+      // '/' reflects right->up, down->left, left->down, up->right
+      // '\\' reflects right->down, down->right, left->up, up->left
+      mirrors: [
+        { x: 2, y: 0, type: '/' },  // needs '\\'
+        { x: 2, y: 3, type: '/' },  // needs '\\'
+        { x: 4, y: 3, type: '\\' }  // needs '/'
+      ]
+    },
+    {
+      title: 'Solar Beam 2 of 2: Canyon Zig-Zag!',
+      cols: 6, rows: 4,
+      sun: { x: 0, y: 1, dx: 1, dy: 0 },
+      beep: { x: 5, y: 0 },
+      boulders: [{ x: 2, y: 1 }, { x: 4, y: 2 }, { x: 2, y: 2 }, { x: 4, y: 3 }],
+      mirrors: [
+        { x: 1, y: 1, type: '/' },  // needs '\\'
+        { x: 1, y: 3, type: '/' },  // needs '\\'
+        { x: 3, y: 3, type: '\\' }, // needs '/'
+        { x: 3, y: 0, type: '\\' }  // needs '/'
+      ]
+    }
+  ];
+
+  // Deep clone mirror states so replaying resets cleanly
+  let activeMirrors = mirrorStages[0].mirrors.map(m => ({ ...m }));
+  let beepAwake = false;
+
+  function traceBeam(st, mirrors) {
+    const path = [{ x: st.sun.x, y: st.sun.y }];
+    let cx = st.sun.x;
+    let cy = st.sun.y;
+    let dx = st.sun.dx;
+    let dy = st.sun.dy;
+    let hitBeep = false;
+
+    for (let step = 0; step < 30; step++) {
+      cx += dx;
+      cy += dy;
+      if (cx < 0 || cx >= st.cols || cy < 0 || cy >= st.rows) {
+        path.push({ x: cx - dx * 0.45, y: cy - dy * 0.45 });
+        break;
+      }
+      path.push({ x: cx, y: cy });
+
+      if (cx === st.beep.x && cy === st.beep.y) {
+        hitBeep = true;
+        break;
+      }
+      if (st.boulders.some(b => b.x === cx && b.y === cy)) {
+        break;
+      }
+      const m = mirrors.find(item => item.x === cx && item.y === cy);
+      if (m) {
+        if (m.type === '/') {
+          // (1,0)->(0,-1), (0,1)->(-1,0), (-1,0)->(0,1), (0,-1)->(1,0)
+          const ndx = -dy;
+          const ndy = -dx;
+          dx = ndx;
+          dy = ndy;
+        } else {
+          // '\\': (1,0)->(0,1), (0,1)->(1,0), (-1,0)->(0,-1), (0,-1)->(-1,0)
+          const ndx = dy;
+          const ndy = dx;
+          dx = ndx;
+          dy = ndy;
+        }
+      }
+    }
+    return { path, hitBeep };
+  }
+
+  function renderMirrors() {
+    const st = mirrorStages[mirrorStage];
+    const W = 860, H = 480;
+    const padX = 70, padY = 55;
+    const cellW = (W - padX * 2) / st.cols;
+    const cellH = (H - padY * 2) / st.rows;
+
+    const { path, hitBeep } = traceBeam(st, activeMirrors);
+    beepAwake = hitBeep;
+
+    root.innerHTML = `
+      <div class="planet-screen mars-bg storybook-bg">
+        ${G.renderTopBar('Mars — Wake Up Beep!', { showMap: true })}
+        <main class="planet-body">
+          <section class="puzzle-card">
+            <div class="puzzle-header">
+              <div>
+                <h1 style="font-size:1.45rem; font-weight:900;">☀️ ${st.title}</h1>
+                <p style="font-weight:700; color:var(--ink-soft);">Tap any silver mirror pedestal to tilt it and steer the sunbeam to Beep!</p>
+              </div>
+              <div class="step-pills">
+                <span class="step-pill active">1. ☀️ Solar Beam</span>
+                <span class="step-pill">2. 🎨 Canyon Mural</span>
+              </div>
+            </div>
+
+            <canvas id="mars-mirror-canvas" width="${W}" height="${H}" aria-label="Mars solar mirror puzzle"></canvas>
+
+            <div class="copilot-bar" style="max-width:none;">
+              <button type="button" class="copilot-avatar-btn ${copilot.id}" id="mars-hint-btn" aria-label="Ask Copilot ${copilot.name} for a hint">
+                ${G.Art.astronautSVG(copilot.id, { size: 62, mood: beepAwake ? 'cheer' : 'happy' })}
+              </button>
+              <div class="copilot-text-wrap">
+                <div class="copilot-name">Copilot ${copilot.name}</div>
+                <p class="copilot-msg" id="mars-msg">${mirrorMsg}</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+
+    G.bindTopBar(root);
+
+    const canvas = root.querySelector('#mars-mirror-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function cellCenter(gx, gy) {
+      return {
+        x: padX + (gx + 0.5) * cellW,
+        y: padY + (gy + 0.5) * cellH
+      };
+    }
+
+    function drawScene() {
+      // Warm Mars painted canyon backdrop
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#F5B882');
+      grad.addColorStop(0.32, '#E07A52');
+      grad.addColorStop(1, '#B84B2C');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle guide dots for grid
+      ctx.fillStyle = 'rgba(255, 244, 224, 0.25)';
+      for (let gx = 0; gx < st.cols; gx++) {
+        for (let gy = 0; gy < st.rows; gy++) {
+          const c = cellCenter(gx, gy);
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Draw Golden Sunbeam
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(255, 232, 115, 0.45)';
+      ctx.lineWidth = 22;
+      ctx.beginPath();
+      path.forEach((p, idx) => {
+        const c = cellCenter(p.x, p.y);
+        if (idx === 0) ctx.moveTo(c.x, c.y);
+        else ctx.lineTo(c.x, c.y);
+      });
+      ctx.stroke();
+
+      ctx.strokeStyle = '#FFF49E';
+      ctx.lineWidth = 8;
+      ctx.stroke();
+      ctx.restore();
+
+      // Sun Emitter
+      const sunPt = cellCenter(st.sun.x, st.sun.y);
+      ctx.save();
+      ctx.fillStyle = '#FFD166';
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(sunPt.x, sunPt.y, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#2B241D';
+      ctx.font = 'bold 15px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SUN ☀', sunPt.x, sunPt.y + 5);
+      ctx.restore();
+
+      // Red Canyon Boulders
+      st.boulders.forEach(b => {
+        const bp = cellCenter(b.x, b.y);
+        ctx.save();
+        ctx.fillStyle = '#7E3122';
+        ctx.strokeStyle = '#2B241D';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(bp.x - 32, bp.y - 24, 64, 48, 18);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#9E4230';
+        ctx.beginPath();
+        ctx.ellipse(bp.x - 8, bp.y - 8, 14, 7, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Interactive Silver Mirrors
+      activeMirrors.forEach(m => {
+        const mp = cellCenter(m.x, m.y);
+        ctx.save();
+        // Pedestal ring (big touch target visual)
+        ctx.fillStyle = 'rgba(255, 251, 242, 0.85)';
+        ctx.strokeStyle = '#2B241D';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(mp.x, mp.y, 36, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Mirror glass bar
+        ctx.translate(mp.x, mp.y);
+        ctx.rotate(m.type === '/' ? -Math.PI / 4 : Math.PI / 4);
+        ctx.fillStyle = '#7BDFF2';
+        ctx.strokeStyle = '#2B241D';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(-28, -8, 56, 16, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-18, -3);
+        ctx.lineTo(14, -3);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Beep the Mars Rover
+      const beepPt = cellCenter(st.beep.x, st.beep.y);
+      ctx.save();
+      ctx.translate(beepPt.x, beepPt.y);
+      // Glow if awake!
+      if (beepAwake) {
+        ctx.fillStyle = 'rgba(123, 241, 168, 0.35)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 50, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#F6F1E3';
+      ctx.strokeStyle = '#2B241D';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(-36, -12, 72, 34, 12);
+      ctx.fill();
+      ctx.stroke();
+      // Solar panel on back
+      ctx.fillStyle = beepAwake ? '#FFD166' : '#4E6E8E';
+      ctx.beginPath();
+      ctx.roundRect(-28, -26, 36, 14, 4);
+      ctx.fill();
+      ctx.stroke();
+      // Head
+      ctx.fillStyle = '#2F3E46';
+      ctx.beginPath();
+      ctx.roundRect(4, -34, 30, 22, 8);
+      ctx.fill();
+      ctx.stroke();
+      // Eyes
+      if (beepAwake) {
+        ctx.fillStyle = '#7BF1A8';
+        ctx.beginPath();
+        ctx.arc(14, -23, 4, 0, Math.PI * 2);
+        ctx.arc(25, -23, 4, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = '#FFADAD';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(10, -23); ctx.lineTo(17, -23);
+        ctx.moveTo(21, -23); ctx.lineTo(28, -23);
+        ctx.stroke();
+      }
+      // Wheels
+      ctx.fillStyle = '#4A4E69';
+      [-22, 0, 22].forEach(wx => {
+        ctx.beginPath();
+        ctx.arc(wx, 24, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.fillStyle = '#FFFBF2';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(beepAwake ? 'BEEP! ⚡' : 'zZz...', 0, -40);
+      ctx.restore();
+    }
+
+    drawScene();
+
+    canvas.addEventListener('click', e => {
+      if (beepAwake) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * W;
+      const py = ((e.clientY - rect.top) / rect.height) * H;
+
+      for (const m of activeMirrors) {
+        const mp = cellCenter(m.x, m.y);
+        if (Math.hypot(px - mp.x, py - mp.y) < 52) {
+          m.type = m.type === '/' ? '\\' : '/';
+          G.Audio.mirrorPlink();
+          const res = traceBeam(st, activeMirrors);
+          if (res.hitBeep) {
+            beepAwake = true;
+            G.Audio.fanfare();
+            mirrorMsg = mirrorStage === 0
+              ? 'BEEP-BOOP! Solar battery charged! One more canyon puzzle!'
+              : 'WOOHOO! Beep is wide awake and ready to paint the Mars Canyon Mural!';
+            renderMirrors();
+            setTimeout(() => {
+              if (mirrorStage < mirrorStages.length - 1) {
+                mirrorStage++;
+                activeMirrors = mirrorStages[mirrorStage].mirrors.map(item => ({ ...item }));
+                beepAwake = false;
+                mirrorMsg = 'Nice! Now steer the sunlight through the Canyon Zig-Zag!';
+                renderMirrors();
+              } else {
+                phase = 'mural';
+                renderMural();
+              }
+            }, 1350);
+          } else {
+            renderMirrors();
+          }
+          break;
+        }
+      }
+    });
+
+    root.querySelector('#mars-hint-btn').addEventListener('click', () => {
+      G.Audio.tap();
+      mirrorMsg = pilot.copilotLines.marsHint1;
+      const el = root.querySelector('#mars-msg');
+      if (el) el.textContent = mirrorMsg;
+    });
+  }
+
+  // ---- PUZZLE 2: COLOR-MIXING ART CLASS (Bear's Art + Rory's Reading Clue) ----
+  const muralSteps = [
+    {
+      zone: 'field',
+      targetColor: 'green',
+      targetHex: '#52B788',
+      clueTitle: 'Mission Card #1 📖',
+      clueText: 'The Mars-Bots want a GREEN soccer field! Mix two colors in the bowl, then tap the field!',
+      recipeHint: 'Yellow + Blue makes Green!'
+    },
+    {
+      zone: 'sun',
+      targetColor: 'orange',
+      targetHex: '#F77F00',
+      clueTitle: 'Mission Card #2 📖',
+      clueText: 'Paint a bright ORANGE sun smiling over the canyon! Mix two colors, then tap the sun!',
+      recipeHint: 'Red + Yellow makes Orange!'
+    },
+    {
+      zone: 'sky',
+      targetColor: 'purple',
+      targetHex: '#7B5EA7',
+      clueTitle: 'Mission Card #3 📖',
+      clueText: 'Give Mars a magical PURPLE space sky! Mix two colors, then tap the sky!',
+      recipeHint: 'Red + Blue makes Purple!'
+    },
+    {
+      zone: 'flag',
+      targetColor: 'red',
+      targetHex: '#D62839',
+      clueTitle: 'Mission Card #4 📖',
+      clueText: 'Final touch! Paint the #19 champion flag bright RED (just 1 color!), then tap the flag!',
+      recipeHint: 'Just tap Red paint by itself!'
+    }
+  ];
+
+  const colorMap = {
+    red: { name: 'Red', hex: '#D62839' },
+    yellow: { name: 'Yellow', hex: '#F6BD16' },
+    blue: { name: 'Blue', hex: '#2B7DE9' },
+    orange: { name: 'Orange', hex: '#F77F00' },
+    green: { name: 'Green', hex: '#52B788' },
+    purple: { name: 'Purple', hex: '#7B5EA7' }
+  };
+
+  let muralIdx = 0;
+  let selectedPrimaries = [];
+  let paintedZones = {
+    sky: '#EBD9C8',
+    sun: '#F4E8DC',
+    field: '#DFC7B1',
+    flag: '#F4E8DC'
+  };
+  let muralMsg = 'Beep woke up! Read the Mission Card, mix your paint, and tap the mural wall!';
+
+  function getMixedColor() {
+    if (selectedPrimaries.length === 0) return null;
+    if (selectedPrimaries.length === 1) return selectedPrimaries[0];
+    const sorted = [...selectedPrimaries].sort().join('+');
+    if (sorted === 'blue+yellow') return 'green';
+    if (sorted === 'red+yellow') return 'orange';
+    if (sorted === 'blue+red') return 'purple';
+    return selectedPrimaries[0];
+  }
+
+  function renderMural() {
+    const step = muralSteps[muralIdx];
+    const mixedKey = getMixedColor();
+    const mixedObj = mixedKey ? colorMap[mixedKey] : null;
+
+    root.innerHTML = `
+      <div class="planet-screen mars-bg storybook-bg">
+        ${G.renderTopBar('Mars — Canyon Mural Art Class', { showMap: true })}
+        <main class="planet-body">
+          <section class="puzzle-card">
+            <div class="puzzle-header">
+              <div>
+                <h1 style="font-size:1.45rem; font-weight:900;">🎨 Mars Canyon Mural (${muralIdx + 1} of ${muralSteps.length})</h1>
+                <p style="font-weight:700; color:var(--ink-soft);">Read Beep’s Mission Card, mix the color, and tap the mural!</p>
+              </div>
+              <div class="step-pills">
+                <span class="step-pill done">✓ 1. Solar Beam</span>
+                <span class="step-pill active">2. 🎨 Canyon Mural</span>
+              </div>
+            </div>
+
+            <div class="mural-layout">
+              <div class="mission-clue-card">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  ${G.Art.beepRoverSVG(true, 76)}
+                  <div>
+                    <strong style="font-size:1.05rem;">${step.clueTitle}</strong>
+                    <p style="font-weight:800; font-size:1rem; margin-top:2px;">${step.clueText}</p>
+                  </div>
+                </div>
+
+                <div style="text-align:center; font-weight:800; font-size:0.9rem; color:var(--ink-soft);">
+                  Tap 1 or 2 paint blobs to mix:
+                </div>
+
+                <div class="paint-blobs-row">
+                  <button type="button" class="paint-blob-btn ${selectedPrimaries.includes('red') ? 'selected' : ''}" data-paint="red" style="background:#D62839;">Red</button>
+                  <button type="button" class="paint-blob-btn ${selectedPrimaries.includes('yellow') ? 'selected' : ''}" data-paint="yellow" style="background:#F6BD16; color:#2B241D; text-shadow:none;">Yellow</button>
+                  <button type="button" class="paint-blob-btn ${selectedPrimaries.includes('blue') ? 'selected' : ''}" data-paint="blue" style="background:#2B7DE9;">Blue</button>
+                </div>
+
+                <div class="mixer-bowl">
+                  <div class="bowl-circle" style="background:${mixedObj ? mixedObj.hex : '#F4EFE6'};"></div>
+                  <div>
+                    <div style="font-size:0.8rem; font-weight:800; color:var(--ink-soft);">MIXER BOWL</div>
+                    <strong style="font-size:1.15rem;">${mixedObj ? mixedObj.name + ' Paint!' : 'Empty Bowl'}</strong>
+                  </div>
+                  <button type="button" class="btn btn-soft" id="rinse-btn" style="margin-left:auto; padding:6px 12px; font-size:0.85rem;">🫧 Rinse</button>
+                </div>
+              </div>
+
+              <div class="mural-wall-wrap">
+                <div style="font-weight:900; font-size:0.98rem;">👇 Tap the right part of the Canyon Wall to paint it!</div>
+                <svg class="mural-svg" viewBox="0 0 440 270" role="img" aria-label="Mars Canyon Mural wall">
+                  <!-- Sky Zone -->
+                  <rect id="zone-sky" data-zone="sky" class="mural-zone" x="0" y="0" width="440" height="160" fill="${paintedZones.sky}"/>
+                  <!-- Stars in sky -->
+                  <text x="48" y="45" font-size="22" pointer-events="none">⭐</text>
+                  <text x="372" y="54" font-size="20" pointer-events="none">✨</text>
+                  <!-- Sun Zone -->
+                  <circle id="zone-sun" data-zone="sun" class="mural-zone" cx="220" cy="76" r="46" fill="${paintedZones.sun}" stroke="#2B241D" stroke-width="3.5"/>
+                  <text x="220" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="#2B241D" pointer-events="none">SUN</text>
+                  <!-- Soccer Field Zone -->
+                  <path id="zone-field" data-zone="field" class="mural-zone" d="M0 155 Q220 130 440 155 L440 270 L0 270 Z" fill="${paintedZones.field}" stroke="#2B241D" stroke-width="3.5"/>
+                  <!-- Field Chalk Lines -->
+                  <line x1="220" y1="145" x2="220" y2="270" stroke="#FFFDF5" stroke-width="3" opacity="0.7" pointer-events="none"/>
+                  <circle cx="220" cy="212" r="24" fill="none" stroke="#FFFDF5" stroke-width="3" opacity="0.7" pointer-events="none"/>
+                  <text x="112" y="220" text-anchor="middle" font-size="15" font-weight="900" fill="#2B241D" pointer-events="none">⚽ FIELD</text>
+                  <!-- Flagpole & #19 Flag Zone -->
+                  <line x1="330" y1="95" x2="330" y2="230" stroke="#2B241D" stroke-width="5" stroke-linecap="round" pointer-events="none"/>
+                  <path id="zone-flag" data-zone="flag" class="mural-zone" d="M332 98 L412 118 L332 146 Z" fill="${paintedZones.flag}" stroke="#2B241D" stroke-width="3.5" stroke-linejoin="round"/>
+                  <text x="358" y="128" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFBF2" stroke="#2B241D" stroke-width="0.6" pointer-events="none">#19</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="copilot-bar" style="max-width:none;">
+              <button type="button" class="copilot-avatar-btn ${copilot.id}" id="mural-hint-btn" aria-label="Ask Copilot ${copilot.name} for a color hint">
+                ${G.Art.astronautSVG(copilot.id, { size: 62, mood: 'happy' })}
+              </button>
+              <div class="copilot-text-wrap">
+                <div class="copilot-name">Copilot ${copilot.name} — Tap me for a color mixing tip!</div>
+                <p class="copilot-msg" id="mural-msg">${muralMsg}</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+
+    G.bindTopBar(root);
+
+    root.querySelectorAll('[data-paint]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const col = btn.getAttribute('data-paint');
+        G.Audio.splash();
+        if (selectedPrimaries.includes(col)) {
+          selectedPrimaries = selectedPrimaries.filter(c => c !== col);
+        } else {
+          if (selectedPrimaries.length >= 2) selectedPrimaries.shift();
+          selectedPrimaries.push(col);
+        }
+        renderMural();
+      });
+    });
+
+    root.querySelector('#rinse-btn').addEventListener('click', () => {
+      G.Audio.tap();
+      selectedPrimaries = [];
+      renderMural();
+    });
+
+    root.querySelector('#mural-hint-btn').addEventListener('click', () => {
+      G.Audio.tap();
+      muralMsg = `Art Tip: ${step.recipeHint}`;
+      const el = root.querySelector('#mural-msg');
+      if (el) el.textContent = muralMsg;
+    });
+
+    root.querySelectorAll('[data-zone]').forEach(zoneEl => {
+      zoneEl.addEventListener('click', () => {
+        const z = zoneEl.getAttribute('data-zone');
+        const currentMix = getMixedColor();
+        if (!currentMix) {
+          G.Audio.gentleOops();
+          muralMsg = 'Pick paint blobs first to fill your mixer bowl!';
+          renderMural();
+          return;
+        }
+        if (z === step.zone && currentMix === step.targetColor) {
+          paintedZones[z] = step.targetHex;
+          selectedPrimaries = [];
+          G.Audio.fanfare();
+          if (muralIdx < muralSteps.length - 1) {
+            muralIdx++;
+            muralMsg = 'SPLASH!! Beautiful color! Check Beep’s next Mission Card!';
+            renderMural();
+          } else {
+            muralMsg = 'MASTERPIECE!! The Mars-Bots love their colorful mural!';
+            renderMural();
+            setTimeout(() => completeMars(), 1100);
+          }
+        } else if (z !== step.zone) {
+          G.Audio.gentleOops();
+          muralMsg = `Almost! Check the Mission Card — tap the ${step.zone.toUpperCase()} part of the wall!`;
+          renderMural();
+        } else {
+          G.Audio.gentleOops();
+          muralMsg = `Ooh, that’s ${colorMap[currentMix].name}! Hint: ${step.recipeHint}`;
+          renderMural();
+        }
+      });
+    });
+  }
+
+  function completeMars() {
+    phase = 'celebrate';
+    const firstTime = !slot.completed.mars;
+    slot.completed.mars = true;
+    slot.bolts += firstTime ? 60 : 25;
+    if (!slot.facts.includes('mars')) slot.facts.push('mars');
+    slot.beacons = [slot.completed.moon, slot.completed.mars, slot.completed.belt].filter(Boolean).length;
+    G.saveStore();
+    G.Audio.fanfare();
+
+    const fact = G.FACTS.mars;
+    root.innerHTML = `
+      <div class="planet-screen mars-bg storybook-bg">
+        ${G.renderTopBar('Mars — Mission Complete!', { showMap: true })}
+        <main class="planet-body" style="justify-content:center; align-items:center;">
+          <section class="puzzle-card" style="max-width:740px; text-align:center; align-items:center;">
+            <div style="font-size:3rem;">🔴💎🎨🤖</div>
+            <h1 style="font-size:1.85rem; font-weight:900;">Mars Beacon Lit, Captain ${pilot.name}!</h1>
+            <p style="font-size:1.08rem; font-weight:700; color:var(--ink-soft);">
+              Beep is fully charged and the Mars-Bots are throwing a giant color party!
+            </p>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+              <span class="stat-pill">✨ Unlocked: Triple Spread Blaster!</span>
+              <span class="stat-pill">🖌️ Unlocked: Mars Mural Sticker!</span>
+              <span class="stat-pill">⭐ +${firstTime ? 60 : 25} Star Bolts!</span>
+            </div>
+
+            <div class="fact-card" style="width:100%; text-align:left; background:#FFF9E4;">
+              <strong style="font-size:1.05rem;">📘 Space Fact Unlocked: ${fact.headline}</strong>
+              <p>${fact.fact}</p>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:6px;">
+              <button type="button" class="btn btn-primary" id="mars-hangar-btn">🔧 Equip Triple Spread Blaster</button>
+              <button type="button" class="btn btn-go" id="mars-next-btn" style="font-size:1.12rem;">☄️ Next: The Asteroid Belt!</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+    G.bindTopBar(root);
+    root.querySelector('#mars-hangar-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('hangar'); });
+    root.querySelector('#mars-next-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('belt'); });
+  }
+
+  renderMirrors();
+};
+
+
+/* ---- src/app.js ---- */
+// ============================================================
+// App Controller — Navigation, Shared HUD & Native <dialog> Modals
+// ============================================================
+
+window.G = window.G || {};
+
+G.store = G.loadStore();
+G.activePilotId = 'bear';
+G._cleanup = null;
+
+G.escapeHtml = function (str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+};
+
+G.getPilot = function () {
+  return G.PILOTS[G.activePilotId];
+};
+
+G.getCopilot = function () {
+  return G.PILOTS[G.PILOTS[G.activePilotId].copilotId];
+};
+
+G.getSlot = function () {
+  return G.store.slots[G.activePilotId];
+};
+
+G.registerCleanup = function (fn) {
+  G._cleanup = fn;
+};
+
+G.announce = function (msg) {
+  const el = document.getElementById('sr-live');
+  if (!el) return;
+  el.textContent = msg;
+  setTimeout(() => {
+    if (el.textContent === msg) el.textContent = '';
+  }, 1400);
+};
+
+G.toggleMute = function () {
+  G.store.muted = !G.store.muted;
+  if (G.store.muted) G.Audio.stopArcadeBeat();
+  G.saveStore();
+};
+
+G.renderTopBar = function (screenTitle, opts = {}) {
+  const pilot = G.getPilot();
+  const slot = G.getSlot();
+  return `
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="pilot-chip ${pilot.id}">
+          ${G.Art.astronautSVG(pilot.id, { size: 32, mood: 'happy' })}
+          <span>Capt. ${pilot.name}</span>
+        </span>
+        <span class="stat-pill" title="Star Bolts">⭐ ${slot.bolts}</span>
+        <span class="stat-pill" title="Beacons Lit">💎 ${slot.beacons}/3</span>
+        <strong style="font-size:1rem; padding-left:4px;">${screenTitle}</strong>
+      </div>
+      <div class="top-bar-right">
+        ${opts.showMap ? `<button type="button" class="btn btn-soft" data-nav="map">🗺️ Map</button>` : ''}
+        ${opts.showHangar ? `<button type="button" class="btn btn-soft" data-nav="hangar">🔧 Hangar</button>` : ''}
+        <button type="button" class="btn btn-soft" data-open-log="1">📘 Mission Log</button>
+        <button type="button" class="btn btn-soft" data-toggle-sound="1" aria-label="Toggle sound">
+          ${G.store.muted ? '🔇' : '🔊'}
+        </button>
+        <button type="button" class="btn btn-soft" data-nav="title">🔄 Switch Pilot</button>
+      </div>
+    </header>
+  `;
+};
+
+G.bindTopBar = function (root) {
+  root.querySelectorAll('[data-nav]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      G.Audio.tap();
+      G.navigate(btn.getAttribute('data-nav'));
+    });
+  });
+  root.querySelectorAll('[data-open-log]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      G.Audio.tap();
+      G.openMissionLogDialog();
+    });
+  });
+  root.querySelectorAll('[data-toggle-sound]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      G.toggleMute();
+      btn.textContent = G.store.muted ? '🔇' : '🔊';
+    });
+  });
+};
+
+// Native <dialog> helper with Safari fallback for closedby="any"
+G.initDialogFallbacks = function () {
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', e => { pressedOutside = outside(e, dialog); });
+      dialog.addEventListener('pointerup', e => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+    });
+  }
+};
+
+G.openMissionLogDialog = function () {
+  const dlg = document.getElementById('mission-log-dialog');
+  const slot = G.getSlot();
+  const pilot = G.getPilot();
+
+  const factCards = Object.values(G.FACTS).map(f => {
+    const unlocked = slot.facts.includes(f.id);
+    return `
+      <article class="fact-card ${unlocked ? '' : 'locked'}">
+        <div style="font-size:1.5rem;">${unlocked ? f.badge : '🔒'}</div>
+        <h2 style="font-size:1.05rem; font-weight:900;">${f.title}</h2>
+        ${unlocked
+          ? `<strong style="color:${f.color}; font-size:0.95rem;">${f.headline}</strong>
+             <p style="font-size:0.92rem;">${f.fact}</p>`
+          : `<p style="font-size:0.9rem; color:var(--ink-soft);">Explore this stop to unlock its Space Fact card!</p>`
+        }
+      </article>
+    `;
+  }).join('');
+
+  dlg.innerHTML = `
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 id="mission-log-title" style="font-size:1.45rem; font-weight:900;">📘 ${pilot.name}’s Mission Log</h1>
+        <form method="dialog">
+          <button type="submit" class="btn btn-soft" value="close" autofocus>✕ Close</button>
+        </form>
+      </div>
+      <p style="font-weight:700; color:var(--ink-soft);">
+        Rocket: <strong>${G.escapeHtml(slot.rocket.name)}</strong> • ⭐ ${slot.bolts} Star Bolts • 💎 ${slot.beacons}/3 Beacons
+      </p>
+      <div class="fact-grid">${factCards}</div>
+    </div>
+  `;
+  dlg.showModal();
+};
+
+G.openManageSavesDialog = function () {
+  const dlg = document.getElementById('manage-saves-dialog');
+
+  function renderSaves() {
+    const b = G.store.slots.bear;
+    const r = G.store.slots.rory;
+    dlg.innerHTML = `
+      <div class="dialog-inner">
+        <div class="dialog-header">
+          <h1 id="manage-saves-title" style="font-size:1.4rem; font-weight:900;">⚙️ Manage Save Slots</h1>
+          <form method="dialog">
+            <button type="submit" class="btn btn-soft" value="close" autofocus>✕ Close</button>
+          </form>
+        </div>
+        <p style="color:var(--ink-soft); font-weight:700;">
+          Bear and Rory each have their own independent rocket, Star Bolts, and mission progress saved right in this browser.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="fact-card" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:var(--bear-light);">
+            <div>
+              <strong>🟡 Bear’s Slot</strong>
+              <div style="font-size:0.88rem; color:var(--ink-soft);">${G.escapeHtml(b.rocket.name)} • ⭐ ${b.bolts} Bolts • 💎 ${b.beacons}/3 Beacons</div>
+            </div>
+            <button type="button" class="btn btn-danger" data-reset-slot="bear" style="padding:8px 14px; font-size:0.88rem;">Reset Bear’s Slot</button>
+          </div>
+
+          <div class="fact-card" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:var(--rory-light);">
+            <div>
+              <strong>🔴 Rory’s Slot</strong>
+              <div style="font-size:0.88rem; color:var(--ink-soft);">${G.escapeHtml(r.rocket.name)} • ⭐ ${r.bolts} Bolts • 💎 ${r.beacons}/3 Beacons</div>
+            </div>
+            <button type="button" class="btn btn-danger" data-reset-slot="rory" style="padding:8px 14px; font-size:0.88rem;">Reset Rory’s Slot</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    dlg.querySelectorAll('[data-reset-slot]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-reset-slot');
+        if (btn.dataset.armed !== '1') {
+          btn.dataset.armed = '1';
+          btn.textContent = `Tap Again to Reset ${G.PILOTS[id].name}`;
+          return;
+        }
+        G.store.slots[id] = G.createDefaultSlot(id);
+        G.saveStore();
+        G.Audio.tap();
+        renderSaves();
+        if (G.currentScreen === 'title') {
+          G.Screens.title(document.getElementById('app'));
+        }
+      });
+    });
+  }
+
+  renderSaves();
+  dlg.showModal();
+};
+
+G.navigate = function (screenId) {
+  if (typeof G._cleanup === 'function') {
+    G._cleanup();
+    G._cleanup = null;
+  }
+  G.currentScreen = screenId;
+  const root = document.getElementById('app');
+  window.scrollTo(0, 0);
+
+  if (screenId === 'title') G.Screens.title(root);
+  else if (screenId === 'hangar') G.Screens.hangar(root);
+  else if (screenId === 'map') G.Screens.map(root);
+  else if (screenId === 'moon') G.Screens.moon(root);
+  else if (screenId === 'mars') G.Screens.mars(root);
+  else if (screenId === 'flight1' || screenId === 'flight2' || screenId === 'belt') {
+    G.Screens.flight(root, screenId);
+  } else {
+    G.Screens.title(root);
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  G.initDialogFallbacks();
+  G.navigate('title');
+});
+
+})();
+  </script>
+</body>
+</html>
