@@ -689,20 +689,14 @@ button:focus-visible, [tabindex="0"]:focus-visible {
 .arcade-stage.left-handed .arcade-canvas-col { order: 2; }
 .arcade-stage.left-handed .arcade-side-controls { order: 1; }
 
-@media (max-width: 820px) {
-  .arcade-stage {
-    grid-template-columns: 1fr;
-    position: relative;
-  }
-  .arcade-side-comms, .arcade-side-controls {
-    position: absolute;
-    bottom: 16px;
-    z-index: 10;
-  }
-  .arcade-side-comms { left: 16px; max-width: 240px; }
-  .arcade-side-controls { right: 16px; }
-  .arcade-stage.left-handed .arcade-side-comms { left: auto; right: 16px; }
-  .arcade-stage.left-handed .arcade-side-controls { right: auto; left: 16px; }
+.arcade-tip-box {
+  background: rgba(255, 255, 255, 0.09);
+  border: 2px solid rgba(92, 225, 230, 0.45);
+  border-radius: 16px;
+  padding: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .arcade-canvas-col {
@@ -1011,6 +1005,299 @@ dialog::backdrop {
 @keyframes flameFlicker {
   from { transform: scaleY(0.92) scaleX(0.98); }
   to { transform: scaleY(1.1) scaleX(1.04); }
+}
+
+/* ============================================================
+   PHONE & SMALL-SCREEN RESPONSIVE ADAPTATION
+   Preserves 1024x768 zero-scroll tablet layout untouched!
+   ============================================================ */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .top-bar-title {
+    display: none;
+  }
+  .top-bar .btn-soft {
+    min-inline-size: 38px;
+    min-block-size: 36px;
+    padding: 4px 8px;
+    font-size: 0.82rem;
+  }
+  .pilot-chip {
+    padding: 2px 8px 2px 3px;
+    font-size: 0.8rem;
+  }
+  .stat-pill {
+    padding: 3px 8px;
+    font-size: 0.78rem;
+  }
+
+  /* Title Screen: clean vertical phone stack */
+  .title-screen {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px 12px 14px;
+    overflow-y: auto;
+  }
+  .title-badge { font-size: 0.76rem; padding: 3px 10px; margin-bottom: 4px; }
+  .title-h1 { font-size: 1.48rem; }
+  .title-sub { font-size: 0.88rem; }
+  .slot-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .slot-card {
+    padding: 12px 14px;
+    gap: 7px;
+    border-radius: 22px;
+  }
+  .slot-portraits svg { max-height: 60px; width: auto; }
+  .slot-title { font-size: 1.2rem; }
+  .slot-play-btn { padding: 10px 14px; font-size: 1.02rem; }
+  .title-footer { flex-wrap: wrap; gap: 6px; }
+  .title-footer .btn-soft { font-size: 0.8rem; padding: 6px 10px; }
+
+  /* Earth Hangar: clean stacked workshop */
+  .hangar-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .hangar-pad-panel, .hangar-builder-panel {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  .hangar-pad-panel {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .rocket-stage {
+    min-height: 150px;
+    max-height: 180px;
+  }
+  .rocket-stage-wrap svg {
+    max-height: 138px;
+    width: auto;
+  }
+  .hangar-builder-panel {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .part-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .part-tab {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+  .part-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .part-card { padding: 7px 4px; border-radius: 14px; }
+  .part-icon { font-size: 1.35rem; }
+  .part-name { font-size: 0.76rem; }
+  .part-meta { font-size: 0.68rem; }
+  .launch-cta-row span { display: none; }
+  .launch-cta-row { justify-content: center; padding-top: 6px; }
+  .launch-cta-row .btn-go { width: 100%; }
+
+  /* Illustrated Solar System Map: stacked launch dock */
+  .map-stage {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .map-bottom-dock {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .map-bottom-dock .copilot-bar {
+    max-width: none;
+  }
+  .map-bottom-dock #map-launch-btn {
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 1.05rem;
+  }
+
+  /* Vertical Arcade Flight: full-bleed vertical canvas + clean bottom control tray! */
+  .arcade-hud {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .arcade-hud .btn-soft {
+    min-inline-size: 34px;
+    min-block-size: 34px;
+    padding: 3px 6px !important;
+    font-size: 0.78rem !important;
+  }
+  #hud-shields {
+    white-space: nowrap;
+    font-size: 0.88rem !important;
+    letter-spacing: 0 !important;
+  }
+  #hud-bolts {
+    padding: 3px 6px;
+    font-size: 0.74rem;
+  }
+  .arcade-progress-wrap {
+    min-width: 62px;
+    max-width: 96px;
+    gap: 3px;
+    font-size: 0.76rem;
+  }
+  .arcade-progress-bar { height: 12px; }
+  .arcade-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 8px;
+    padding: 6px 8px 8px;
+    align-items: stretch;
+  }
+  .arcade-canvas-col {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  #flight-canvas {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+  }
+  .arcade-side-comms {
+    grid-column: 1;
+    grid-row: 2;
+    order: 0;
+  }
+  .arcade-side-controls {
+    grid-column: 2;
+    grid-row: 2;
+    order: 0;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .arcade-stage.left-handed .arcade-side-controls {
+    grid-column: 1;
+    grid-row: 2;
+    order: 0;
+  }
+  .arcade-stage.left-handed .arcade-side-comms {
+    grid-column: 2;
+    grid-row: 2;
+    order: 0;
+  }
+  .arcade-tip-box { display: none; }
+  .arcade-copilot-card {
+    flex-direction: row;
+    text-align: left;
+    padding: 6px 8px;
+    gap: 6px;
+    border-radius: 14px;
+    height: 100%;
+  }
+  .arcade-copilot-card svg { width: 38px; height: 38px; flex-shrink: 0; }
+  .arcade-copilot-text p { font-size: 0.75rem !important; line-height: 1.25; }
+  .arcade-btn {
+    min-height: 54px;
+    padding: 6px 8px;
+    font-size: 0.86rem;
+    border-radius: 16px;
+  }
+
+  /* Planet Worlds: full-width 16:9 canvas on portrait phone */
+  .planet-body { padding: 6px 8px 8px; gap: 6px; }
+  .puzzle-card { padding: 8px 10px; gap: 6px; border-radius: 20px; }
+  .puzzle-header h1 { font-size: 1.04rem !important; }
+  .step-pill { font-size: 0.72rem; padding: 3px 8px; }
+  .canvas-stage-flex {
+    flex: 1;
+    min-height: 0;
+  }
+  .planet-canvas {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+  .controls-strip { gap: 6px; }
+  .controls-strip .btn { padding: 6px 10px; font-size: 0.82rem; }
+  .controls-strip .stat-pill { font-size: 0.78rem; padding: 4px 8px; }
+  .copilot-bar { padding: 5px 10px 5px 6px; gap: 8px; border-radius: 14px; }
+  .copilot-avatar-btn { width: 42px; height: 42px; }
+  .copilot-avatar-btn svg { width: 40px; height: 40px; }
+  .copilot-msg { font-size: 0.84rem; }
+
+  /* Mars Canyon Mural: stacked on phone */
+  .mural-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .paint-blob-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 0.78rem;
+  }
+  .celebrate-card {
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hud-lbl { display: none; }
+}
+
+/* Compact Phone Landscape (e.g. 844x390) */
+@media (max-height: 500px) {
+  .top-bar { padding: 4px 10px; }
+  .top-bar .btn-soft { min-block-size: 32px; padding: 3px 9px; font-size: 0.78rem; }
+  .pilot-chip svg { width: 22px; height: 22px; }
+  .title-screen { padding: 6px 12px; gap: 6px; }
+  .title-h1 { font-size: 1.45rem; }
+  .title-sub { display: none; }
+  .slot-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .slot-card { padding: 10px 12px; gap: 5px; }
+  .slot-card > p { display: none; }
+  .slot-portraits svg { max-height: 46px; width: auto; }
+  .slot-play-btn { padding: 7px 10px; font-size: 0.92rem; }
+
+  .map-stage { padding: 6px 10px; gap: 6px; }
+  .map-bottom-dock { padding: 6px 10px; flex-direction: row; }
+  .map-bottom-dock .copilot-bar { display: none; }
+  .dock-orb { width: 42px; height: 42px; font-size: 1.35rem; }
+
+  .arcade-hud { padding: 4px 10px; }
+  .arcade-stage {
+    grid-template-columns: 160px minmax(220px, 1fr) 160px;
+    grid-template-rows: 1fr;
+    padding: 6px 10px;
+  }
+  .arcade-canvas-col { grid-column: auto; grid-row: auto; }
+  .arcade-side-comms, .arcade-side-controls { grid-column: auto; grid-row: auto; flex-direction: column; }
+  .arcade-stage.left-handed .arcade-side-comms { order: 3; }
+  .arcade-stage.left-handed .arcade-canvas-col { order: 2; }
+  .arcade-stage.left-handed .arcade-side-controls { order: 1; }
+  .arcade-tip-box { display: none; }
+  .arcade-btn { min-height: 48px; font-size: 0.92rem; }
+
+  .planet-body { padding: 5px 10px; }
+  .puzzle-card { padding: 6px 10px; gap: 5px; }
+  .copilot-bar { padding: 4px 8px; }
+  .copilot-avatar-btn { width: 38px; height: 38px; }
+  .copilot-msg { font-size: 0.82rem; }
 }
 
   </style>
@@ -2931,9 +3218,9 @@ G.Screens.flight = function (root, missionId) {
   root.innerHTML = `
     <div class="screen-shell arcade-screen">
       <header class="arcade-hud">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" class="btn btn-soft" id="flight-exit-btn" style="padding:5px 11px; font-size:0.84rem;">← Map</button>
-          <span id="hud-shields" style="font-size:1.15rem; letter-spacing:2px;" aria-label="Shields"></span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="btn btn-soft" id="flight-exit-btn" aria-label="Back to Solar System Map" style="padding:5px 10px; font-size:0.84rem;">←<span class="hud-lbl"> Map</span></button>
+          <span id="hud-shields" style="font-size:1.1rem; letter-spacing:1px;" aria-label="Shields"></span>
         </div>
 
         <div class="arcade-progress-wrap">
@@ -2944,13 +3231,13 @@ G.Screens.flight = function (root, missionId) {
           <span>${cfg.toLabel}</span>
         </div>
 
-        <div style="display:flex; align-items:center; gap:6px;">
+        <div style="display:flex; align-items:center; gap:5px;">
           <span class="stat-pill" id="hud-bolts">⭐ +0</span>
-          <button type="button" class="btn btn-soft" id="hand-toggle-btn" title="Switch Left or Right handed controls">
-            🤚 ${isLeft ? 'Left' : 'Right'}
+          <button type="button" class="btn btn-soft" id="hand-toggle-btn" title="Switch Left or Right handed controls" aria-label="Switch left or right handed controls">
+            🤚<span class="hud-lbl"> ${isLeft ? 'Left' : 'Right'}</span>
           </button>
-          <button type="button" class="btn btn-soft" id="autofire-btn">
-            🫧 Auto: ON
+          <button type="button" class="btn btn-soft" id="autofire-btn" aria-label="Toggle auto zap">
+            🫧<span class="hud-lbl"> Auto: ON</span>
           </button>
           <button type="button" class="btn btn-soft" id="flight-sound-btn" aria-label="Toggle sound">
             ${G.store.muted ? '🔇' : '🔊'}
@@ -2961,11 +3248,13 @@ G.Screens.flight = function (root, missionId) {
       <main class="arcade-stage ${isLeft ? 'left-handed' : ''}" id="arcade-stage">
         <aside class="arcade-side-comms">
           <div class="arcade-copilot-card">
-            ${G.Art.astronautSVG(copilot.id, { size: 64, mood: 'cheer' })}
-            <div style="font-size:0.72rem; font-weight:900; text-transform:uppercase; color:var(--ink-soft);">Copilot ${copilot.name}</div>
-            <p id="arcade-comms" style="font-size:0.9rem; font-weight:800;">${cfg.startLine}</p>
+            ${G.Art.astronautSVG(copilot.id, { size: 58, mood: 'cheer' })}
+            <div class="arcade-copilot-text">
+              <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; color:var(--ink-soft);">Copilot ${copilot.name}</div>
+              <p id="arcade-comms" style="font-size:0.86rem; font-weight:800;">${cfg.startLine}</p>
+            </div>
           </div>
-          <div style="background:rgba(255,255,255,0.09); border:2px solid rgba(92,225,230,0.45); border-radius:16px; padding:10px; font-size:0.82rem; font-weight:700; text-align:center;">
+          <div class="arcade-tip-box">
             ☝️ Slide anywhere on screen to fly!<br>Tap <strong>🤚 Left/Right</strong> to flip buttons.
           </div>
         </aside>
@@ -3209,7 +3498,7 @@ G.Screens.flight = function (root, missionId) {
   autoFireBtn.addEventListener('click', () => {
     autoFire = !autoFire;
     G.Audio.tap();
-    autoFireBtn.textContent = autoFire ? '🫧 Auto: ON' : '🫧 Auto: OFF';
+    autoFireBtn.innerHTML = autoFire ? '🫧<span class="hud-lbl"> Auto: ON</span>' : '🫧<span class="hud-lbl"> Auto: OFF</span>';
   });
   handBtn.addEventListener('click', () => {
     G.Audio.tap();
@@ -3217,7 +3506,7 @@ G.Screens.flight = function (root, missionId) {
     G.saveStore();
     const leftNow = G.store.handedness === 'left';
     stageEl.classList.toggle('left-handed', leftNow);
-    handBtn.textContent = `🤚 ${leftNow ? 'Left' : 'Right'}`;
+    handBtn.innerHTML = `🤚<span class="hud-lbl"> ${leftNow ? 'Left' : 'Right'}</span>`;
   });
   root.querySelector('#flight-sound-btn').addEventListener('click', () => {
     G.toggleMute();
@@ -6652,18 +6941,18 @@ G.renderTopBar = function (screenTitle, opts = {}) {
       <div class="top-bar-left">
         <span class="pilot-chip ${pilot.id}">
           ${G.Art.astronautSVG(pilot.id, { size: 28, mood: 'happy' })}
-          <span>Capt. ${pilot.name}</span>
+          <span><span class="hud-lbl">Capt. </span>${pilot.name}</span>
         </span>
         <span class="stat-pill" title="Star Bolts">⭐ ${slot.bolts}</span>
         <span class="stat-pill" title="Beacons Lit">💎 ${beacons}/7</span>
         <strong class="top-bar-title">${screenTitle}</strong>
       </div>
       <div class="top-bar-right">
-        ${opts.showMap ? `<button type="button" class="btn btn-soft" data-nav="map">🗺️ Map</button>` : ''}
-        ${opts.showHangar ? `<button type="button" class="btn btn-soft" data-nav="hangar">🔧 Hangar</button>` : ''}
-        <button type="button" class="btn btn-soft" data-open-log="1">📘 Log</button>
+        ${opts.showMap ? `<button type="button" class="btn btn-soft" data-nav="map" aria-label="Solar System Map">🗺️<span class="hud-lbl"> Map</span></button>` : ''}
+        ${opts.showHangar ? `<button type="button" class="btn btn-soft" data-nav="hangar" aria-label="Earth Rocket Hangar">🔧<span class="hud-lbl"> Hangar</span></button>` : ''}
+        <button type="button" class="btn btn-soft" data-open-log="1" aria-label="Mission Log">📘<span class="hud-lbl"> Log</span></button>
         <button type="button" class="btn btn-soft" data-toggle-sound="1" aria-label="Toggle sound">${G.store.muted ? '🔇' : '🔊'}</button>
-        <button type="button" class="btn btn-soft" data-nav="title">🔄 Pilot</button>
+        <button type="button" class="btn btn-soft" data-nav="title" aria-label="Switch Pilot">🔄<span class="hud-lbl"> Pilot</span></button>
       </div>
     </header>
   `;

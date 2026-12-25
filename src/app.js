@@ -43,18 +43,18 @@ G.renderTopBar = function (screenTitle, opts = {}) {
       <div class="top-bar-left">
         <span class="pilot-chip ${pilot.id}">
           ${G.Art.astronautSVG(pilot.id, { size: 28, mood: 'happy' })}
-          <span>Capt. ${pilot.name}</span>
+          <span><span class="hud-lbl">Capt. </span>${pilot.name}</span>
         </span>
         <span class="stat-pill" title="Star Bolts">⭐ ${slot.bolts}</span>
         <span class="stat-pill" title="Beacons Lit">💎 ${beacons}/7</span>
         <strong class="top-bar-title">${screenTitle}</strong>
       </div>
       <div class="top-bar-right">
-        ${opts.showMap ? `<button type="button" class="btn btn-soft" data-nav="map">🗺️ Map</button>` : ''}
-        ${opts.showHangar ? `<button type="button" class="btn btn-soft" data-nav="hangar">🔧 Hangar</button>` : ''}
-        <button type="button" class="btn btn-soft" data-open-log="1">📘 Log</button>
+        ${opts.showMap ? `<button type="button" class="btn btn-soft" data-nav="map" aria-label="Solar System Map">🗺️<span class="hud-lbl"> Map</span></button>` : ''}
+        ${opts.showHangar ? `<button type="button" class="btn btn-soft" data-nav="hangar" aria-label="Earth Rocket Hangar">🔧<span class="hud-lbl"> Hangar</span></button>` : ''}
+        <button type="button" class="btn btn-soft" data-open-log="1" aria-label="Mission Log">📘<span class="hud-lbl"> Log</span></button>
         <button type="button" class="btn btn-soft" data-toggle-sound="1" aria-label="Toggle sound">${G.store.muted ? '🔇' : '🔊'}</button>
-        <button type="button" class="btn btn-soft" data-nav="title">🔄 Pilot</button>
+        <button type="button" class="btn btn-soft" data-nav="title" aria-label="Switch Pilot">🔄<span class="hud-lbl"> Pilot</span></button>
       </div>
     </header>
   `;

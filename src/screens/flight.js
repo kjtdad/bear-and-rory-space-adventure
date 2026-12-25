@@ -130,9 +130,9 @@ G.Screens.flight = function (root, missionId) {
   root.innerHTML = `
     <div class="screen-shell arcade-screen">
       <header class="arcade-hud">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <button type="button" class="btn btn-soft" id="flight-exit-btn" style="padding:5px 11px; font-size:0.84rem;">← Map</button>
-          <span id="hud-shields" style="font-size:1.15rem; letter-spacing:2px;" aria-label="Shields"></span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="btn btn-soft" id="flight-exit-btn" aria-label="Back to Solar System Map" style="padding:5px 10px; font-size:0.84rem;">←<span class="hud-lbl"> Map</span></button>
+          <span id="hud-shields" style="font-size:1.1rem; letter-spacing:1px;" aria-label="Shields"></span>
         </div>
 
         <div class="arcade-progress-wrap">
@@ -143,13 +143,13 @@ G.Screens.flight = function (root, missionId) {
           <span>${cfg.toLabel}</span>
         </div>
 
-        <div style="display:flex; align-items:center; gap:6px;">
+        <div style="display:flex; align-items:center; gap:5px;">
           <span class="stat-pill" id="hud-bolts">⭐ +0</span>
-          <button type="button" class="btn btn-soft" id="hand-toggle-btn" title="Switch Left or Right handed controls">
-            🤚 ${isLeft ? 'Left' : 'Right'}
+          <button type="button" class="btn btn-soft" id="hand-toggle-btn" title="Switch Left or Right handed controls" aria-label="Switch left or right handed controls">
+            🤚<span class="hud-lbl"> ${isLeft ? 'Left' : 'Right'}</span>
           </button>
-          <button type="button" class="btn btn-soft" id="autofire-btn">
-            🫧 Auto: ON
+          <button type="button" class="btn btn-soft" id="autofire-btn" aria-label="Toggle auto zap">
+            🫧<span class="hud-lbl"> Auto: ON</span>
           </button>
           <button type="button" class="btn btn-soft" id="flight-sound-btn" aria-label="Toggle sound">
             ${G.store.muted ? '🔇' : '🔊'}
@@ -160,11 +160,13 @@ G.Screens.flight = function (root, missionId) {
       <main class="arcade-stage ${isLeft ? 'left-handed' : ''}" id="arcade-stage">
         <aside class="arcade-side-comms">
           <div class="arcade-copilot-card">
-            ${G.Art.astronautSVG(copilot.id, { size: 64, mood: 'cheer' })}
-            <div style="font-size:0.72rem; font-weight:900; text-transform:uppercase; color:var(--ink-soft);">Copilot ${copilot.name}</div>
-            <p id="arcade-comms" style="font-size:0.9rem; font-weight:800;">${cfg.startLine}</p>
+            ${G.Art.astronautSVG(copilot.id, { size: 58, mood: 'cheer' })}
+            <div class="arcade-copilot-text">
+              <div style="font-size:0.7rem; font-weight:900; text-transform:uppercase; color:var(--ink-soft);">Copilot ${copilot.name}</div>
+              <p id="arcade-comms" style="font-size:0.86rem; font-weight:800;">${cfg.startLine}</p>
+            </div>
           </div>
-          <div style="background:rgba(255,255,255,0.09); border:2px solid rgba(92,225,230,0.45); border-radius:16px; padding:10px; font-size:0.82rem; font-weight:700; text-align:center;">
+          <div class="arcade-tip-box">
             ☝️ Slide anywhere on screen to fly!<br>Tap <strong>🤚 Left/Right</strong> to flip buttons.
           </div>
         </aside>
@@ -408,7 +410,7 @@ G.Screens.flight = function (root, missionId) {
   autoFireBtn.addEventListener('click', () => {
     autoFire = !autoFire;
     G.Audio.tap();
-    autoFireBtn.textContent = autoFire ? '🫧 Auto: ON' : '🫧 Auto: OFF';
+    autoFireBtn.innerHTML = autoFire ? '🫧<span class="hud-lbl"> Auto: ON</span>' : '🫧<span class="hud-lbl"> Auto: OFF</span>';
   });
   handBtn.addEventListener('click', () => {
     G.Audio.tap();
@@ -416,7 +418,7 @@ G.Screens.flight = function (root, missionId) {
     G.saveStore();
     const leftNow = G.store.handedness === 'left';
     stageEl.classList.toggle('left-handed', leftNow);
-    handBtn.textContent = `🤚 ${leftNow ? 'Left' : 'Right'}`;
+    handBtn.innerHTML = `🤚<span class="hud-lbl"> ${leftNow ? 'Left' : 'Right'}</span>`;
   });
   root.querySelector('#flight-sound-btn').addEventListener('click', () => {
     G.toggleMute();
