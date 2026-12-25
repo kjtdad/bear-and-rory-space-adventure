@@ -64,7 +64,16 @@ G.Screens.venus = function (root) {
     const failTracker = G.createFailTracker({
       btnSelector: '#venus-cb-hint',
       msgSelector: '#venus-cb-msg',
-      onRemind(text) { needsHelp = true; msg = text; }
+      boostLabel: `⚡ ${copilot.name}’s CODE POWER BOOST!`,
+      onRemind(text) { needsHelp = true; msg = text; },
+      onPowerBoost() {
+        needsHelp = false;
+        const hiddenSlot = secret.findIndex((_, i) => revealed[i] === undefined);
+        if (hiddenSlot !== -1) {
+          revealed[hiddenSlot] = secret[hiddenSlot];
+          msg = `⚡ POWER BOOST!! ${copilot.name} unlocked Slot #${hiddenSlot + 1}: ${ALL_SYMS[secret[hiddenSlot]].e} (${ALL_SYMS[secret[hiddenSlot]].l})!`;
+        }
+      }
     });
 
     function evaluateGuess(guess, code) {

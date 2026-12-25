@@ -1573,3 +1573,69 @@ dialog::backdrop {
   letter-spacing: 0.02em;
   text-align: center;
 }
+
+/* ---- 5-Fail Automatic Copilot Power Boost Banner ---- */
+.powerboost-toast {
+  position: fixed;
+  top: 58px;
+  left: 50%;
+  transform: translate(-50%, -18px) scale(0.92);
+  z-index: 95;
+  background: linear-gradient(135deg, #FFE066 0%, #FF9F1C 100%);
+  color: #2B241D;
+  border: 3.5px solid #2B241D;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 1rem;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #2B241D, 0 0 24px rgba(255, 224, 102, 0.85);
+  pointer-events: none;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.powerboost-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ---- Chunky Rocket Health Bar in Arcade Flights ---- */
+.arcade-hp-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 2.5px solid #FFFBF2;
+  border-radius: 999px;
+  padding: 3px 10px 3px 7px;
+  color: #FFFBF2;
+  font-size: 0.82rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.arcade-hp-bar {
+  width: 78px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid #FFFBF2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.arcade-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #52D18F, #7EE0A3);
+  border-radius: 999px;
+  transition: width 0.18s ease, background 0.2s ease;
+}
+.arcade-hp-fill.warn {
+  background: linear-gradient(90deg, #F4A261, #FFD166);
+}
+.arcade-hp-fill.danger {
+  background: linear-gradient(90deg, #E63946, #FF758F);
+}
+@media (max-width: 560px) {
+  .arcade-hp-wrap { padding: 2px 6px; font-size: 0.72rem; gap: 4px; }
+  .arcade-hp-bar { width: 46px; height: 10px; }
+  .powerboost-toast { font-size: 0.84rem; padding: 6px 14px; top: 50px; }
+}

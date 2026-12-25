@@ -53,7 +53,32 @@ G.Screens.sun = function (root) {
     const failTracker = G.createFailTracker({
       btnSelector: '#sun-mat-hint',
       msgSelector: '#sun-mat-msg',
-      onRemind(text) { needsHelp = true; msg = text; }
+      boostLabel: `⚡ ${copilot.name}’s SOLAR POWER BOOST!`,
+      onRemind(text) { needsHelp = true; msg = text; },
+      onPowerBoost() {
+        needsHelp = false;
+        // Auto-reveal 1 unfound tile + trigger a 2.2s Solar Flash Re-Peek!
+        const missing = [...targets].find(t => !found.has(t));
+        if (missing !== undefined) found.add(missing);
+        if (found.size >= cfg.count) {
+          locked = true;
+          msg = '⚡ SOLAR POWER BOOST!! Pattern complete!';
+          renderMat();
+          safeTimeout(() => {
+            if (mRound < matrixRounds.length - 1) { mRound++; startMemoryMatrix(); }
+            else startPlasmaSlingshot();
+          }, 1150);
+          return;
+        }
+        peeking = true; locked = true;
+        msg = `⚡ POWER BOOST!! ${copilot.name} lit 1 flare for you & flashed the pattern again!`;
+        renderMat();
+        safeTimeout(() => {
+          peeking = false; locked = false;
+          msg = 'Go! Tap the remaining Solar Flare tiles!';
+          renderMat();
+        }, 2200);
+      }
     });
 
     function renderMat() {
@@ -274,7 +299,17 @@ G.Screens.sun = function (root) {
     const canvas = root.querySelector('#sun-sling-canvas');
     const ctx = canvas.getContext('2d');
     const msgEl = root.querySelector('#sun-sling-msg');
-    const failTracker = G.createFailTracker({ btnSelector: '#sun-sling-hint', msgSelector: '#sun-sling-msg' });
+    const failTracker = G.createFailTracker({
+      btnSelector: '#sun-sling-hint',
+      msgSelector: '#sun-sling-msg',
+      boostLabel: `⚡ ${copilot.name}’s PLASMA POWER BOOST!`,
+      onPowerBoost() {
+        proSight = true;
+        st.gate.r = Math.min(68, st.gate.r + 12);
+        st.ring.r = Math.min(68, st.ring.r + 12);
+        if (msgEl) msgEl.textContent = `⚡ POWER BOOST!! ${copilot.name} widened BOTH Corona Rings & turned on FULL GREEN SIGHT!`;
+      }
+    });
 
     function canvasPt(e) {
       const r = canvas.getBoundingClientRect();

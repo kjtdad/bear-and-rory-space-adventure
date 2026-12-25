@@ -374,7 +374,16 @@ G.Screens.europa = function (root) {
     const ctx = canvas.getContext('2d');
     const msgEl = root.querySelector('#pipe-msg');
     const fedEl = root.querySelector('#pipe-fed-pill');
-    const failTracker = G.createFailTracker({ btnSelector: '#pipe-hint-btn', msgSelector: '#pipe-msg' });
+    const failTracker = G.createFailTracker({
+      btnSelector: '#pipe-hint-btn',
+      msgSelector: '#pipe-msg',
+      boostLabel: `⚡ ${copilot.name}’s PIPE POWER BOOST!`,
+      onPowerBoost() {
+        const hintBtn = root.querySelector('#pipe-hint-btn');
+        if (hintBtn) { hintBtn.click(); hintBtn.click(); }
+        if (msgEl && !done) msgEl.textContent = `⚡ POWER BOOST!! ${copilot.name} locked TWO golden pipes into their exact winning angles!`;
+      }
+    });
 
     function checkWin() {
       wetSet = computeWet();

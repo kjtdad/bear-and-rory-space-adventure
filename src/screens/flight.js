@@ -25,6 +25,7 @@ G.Screens.flight = function (root, missionId) {
       title: 'Training → Moon',
       modeBadge: '🫧 Blaster Warm-Up',
       mode: 'blaster',
+      diff: 1.0,
       canShoot: true,
       fromLabel: '🌍', toLabel: '🌙',
       duration: 24,
@@ -32,16 +33,17 @@ G.Screens.flight = function (root, missionId) {
       bgTop: '#0B1332', bgBot: '#1E2C5E',
       startLine: pilot.copilotLines.flight1Start,
       winLine: pilot.copilotLines.flight1Win,
-      bossType: 'ufo', bossLabel: 'PHOTOBOMB UFO', bossMaxHp: 4,
+      bossType: 'ufo', bossLabel: 'PHOTOBOMB UFO', bossMaxHp: 5,
       bonusBolts: 30
     },
     flight_merc: {
       title: 'Sun → Mercury',
       modeBadge: '🔥 Solar Flare Dodge!',
       mode: 'kuiper_dodge',
+      diff: 1.18,
       canShoot: false,
       fromLabel: '☀️', toLabel: '🪨',
-      duration: 24,
+      duration: 25,
       nextScreen: 'mercury', nextBtn: '🪨 Land on Mercury!',
       bgTop: '#331208', bgBot: '#7A2E0E',
       startLine: pilot.copilotLines.flightMercStart,
@@ -53,20 +55,22 @@ G.Screens.flight = function (root, missionId) {
       title: 'Mercury → Venus',
       modeBadge: '☁️ Cloud-Ring Surf',
       mode: 'rings',
+      diff: 1.24,
       canShoot: true,
       fromLabel: '🪨', toLabel: '☁️',
-      duration: 24,
+      duration: 25,
       nextScreen: 'venus', nextBtn: '☁️ Land on Venus!',
       bgTop: '#2E1E0B', bgBot: '#6B491A',
       startLine: pilot.copilotLines.flightVenusStart,
       winLine: pilot.copilotLines.flightVenusWin,
-      bossType: 'slime', bossLabel: 'CLOUD PUFF UFO', bossMaxHp: 4,
+      bossType: 'slime', bossLabel: 'CLOUD PUFF UFO', bossMaxHp: 6,
       bonusBolts: 40
     },
     flight2: {
       title: 'Earth Slingshot → Mars',
       modeBadge: '🌍 Earth Gravity Slingshot!',
       mode: 'rings',
+      diff: 1.3,
       canShoot: true,
       earthFlyby: true,
       fromLabel: '☁️🌍', toLabel: '🔴',
@@ -75,58 +79,62 @@ G.Screens.flight = function (root, missionId) {
       bgTop: '#0F254A', bgBot: '#3E223A',
       startLine: pilot.copilotLines.flight2Start,
       winLine: pilot.copilotLines.flight2Win,
-      bossType: 'slime', bossLabel: 'JELLY SAUCER', bossMaxHp: 5,
+      bossType: 'slime', bossLabel: 'JELLY SAUCER', bossMaxHp: 7,
       bonusBolts: 45
     },
     belt: {
       title: 'Asteroid Belt',
       modeBadge: '☄️ Pure Dodge & Volley!',
       mode: 'dodge',
-      canShoot: false, // Pure avoidance during the asteroid field!
+      diff: 1.42,
+      canShoot: false,
       fromLabel: '🔴', toLabel: '🧊',
-      duration: 26,
+      duration: 27,
       nextScreen: 'europa', nextBtn: '🧊 Land on Europa!',
       bgTop: '#1A192E', bgBot: '#382B1E',
       startLine: pilot.copilotLines.beltStart,
       winLine: pilot.copilotLines.beltWin,
-      bossType: 'clank', bossLabel: 'CAPTAIN CLANK', bossMaxHp: 3,
+      bossType: 'clank', bossLabel: 'CAPTAIN CLANK', bossMaxHp: 4,
       bonusBolts: 65
     },
     flight4: {
       title: 'Europa → Saturn',
       modeBadge: '🎯 Comet Blaster Gallery',
       mode: 'gallery',
+      diff: 1.48,
       canShoot: true,
       fromLabel: '🧊', toLabel: '🪐',
-      duration: 26,
+      duration: 27,
       nextScreen: 'saturn', nextBtn: '🪐 Land on Saturn!',
       bgTop: '#0E2440', bgBot: '#293462',
       startLine: pilot.copilotLines.flight4Start,
       winLine: pilot.copilotLines.flight4Win,
-      bossType: 'disco', bossLabel: 'DISCO-BOT', bossMaxHp: 5,
+      bossType: 'disco', bossLabel: 'DISCO-BOT', bossMaxHp: 8,
       bonusBolts: 50
     },
     flight5: {
       title: 'Saturn → Uranus',
       modeBadge: '🌀 Sideways Gust Slalom',
       mode: 'slalom',
+      diff: 1.54,
       canShoot: true,
       fromLabel: '🪐', toLabel: '💠',
-      duration: 26,
+      duration: 27,
       nextScreen: 'uranus', nextBtn: '💠 Land on Uranus!',
       bgTop: '#102A43', bgBot: '#1E4E68',
       startLine: pilot.copilotLines.flight5Start,
       winLine: pilot.copilotLines.flight5Win,
-      bossType: 'pinwheel', bossLabel: 'PINWHEEL UFO', bossMaxHp: 6,
+      bossType: 'pinwheel', bossLabel: 'PINWHEEL UFO', bossMaxHp: 8,
       bonusBolts: 55
     },
     flight6: {
       title: 'Neptune → Kuiper',
       modeBadge: '🧊 Comet-Tail Dodge!',
       mode: 'kuiper_dodge',
-      canShoot: false, // Pure deep-space comet dodging!
+      diff: 1.62,
+      canShoot: false,
       fromLabel: '🔵', toLabel: '💜',
-      duration: 26,
+      duration: 28,
       nextScreen: 'kuiper', nextBtn: '💜 Land on Pluto & Kuiper!',
       bgTop: '#0C1433', bgBot: '#271C4D',
       startLine: pilot.copilotLines.flight6Start,
@@ -138,9 +146,10 @@ G.Screens.flight = function (root, missionId) {
       title: 'Kuiper → Oort Cloud',
       modeBadge: '🌟 Cosmic Star-Catcher!',
       mode: 'catcher',
-      canShoot: false, // Catch golden Wish-Comets with Star-Net!
+      diff: 1.68,
+      canShoot: false,
       fromLabel: '💜', toLabel: '🌌',
-      duration: 26,
+      duration: 28,
       nextScreen: 'oort', nextBtn: '🌌 Enter the Oort Cloud!',
       bgTop: '#090D24', bgBot: '#1D2859',
       startLine: pilot.copilotLines.flight7Start,
@@ -153,7 +162,7 @@ G.Screens.flight = function (root, missionId) {
   const cfg = configs[missionId] || configs.flight1;
   const W = 540, H = 720;
 
-  const maxShields = (slot.rocket.body === 'body-mega' || slot.rocket.body === 'body-oort') ? 5 : 3;
+  const maxHp = (slot.rocket.body === 'body-mega' || slot.rocket.body === 'body-oort') ? 5 : 4;
   const hasSpread = slot.rocket.blaster === 'blast-spread';
   const hasNotes = slot.rocket.blaster === 'blast-note';
   const hasSonic = slot.rocket.blaster === 'blast-sonic';
@@ -179,7 +188,11 @@ G.Screens.flight = function (root, missionId) {
       <header class="arcade-hud">
         <div style="display:flex; align-items:center; gap:6px;">
           <button type="button" class="btn btn-soft" id="flight-exit-btn" aria-label="Back to Solar System Map" style="padding:5px 10px; font-size:0.84rem;">←<span class="hud-lbl"> Map</span></button>
-          <span id="hud-shields" style="font-size:1.1rem; letter-spacing:1px;" aria-label="Shields"></span>
+          <div class="arcade-hp-wrap" id="hud-hp-wrap" aria-label="Rocket Health Bar">
+            <span>❤️</span>
+            <div class="arcade-hp-bar"><div class="arcade-hp-fill" id="hud-hp-fill"></div></div>
+            <span id="hud-hp-text">${maxHp}/${maxHp}</span>
+          </div>
         </div>
 
         <div class="arcade-progress-wrap">
@@ -234,7 +247,8 @@ G.Screens.flight = function (root, missionId) {
   const canvas = root.querySelector('#flight-canvas');
   const ctx = canvas.getContext('2d');
   const stageEl = root.querySelector('#arcade-stage');
-  const shieldsEl = root.querySelector('#hud-shields');
+  const hpFillEl = root.querySelector('#hud-hp-fill');
+  const hpTextEl = root.querySelector('#hud-hp-text');
   const progressEl = root.querySelector('#hud-progress');
   const boltsEl = root.querySelector('#hud-bolts');
   const commsEl = root.querySelector('#arcade-comms');
@@ -243,7 +257,9 @@ G.Screens.flight = function (root, missionId) {
   const autoFireBtn = root.querySelector('#autofire-btn');
   const handBtn = root.querySelector('#hand-toggle-btn');
 
-  let shields = maxShields;
+  let hp = maxHp;
+  let bonkedOut = false;
+  let hitFlash = 0;
   let boltsCollected = 0;
   let caughtWishes = 0;
   let ringCombo = 0;
@@ -252,7 +268,7 @@ G.Screens.flight = function (root, missionId) {
   let bossDefeated = false;
   let winDelay = 0;
   let windDir = 0; // -1, 0, +1 for slalom
-  let windTimer = 3.2;
+  let windTimer = 3.0;
 
   const player = {
     x: W / 2, y: H - 118,
@@ -273,7 +289,7 @@ G.Screens.flight = function (root, missionId) {
   let stars = [];
   let superOrbs = [];
   let boss = null;
-  let spawnTimer = 0.8;
+  let spawnTimer = 0.65;
   let pickupTimer = 0.9;
   let pointerActive = false;
   let lastTapTime = 0;
@@ -281,14 +297,20 @@ G.Screens.flight = function (root, missionId) {
   for (let i = 0; i < 70; i++) {
     stars.push({
       x: Math.random() * W, y: Math.random() * H,
-      spd: 55 + Math.random() * 160,
+      spd: 68 + Math.random() * 180,
       r: 1.2 + Math.random() * 2.1,
       col: i % 4 === 0 ? '#FFE066' : (i % 5 === 0 ? '#7BDFF2' : '#FFFFFF')
     });
   }
 
   function updateHud() {
-    shieldsEl.textContent = '🫧'.repeat(Math.max(0, shields)) + '○'.repeat(Math.max(0, maxShields - shields));
+    const hpPct = Math.max(0, Math.round((hp / maxHp) * 100));
+    if (hpFillEl) {
+      hpFillEl.style.width = `${hpPct}%`;
+      hpFillEl.classList.toggle('warn', hpPct <= 50 && hpPct > 25);
+      hpFillEl.classList.toggle('danger', hpPct <= 25);
+    }
+    if (hpTextEl) hpTextEl.textContent = `${Math.max(0, hp)}/${maxHp}`;
     boltsEl.textContent = cfg.mode === 'catcher' ? `🌟 ${caughtWishes} • ⭐+${boltsCollected}` : `⭐ +${boltsCollected}`;
     const pct = bossPhase ? 100 : Math.min(98, Math.round((elapsed / cfg.duration) * 100));
     progressEl.style.width = `${pct}%`;
@@ -345,13 +367,13 @@ G.Screens.flight = function (root, missionId) {
 
   function triggerTurbo() {
     if (player.turboCooldown > 0) return;
-    player.turboTimer = hasTurbo ? 2.8 : 2.1;
-    player.turboCooldown = hasTurbo ? 3.5 : 4.4;
-    player.invuln = Math.max(player.invuln, player.turboTimer + 0.4);
+    player.turboTimer = hasTurbo ? 2.5 : 1.9;
+    player.turboCooldown = hasTurbo ? 4.2 : 5.2;
+    player.invuln = Math.max(player.invuln, player.turboTimer + 0.3);
     player.magnetTimer = Math.max(player.magnetTimer, player.turboTimer);
     G.Audio.ring();
     burst(player.x, player.y, ['#FFD166', '#5CE1E6', '#FFF'], 18);
-    say('TURBO MAGNET SHIELD!! Invincible & grabbing stars!!');
+    say('TURBO SHIELD DASH!! Invincible & grabbing stars!!');
     updateHud();
   }
 
@@ -378,24 +400,53 @@ G.Screens.flight = function (root, missionId) {
     if (!hitAny && cfg.canShoot) firePlayerShot(false);
   }
 
+  function showBonkedOut() {
+    if (bonkedOut) return;
+    bonkedOut = true;
+    cleanup();
+    G.Audio.gentleOops();
+    const pct = bossPhase ? 99 : Math.min(98, Math.round((elapsed / cfg.duration) * 100));
+
+    root.innerHTML = `
+      <div class="screen-shell arcade-screen" style="background:radial-gradient(circle at top, #3A1C3E, #0B122B);">
+        ${G.renderTopBar(`${cfg.title} — Bonked Out!`, { showMap: true })}
+        <main class="planet-body" style="justify-content:center; align-items:center;">
+          <section class="puzzle-card celebrate-card">
+            <div style="font-size:2.5rem;">💥😵‍💫🚀🛠️</div>
+            <h1 style="font-size:1.65rem; font-weight:900;">WHOA — Too Many Bonks, Captain ${pilot.name}!</h1>
+            <p style="font-size:1rem; font-weight:800; color:var(--ink-soft);">
+              Your Rocket Health Bar hit 0 at <strong>${pct}%</strong> of <strong>${cfg.title}</strong>! Watch for floating <strong>❤️ Repair Kits</strong> and use <strong>⚡ TURBO</strong> to smash safely through tight waves!
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:4px;">
+              <button type="button" class="btn btn-go" id="flight-retry-btn" style="font-size:1.12rem; padding:12px 24px;">🚀 Retry From Start!</button>
+              <button type="button" class="btn btn-primary" id="flight-hangar-btn">🔧 Upgrade Rocket</button>
+              <button type="button" class="btn btn-soft" id="flight-map-btn">🗺️ Map</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    `;
+    G.bindTopBar(root);
+    root.querySelector('#flight-retry-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate(missionId); });
+    root.querySelector('#flight-hangar-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('hangar'); });
+    root.querySelector('#flight-map-btn').addEventListener('click', () => { G.Audio.snap(); G.navigate('map'); });
+  }
+
   function bonkPlayer() {
-    if (player.invuln > 0) return;
-    shields--;
+    if (player.invuln > 0 || bonkedOut) return;
+    hp--;
     ringCombo = 0;
-    player.wobble = 0.45;
-    player.invuln = 1.6;
+    player.wobble = 0.5;
+    player.invuln = 1.05;
+    hitFlash = 0.45;
     G.Audio.bonk();
-    burst(player.x, player.y, ['#FF758F', '#FFD166', '#FFFFFF'], 14);
-    if (shields <= 0) {
-      shields = maxShields;
-      player.invuln = 2.6;
-      G.Audio.boing();
-      say('Rescue Bounce Bubble! Shields refilled — keep going!');
-      burst(player.x, player.y, ['#7BDFF2', '#67D59C', '#FFD166'], 26);
-    } else {
-      say('Boing! Bounce shields protected us!');
-    }
+    burst(player.x, player.y, ['#FF595E', '#FFD166', '#FFFFFF'], 18);
     updateHud();
+    if (hp <= 0) {
+      showBonkedOut();
+      return;
+    }
+    say(hp === 1 ? '⚠️ CAREFUL!! 1 Health left — grab a ❤️ Repair Kit or hit ⚡ TURBO!' : `💥 BONK! Rocket Health: ${hp}/${maxHp}! Dodge those hazards!`);
   }
 
   function spawnBoss() {
@@ -568,6 +619,9 @@ G.Screens.flight = function (root, missionId) {
     player.x += (player.targetX - player.x) * Math.min(1, dt * 11);
     player.y += (player.targetY - player.y) * Math.min(1, dt * 11);
 
+    if (bonkedOut) return;
+    if (hitFlash > 0) hitFlash = Math.max(0, hitFlash - dt);
+
     if (player.invuln > 0) player.invuln -= dt;
     if (player.turboTimer > 0) player.turboTimer -= dt;
     if (player.turboCooldown > 0) player.turboCooldown -= dt;
@@ -583,61 +637,94 @@ G.Screens.flight = function (root, missionId) {
       player.assistTimer -= dt;
       if (player.assistTimer <= 0) {
         firePlayerShot(true);
-        player.assistTimer = 3.0;
+        player.assistTimer = 3.2;
       }
     }
+
+    const d = cfg.diff || 1.0;
+    const spdScale = 1.08 + (d - 1.0) * 0.42;
 
     if (!bossPhase) {
       elapsed += dt * speedMult;
       if (elapsed >= cfg.duration) spawnBoss();
       updateHud();
 
-      // Mode-specific calmer spawning!
+      // Dynamic, exciting mode-specific spawning with twin waves & aimed hazards!
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
-        const x = 64 + Math.random() * (W - 128);
+        const x = 60 + Math.random() * (W - 120);
+        const aimedVx = Math.max(-110, Math.min(110, (player.x - x) * 0.36));
+        const isTwin = Math.random() < (0.24 + (d - 1.0) * 0.25);
+
         if (cfg.mode === 'blaster') {
-          spawnTimer = 1.45;
-          obstacles.push({ kind: 'sat', x, y: -45, vx: (Math.random() - 0.5) * 35, vy: 135, r: 26, hp: 2, rot: 0 });
+          spawnTimer = 1.0 / d;
+          obstacles.push({ kind: 'sat', x, y: -45, vx: (Math.random() - 0.5) * 75, vy: 175 * spdScale, r: 26, hp: 2, rot: 0 });
+          if (isTwin) {
+            const x2 = x > W / 2 ? 75 + Math.random() * 140 : W - 75 - Math.random() * 140;
+            obstacles.push({ kind: 'sat', x: x2, y: -95, vx: aimedVx * 0.5, vy: 190 * spdScale, r: 24, hp: 2, rot: 0 });
+          }
         } else if (cfg.mode === 'rings') {
-          spawnTimer = 1.55;
-          obstacles.push({ kind: 'jelly', x, y: -45, vx: Math.sin(x) * 38, vy: 128, r: 26, hp: 1, rot: 0 });
+          spawnTimer = 1.08 / d;
+          obstacles.push({ kind: 'jelly', x, y: -45, vx: aimedVx * 0.55, vy: 178 * spdScale, r: 26, hp: 2, rot: 0 });
+          if (isTwin) {
+            obstacles.push({ kind: 'jelly', x: W - x, y: -90, vx: -aimedVx * 0.4, vy: 192 * spdScale, r: 24, hp: 1, rot: 0 });
+          }
         } else if (cfg.mode === 'dodge') {
-          // Pure Asteroid Belt Dodge! Readable tumbling rocks with clear gaps
-          spawnTimer = 1.05;
-          const big = Math.random() < 0.55;
-          obstacles.push({ kind: 'asteroid', x, y: -55, vx: (Math.random() - 0.5) * 42, vy: big ? 138 : 165, r: big ? 38 : 24, hp: 99, gold: big, rot: Math.random() * 6 });
+          // Exciting Asteroid Belt Dodge! Dense tumbling rocks + aimed diagonal meteors
+          spawnTimer = 0.72 / d;
+          const big = Math.random() < 0.52;
+          obstacles.push({ kind: 'asteroid', x, y: -55, vx: Math.random() < 0.4 ? aimedVx * 0.7 : (Math.random() - 0.5) * 95, vy: (big ? 185 : 225) * spdScale, r: big ? 38 : 25, hp: 99, gold: big, rot: Math.random() * 6 });
+          if (isTwin) {
+            const gapX = x < W / 2 ? Math.min(W - 60, x + 175) : Math.max(60, x - 175);
+            obstacles.push({ kind: 'asteroid', x: gapX, y: -98, vx: (Math.random() - 0.5) * 65, vy: 200 * spdScale, r: 26, hp: 99, gold: false, rot: Math.random() * 6 });
+          }
         } else if (cfg.mode === 'gallery') {
-          // Rainbow Ice-Comet Blaster Gallery!
-          spawnTimer = 0.95;
+          spawnTimer = 0.72 / d;
           const cols = ['#9BF6FF', '#FF758F', '#FFD166', '#67D59C', '#C77DFF'];
-          obstacles.push({ kind: 'ice', x, y: -48, vx: (Math.random() - 0.5) * 45, vy: 148, r: 27, hp: 2, color: cols[Math.floor(Math.random() * cols.length)], rot: 0 });
+          obstacles.push({ kind: 'ice', x, y: -48, vx: aimedVx * 0.55, vy: 192 * spdScale, r: 27, hp: 2, color: cols[Math.floor(Math.random() * cols.length)], rot: 0 });
+          if (isTwin) {
+            obstacles.push({ kind: 'ice', x: W - x, y: -92, vx: (Math.random() - 0.5) * 85, vy: 205 * spdScale, r: 25, hp: 2, color: cols[Math.floor(Math.random() * cols.length)], rot: 0 });
+          }
         } else if (cfg.mode === 'slalom') {
-          spawnTimer = 1.35;
-          obstacles.push({ kind: 'gust', x, y: -48, vx: windDir * 45, vy: 145, r: 25, hp: 2, rot: 0 });
+          spawnTimer = 0.88 / d;
+          obstacles.push({ kind: 'gust', x, y: -48, vx: windDir * 72 + (Math.random() - 0.5) * 45, vy: 195 * spdScale, r: 26, hp: 2, rot: 0 });
+          if (isTwin) {
+            obstacles.push({ kind: 'gust', x: W - x, y: -90, vx: windDir * 60, vy: 205 * spdScale, r: 24, hp: 2, rot: 0 });
+          }
         } else if (cfg.mode === 'kuiper_dodge') {
-          // Giant frozen cometbergs with long glowing tails to weave past!
-          spawnTimer = 1.15;
-          obstacles.push({ kind: 'cometberg', x, y: -60, vx: (Math.random() - 0.5) * 32, vy: 152, r: 34, hp: 99, rot: 0 });
+          // Fast solar flares / icy cometbergs with twin sweeps!
+          spawnTimer = 0.74 / d;
+          obstacles.push({ kind: 'cometberg', x, y: -60, vx: Math.random() < 0.4 ? aimedVx * 0.65 : (Math.random() - 0.5) * 70, vy: 205 * spdScale, r: 32, hp: 99, rot: 0 });
+          if (isTwin) {
+            const gapX = x < W / 2 ? Math.min(W - 60, x + 185) : Math.max(60, x - 185);
+            obstacles.push({ kind: 'cometberg', x: gapX, y: -115, vx: (Math.random() - 0.5) * 55, vy: 218 * spdScale, r: 28, hp: 99, rot: 0 });
+          }
         } else if (cfg.mode === 'catcher') {
-          // Sleepy Shadow-Puffs to gently avoid while catching Wish-Comets!
-          spawnTimer = 1.65;
-          obstacles.push({ kind: 'puff', x, y: -48, vx: (Math.random() - 0.5) * 38, vy: 125, r: 26, hp: 99, rot: 0 });
+          // Active Shadow-Puffs swooping across while you catch Wish-Comets!
+          spawnTimer = 0.92 / d;
+          obstacles.push({ kind: 'puff', x, y: -48, vx: aimedVx * 0.6, vy: 185 * spdScale, r: 26, hp: 99, rot: 0 });
+          if (isTwin) {
+            obstacles.push({ kind: 'puff', x: W - x, y: -96, vx: (Math.random() - 0.5) * 80, vy: 195 * spdScale, r: 24, hp: 99, rot: 0 });
+          }
         }
       }
 
       pickupTimer -= dt;
       if (pickupTimer <= 0) {
         const x = 68 + Math.random() * (W - 136);
-        if (cfg.mode === 'rings') {
+        // Spawn a glowing ❤️ Repair Kit occasionally if rocket has taken damage!
+        if (hp < maxHp && Math.random() < 0.18) {
+          pickupTimer = 1.25;
+          pickups.push({ kind: 'heal', x, y: -40, vy: 165, r: 22 });
+        } else if (cfg.mode === 'rings') {
           pickupTimer = 1.05;
-          pickups.push({ kind: 'ring', x, y: -42, vy: 142, r: 42 });
+          pickups.push({ kind: 'ring', x, y: -42, vy: 162, r: 42 });
         } else if (cfg.mode === 'catcher') {
-          pickupTimer = 0.82;
-          pickups.push({ kind: 'wish', x, y: -40, vy: 138, r: 24 });
+          pickupTimer = 0.85;
+          pickups.push({ kind: 'wish', x, y: -40, vy: 160, r: 24 });
         } else {
-          pickupTimer = 1.15;
-          pickups.push({ kind: Math.random() < 0.36 ? 'ring' : 'bolt', x, y: -40, vy: 145, r: Math.random() < 0.36 ? 38 : 18 });
+          pickupTimer = 1.18;
+          pickups.push({ kind: Math.random() < 0.34 ? 'ring' : 'bolt', x, y: -40, vy: 165, r: Math.random() < 0.34 ? 38 : 18 });
         }
       }
     } else if (bossDefeated && cfg.bossType === 'none') {
@@ -645,7 +732,7 @@ G.Screens.flight = function (root, missionId) {
       if (winDelay > 1.55) { finishFlight(); return; }
     }
 
-    // Calmer parallax stars
+    // Parallax stars
     stars.forEach(s => {
       s.y += s.spd * speedMult * dt;
       if (s.y > H + 8) { s.y = -8; s.x = Math.random() * W; }
@@ -668,10 +755,15 @@ G.Screens.flight = function (root, missionId) {
       const catchRad = cfg.mode === 'catcher' ? 54 : 36;
       if (Math.hypot(p.x - player.x, p.y - player.y) < p.r + catchRad) {
         p.collected = true;
-        if (p.kind === 'ring') {
+        if (p.kind === 'heal') {
+          hp = Math.min(maxHp, hp + 1);
+          G.Audio.fanfare();
+          burst(p.x, p.y, ['#52D18F', '#FF758F', '#FFF'], 18);
+          say(`❤️ REPAIR KIT!! Rocket Health restored to ${hp}/${maxHp}!`);
+        } else if (p.kind === 'ring') {
           ringCombo++;
           boltsCollected += 4 + Math.min(6, ringCombo);
-          player.turboTimer = Math.max(player.turboTimer, 0.9);
+          player.turboTimer = Math.max(player.turboTimer, 0.85);
           G.Audio.ring();
           burst(p.x, p.y, ['#FFD166', '#5CE1E6', '#FFF'], 14);
           if (cfg.mode === 'rings' && ringCombo >= 2) say(`✨ Ring Combo x${ringCombo}!! Super speed!!`);
@@ -692,9 +784,10 @@ G.Screens.flight = function (root, missionId) {
 
     // Obstacles
     obstacles.forEach(o => {
+      if (bonkedOut) return;
       o.x += o.vx * dt;
       o.y += o.vy * speedMult * dt;
-      o.rot += dt * 1.4;
+      o.rot += dt * 1.6;
       if (o.x < 36 || o.x > W - 36) o.vx *= -1;
 
       if (cfg.canShoot) {
@@ -718,7 +811,6 @@ G.Screens.flight = function (root, missionId) {
       if (!o.dead && Math.hypot(o.x - player.x, o.y - player.y) < o.r + 24) {
         o.dead = true;
         if (player.turboTimer > 0) {
-          // Turbo Shield bounces obstacles away harmlessly for bonus bolts!
           G.Audio.boing();
           boltsCollected += 2;
           burst(o.x, o.y, ['#5CE1E6', '#FFD166'], 14);
@@ -728,34 +820,42 @@ G.Screens.flight = function (root, missionId) {
         }
       }
     });
+    if (bonkedOut) return;
     obstacles = obstacles.filter(o => !o.dead && o.y < H + 90);
     bullets = bullets.filter(b => !b.dead);
 
-    // Boss at Top
+    // Boss at Top (faster swooping + spread volleys on outer routes!)
     if (boss) {
       boss.t += dt;
       if (!boss.dizzy) {
-        boss.y += (boss.ty - boss.y) * Math.min(1, dt * 2.5);
-        boss.x = W / 2 + Math.sin(boss.t * 1.35) * (W * 0.28);
+        boss.y += (boss.ty - boss.y) * Math.min(1, dt * 2.8);
+        boss.x = W / 2 + Math.sin(boss.t * (1.55 + (d - 1.0) * 0.55)) * (W * 0.31);
         boss.shotCd -= dt;
         if (boss.shotCd <= 0) {
           if (boss.type === 'clank') {
-            boss.shotCd = 2.7;
+            boss.shotCd = 2.05;
             superOrbs.push({
               x: boss.x, y: boss.y + 42,
-              vx: (player.x - boss.x) * 0.35,
-              vy: 195, // Calm, readable soccer volley drop!
+              vx: (player.x - boss.x) * 0.45,
+              vy: 235,
               r: 26, returned: false
             });
-            say('⚽ Super-Orb dropping into the Kick Zone! Tap VOLLEY! or kick it!');
+            // Clank also tosses a side asteroid to dodge!
+            const sideX = boss.x < W / 2 ? W - 95 : 95;
+            obstacles.push({ kind: 'asteroid', x: sideX, y: -40, vx: (Math.random() - 0.5) * 60, vy: 215, r: 26, hp: 99, gold: false, rot: 0 });
+            say('⚽ Super-Orb dropping into the Kick Zone! Dodge the rock & hit VOLLEY!');
           } else {
-            boss.shotCd = 2.1;
-            obstacles.push({
-              kind: boss.type === 'ufo' ? 'flash' : 'jelly',
-              x: boss.x, y: boss.y + 38,
-              vx: (player.x - boss.x) * 0.32,
-              vy: 175,
-              r: 22, hp: 1, rot: 0
+            boss.shotCd = Math.max(1.05, 1.85 - (d - 1.0) * 0.65);
+            const baseVx = (player.x - boss.x) * 0.42;
+            const spread = d >= 1.45 ? [-105, 0, 105] : (d >= 1.2 ? [-70, 70] : [0]);
+            spread.forEach(sv => {
+              obstacles.push({
+                kind: boss.type === 'ufo' ? 'flash' : 'jelly',
+                x: boss.x, y: boss.y + 38,
+                vx: baseVx + sv,
+                vy: 215 + (d - 1.0) * 55,
+                r: 22, hp: 1, rot: 0
+              });
             });
           }
         }
@@ -895,6 +995,13 @@ G.Screens.flight = function (root, missionId) {
         ctx.beginPath(); ctx.ellipse(0, 0, p.r, 14, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.strokeStyle = '#5CE1E6'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.ellipse(0, 0, p.r - 6, 8, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (p.kind === 'heal') {
+        ctx.fillStyle = 'rgba(82, 209, 143, 0.35)';
+        ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFDF5'; ctx.strokeStyle = '#52D18F'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('❤️', 0, 7);
       } else if (p.kind === 'wish') {
         ctx.fillStyle = 'rgba(255, 224, 102, 0.32)';
         ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
@@ -1057,7 +1164,12 @@ G.Screens.flight = function (root, missionId) {
     });
     ctx.globalAlpha = 1;
 
-    rafId = requestAnimationFrame(loop);
+    if (hitFlash > 0) {
+      ctx.fillStyle = `rgba(230, 57, 70, ${hitFlash * 0.45})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (!bonkedOut) rafId = requestAnimationFrame(loop);
   }
 
   rafId = requestAnimationFrame(loop);

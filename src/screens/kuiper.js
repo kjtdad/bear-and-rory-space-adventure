@@ -446,10 +446,12 @@ G.Screens.kuiper = function (root) {
     const failTracker = G.createFailTracker({
       btnSelector: '#mem-hint-btn',
       msgSelector: '#mem-msg',
+      boostLabel: `⚡ ${copilot.name}’s FLASH PEEK POWER BOOST!`,
       onRemind(reminderText) {
         needsHelpClass = true;
         msg = reminderText;
-      }
+      },
+      onPowerBoost() {}
     });
 
     function renderMem() {
@@ -559,15 +561,31 @@ G.Screens.kuiper = function (root) {
               combo = 0;
               G.Audio.gentleOops();
               const fails = failTracker.fail();
-              if (fails < 3) {
-                msg = 'Almost! Remember where those cards are!';
-              }
-              renderMem();
-              safeTimeout(() => {
+              if (fails === 5) {
+                needsHelpClass = false;
                 a.flipped = b.flipped = false;
-                openCards = []; busy = false;
+                openCards = [];
+                peeking = true;
+                busy = true;
+                msg = `⚡ POWER BOOST!! ${copilot.name} triggered a FREE 2-second Flash Peek!`;
                 renderMem();
-              }, 720);
+                safeTimeout(() => {
+                  peeking = false;
+                  busy = false;
+                  msg = 'Flash Peek finished! Now tap a matching pair!';
+                  renderMem();
+                }, 2200);
+              } else {
+                if (fails < 3) {
+                  msg = 'Almost! Remember where those cards are!';
+                }
+                renderMem();
+                safeTimeout(() => {
+                  a.flipped = b.flipped = false;
+                  openCards = []; busy = false;
+                  renderMem();
+                }, 720);
+              }
             }
           }
         });

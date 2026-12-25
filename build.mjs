@@ -47,6 +47,7 @@ ${css}
 </head>
 <body>
   <div id="app"></div>
+  <div id="powerboost-toast" class="powerboost-toast" aria-live="polite">⚡ COPILOT POWER BOOST!</div>
   <div id="autosave-toast" class="autosave-toast" aria-live="polite">💾 Saved!</div>
   <div id="sr-live" class="visually-hidden" aria-live="polite"></div>
 

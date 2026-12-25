@@ -333,7 +333,16 @@ G.Screens.mercury = function (root) {
     const failTracker = G.createFailTracker({
       btnSelector: '#merc-lo-hint',
       msgSelector: '#merc-lo-msg',
-      onRemind(text) { needsHelp = true; msg = text; }
+      boostLabel: `⚡ ${copilot.name}’s RELAY POWER BOOST!`,
+      onRemind(text) { needsHelp = true; msg = text; },
+      onPowerBoost() {
+        needsHelp = false;
+        const nextAns = [...solution][0];
+        if (nextAns !== undefined) {
+          hintIdx = nextAns;
+          msg = `⚡ POWER BOOST!! ${copilot.name} lit up an exact winning crater — tap 👇 now!`;
+        }
+      }
     });
 
     function renderLO() {

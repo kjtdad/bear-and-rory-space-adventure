@@ -332,7 +332,17 @@ G.Screens.moon = function (root) {
     const canvas = root.querySelector('#moon-soccer-canvas');
     const ctx = canvas.getContext('2d');
     const msgEl = root.querySelector('#soccer-msg');
-    const failTracker = G.createFailTracker({ btnSelector: '#soccer-hint-btn', msgSelector: '#soccer-msg' });
+    const failTracker = G.createFailTracker({
+      btnSelector: '#soccer-hint-btn',
+      msgSelector: '#soccer-msg',
+      boostLabel: `⚡ ${copilot.name}’s SOCCER POWER BOOST!`,
+      onPowerBoost() {
+        fullSightHint = true;
+        st.goalie.speed = Math.max(0.8, st.goalie.speed * 0.55);
+        soccerMsg = `⚡ POWER BOOST!! ${copilot.name} turned on Pro Aim Sight & slowed the goalie down!`;
+        if (msgEl) msgEl.textContent = soccerMsg;
+      }
+    });
 
     function resetBall(wasMiss = false) {
       ball = { x: st.ballStart.x, y: st.ballStart.y, vx: 0, vy: 0, rot: 0, flying: false, trail: [] };

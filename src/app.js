@@ -75,20 +75,50 @@ G.toggleMute = function () {
   G.saveStore(true);
 };
 
-// Reusable 3-consecutive-fail Copilot Help Reminder tracker
+G.flashPowerBoost = function (text) {
+  const el = document.getElementById('powerboost-toast');
+  if (!el) return;
+  el.textContent = text || '⚡ COPILOT POWER BOOST ACTIVATED!!';
+  el.classList.add('show');
+  if (G._boostToastTimer) clearTimeout(G._boostToastTimer);
+  G._boostToastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+};
+
+// Reusable 3-fail Copilot Reminder + 5-fail Automatic Copilot Power Boost tracker!
 G.createFailTracker = function (opts = {}) {
   let fails = 0;
   let reminded = false;
   return {
     fail() {
       fails++;
+      const copilot = G.getCopilot();
+      const btn = opts.btnSelector ? document.querySelector(opts.btnSelector) : document.querySelector('.copilot-avatar-btn');
+      const msgEl = opts.msgSelector ? document.querySelector(opts.msgSelector) : document.querySelector('.copilot-msg');
+
+      if (fails >= 5) {
+        fails = 0;
+        reminded = false;
+        if (btn) btn.classList.remove('needs-help');
+        const boostTitle = opts.boostLabel || `⚡ ${copilot.name}’s POWER BOOST!`;
+        G.flashPowerBoost(boostTitle);
+        G.Audio.fanfare();
+        if (typeof opts.onPowerBoost === 'function') {
+          opts.onPowerBoost(copilot);
+        } else if (btn) {
+          // Automatic fallback: trigger the puzzle's built-in Copilot Help action!
+          btn.click();
+          if (msgEl) {
+            msgEl.textContent = `⚡ COPILOT POWER BOOST!! ${msgEl.textContent}`;
+          }
+        }
+        G.announce(boostTitle);
+        return 5;
+      }
+
       if (fails >= 3) {
         reminded = true;
-        const copilot = G.getCopilot();
-        const btn = opts.btnSelector ? document.querySelector(opts.btnSelector) : document.querySelector('.copilot-avatar-btn');
         if (btn) btn.classList.add('needs-help');
-        const msgEl = opts.msgSelector ? document.querySelector(opts.msgSelector) : document.querySelector('.copilot-msg');
-        const reminder = `💡 Tricky spot! Remember, you can tap Copilot ${copilot.name} anytime for help!`;
+        const reminder = `💡 Tricky spot! Tap Copilot ${copilot.name} for help (or 2 more tries for an auto ⚡ Power Boost)!`;
         if (msgEl) msgEl.textContent = reminder;
         if (typeof opts.onRemind === 'function') opts.onRemind(reminder);
         G.announce(reminder);

@@ -180,7 +180,16 @@ G.Screens.oort = function (root) {
     const canvas = root.querySelector('#oort-comet-canvas');
     const ctx = canvas.getContext('2d');
     const msgEl = root.querySelector('#oort-msg');
-    const failTracker = G.createFailTracker({ btnSelector: '#oort-hint-btn', msgSelector: '#oort-msg' });
+    const failTracker = G.createFailTracker({
+      btnSelector: '#oort-hint-btn',
+      msgSelector: '#oort-msg',
+      boostLabel: `⚡ ${copilot.name}’s ORBIT POWER BOOST!`,
+      onPowerBoost() {
+        proSight = true;
+        st.rings.forEach(rg => { rg.r = Math.min(68, rg.r + 12); });
+        if (msgEl) msgEl.textContent = `⚡ POWER BOOST!! ${copilot.name} made the Orbit Rings BIGGER & turned on FULL GREEN GRAVITY SIGHT!`;
+      }
+    });
 
     function canvasPt(e) {
       const r = canvas.getBoundingClientRect();
