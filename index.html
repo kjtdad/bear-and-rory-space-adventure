@@ -4219,6 +4219,10 @@ G.Screens.flight = function (root, missionId) {
   let winDelay = 0;
   let windDir = 0; // -1, 0, +1 for slalom
   let windTimer = 3.0;
+  let slingCharge = 0; // 0..1 while inside Earth's gravity-assist orbit ring
+  let slingCooldown = 0;
+  let slingBannerTimer = 0;
+  let slingWave = null; // { x, y, r, alpha } expanding shockwave on slingshot launch
 
   const player = {
     x: W / 2, y: H - 118,
@@ -4577,6 +4581,81 @@ G.Screens.flight = function (root, missionId) {
     if (player.turboCooldown > 0) player.turboCooldown -= dt;
     if (player.magnetTimer > 0) player.magnetTimer -= dt;
     if (player.wobble > 0) player.wobble -= dt;
+    if (slingCooldown > 0) slingCooldown = Math.max(0, slingCooldown - dt);
+    if (slingBannerTimer > 0) slingBannerTimer = Math.max(0, slingBannerTimer - dt);
+    if (slingWave) {
+      slingWave.r += 420 * dt;
+      slingWave.alpha -= 1.35 * dt;
+      if (slingWave.alpha <= 0) slingWave = null;
+    }
+
+    // Interactive Earth Gravity-Assist Slingshot (flight2: Venus -> Mars)!
+    const earthX = W * 0.86;
+    const earthY = 180 + Math.min(1, elapsed / Math.max(1, cfg.duration)) * 360;
+    const earthOrbitR = 215;
+    let inEarthOrbit = false;
+    if (cfg.earthFlyby && !bossDefeated) {
+      const dxE = player.x - earthX;
+      const dyE = player.y - earthY;
+      const distE = Math.hypot(dxE, dyE);
+
+      // Bouncy atmosphere keeps the rocket from crashing into Earth's surface
+      if (distE < 108 && distE > 0.1) {
+        const push = (108 - distE) * 0.65;
+        player.x += (dxE / distE) * push;
+        player.y += (dyE / distE) * push;
+        player.targetX = Math.max(46, Math.min(W - 46, player.x));
+      }
+
+      if (distE <= earthOrbitR && slingCooldown <= 0) {
+        inEarthOrbit = true;
+        // Feel Earth's gravity curving you upward around the planet!
+        player.targetX = Math.max(46, Math.min(W - 46, player.targetX + (earthX - 145 - player.targetX) * dt * 1.4));
+        player.targetY = Math.max(H * 0.42, player.targetY - 55 * dt);
+        slingCharge = Math.min(1, slingCharge + dt / 0.72);
+        if (Math.random() < 0.55) {
+          particles.push({
+            x: player.x + (Math.random() - 0.5) * 20,
+            y: player.y + 18,
+            vx: (earthX - player.x) * 0.35,
+            vy: 60 + Math.random() * 50,
+            r: 3 + Math.random() * 3,
+            color: Math.random() < 0.5 ? '#52D18F' : '#FFE066',
+            life: 0.45
+          });
+        }
+        if (slingCharge >= 1) {
+          // BOOM — EARTH GRAVITY-ASSIST SLINGSHOT LAUNCH!!
+          slingCharge = 0;
+          slingCooldown = 4.0;
+          slingBannerTimer = 2.1;
+          slingWave = { x: player.x, y: player.y, r: 30, alpha: 1 };
+          player.turboTimer = 3.2;
+          player.invuln = 3.2;
+          player.magnetTimer = 3.5;
+          // Physical whip-launch forward & left out of Earth's gravity well!
+          player.targetX = Math.max(90, player.x - 125);
+          player.targetY = Math.max(H * 0.44, player.y - 95);
+          if (!bossPhase) elapsed = Math.min(cfg.duration - 0.4, elapsed + 3.5);
+          boltsCollected += 12;
+          // Shockwave blasts away nearby Jelly obstacles!
+          for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+            const o = obstacles[oi];
+            if (Math.hypot(o.x - player.x, o.y - player.y) < 280) {
+              burst(o.x, o.y, '#52D18F', 12);
+              obstacles.splice(oi, 1);
+            }
+          }
+          burst(player.x, player.y, '#FFE066', 24);
+          burst(player.x, player.y, '#5CE1E6', 18);
+          G.Audio.fanfare();
+          say('🚀🌍 GRAVITY SLINGSHOT!! +12 ⭐ & HYPER-WARP TOWARD MARS!!');
+          updateHud();
+        }
+      } else if (slingCharge > 0) {
+        slingCharge = Math.max(0, slingCharge - dt * 0.9);
+      }
+    }
 
     if (cfg.canShoot && !bossDefeated) {
       player.fireCooldown -= dt;
@@ -4878,29 +4957,72 @@ G.Screens.flight = function (root, missionId) {
 
     // Mode-specific visual atmosphere!
     if (cfg.earthFlyby) {
-      // Giant smiling Earth gliding past as we whip around it in a Gravity-Assist Slingshot!
-      const ey = 140 + Math.min(H + 120, elapsed * 26);
+      // Giant smiling Earth gliding past with an INTERACTIVE Gravity-Assist Slingshot Orbit Zone!
+      const pulse = 0.5 + 0.5 * Math.sin(ts * 0.006);
       ctx.save();
-      ctx.translate(W * 0.84, ey);
-      // Glowing Gravity-Assist Slingshot Orbit Rings
-      ctx.strokeStyle = 'rgba(82, 209, 143, 0.34)';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([12, 10]);
-      ctx.beginPath(); ctx.arc(0, 0, 142, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 0, 178, 0, Math.PI * 2); ctx.stroke();
+      ctx.translate(earthX, earthY);
+      // Glowing interactive Gravity-Assist Slingshot Orbit Zone
+      const zoneGrad = ctx.createRadialGradient(0, 0, 92, 0, 0, earthOrbitR);
+      if (slingCooldown > 0) {
+        zoneGrad.addColorStop(0, 'rgba(92, 225, 230, 0.08)');
+        zoneGrad.addColorStop(1, 'rgba(92, 225, 230, 0.02)');
+      } else {
+        zoneGrad.addColorStop(0, `rgba(82, 209, 143, ${inEarthOrbit ? 0.36 : 0.16 + pulse * 0.12})`);
+        zoneGrad.addColorStop(0.75, `rgba(255, 224, 102, ${inEarthOrbit ? 0.28 : 0.1 + pulse * 0.08})`);
+        zoneGrad.addColorStop(1, 'rgba(82, 209, 143, 0)');
+      }
+      ctx.fillStyle = zoneGrad;
+      ctx.beginPath(); ctx.arc(0, 0, earthOrbitR, 0, Math.PI * 2); ctx.fill();
+
+      // Rotating dashed slingshot orbit rings
+      ctx.save();
+      ctx.rotate(-ts * 0.0012);
+      ctx.strokeStyle = slingCooldown > 0 ? 'rgba(155, 246, 255, 0.22)' : (inEarthOrbit ? '#FFE066' : 'rgba(82, 209, 143, 0.72)');
+      ctx.lineWidth = inEarthOrbit ? 5 : 3.5;
+      ctx.setLineDash([16, 12]);
+      ctx.beginPath(); ctx.arc(0, 0, earthOrbitR - 14, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 144, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
+      ctx.restore();
+
       // Blue Ocean & Green Continents
       ctx.fillStyle = '#3B9AC6'; ctx.strokeStyle = '#9BF6FF'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(0, 0, 105, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#52D18F';
-      ctx.beginPath(); ctx.ellipse(-36, -24, 34, 24, 0.3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(22, 26, 40, 22, -0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-30, -20, 30, 21, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(18, 22, 34, 19, -0.25, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
-      ctx.beginPath(); ctx.ellipse(-18, -58, 32, 9, 0.1, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(26, -12, 26, 8, -0.1, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#FFE066'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('👋 EARTH SLINGSHOT!', -18, -116);
+      ctx.beginPath(); ctx.ellipse(-15, -50, 28, 8, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(22, -10, 22, 7, -0.1, 0, Math.PI * 2); ctx.fill();
+
+      // Clear call-to-action label so kids know to fly into the orbit ring!
+      ctx.fillStyle = slingCooldown > 0 ? '#9BF6FF' : '#FFE066';
+      ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(
+        slingCooldown > 0 ? '🌍 SLINGSHOT RECHARGING...' : (inEarthOrbit ? '⚡ CHARGING SLINGSHOT!!' : '🌍 FLY IN TO SLINGSHOT!'),
+        -48, -earthOrbitR + 26
+      );
       ctx.restore();
+
+      // Glowing Gravity Tether Beam + Charge Ring when inside Earth's orbit!
+      if (inEarthOrbit || slingCharge > 0.05) {
+        ctx.save();
+        ctx.strokeStyle = '#FFE066';
+        ctx.lineWidth = 4 + slingCharge * 4;
+        ctx.globalAlpha = 0.75;
+        ctx.beginPath();
+        ctx.moveTo(earthX, earthY);
+        ctx.quadraticCurveTo((earthX + player.x) / 2 - 24, (earthY + player.y) / 2 - 24, player.x, player.y);
+        ctx.stroke();
+        // Charge ring around player rocket
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = '#52D18F';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, 56, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * slingCharge);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
     if (cfg.mode === 'rings') {
       ctx.strokeStyle = 'rgba(255, 209, 102, 0.16)';
@@ -5113,6 +5235,31 @@ G.Screens.flight = function (root, missionId) {
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     });
     ctx.globalAlpha = 1;
+
+    if (slingWave) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 224, 102, ${Math.max(0, slingWave.alpha)})`;
+      ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(slingWave.x, slingWave.y, slingWave.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(82, 209, 143, ${Math.max(0, slingWave.alpha * 0.85)})`;
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(slingWave.x, slingWave.y, Math.max(4, slingWave.r - 18), 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    if (slingBannerTimer > 0) {
+      ctx.save();
+      const a = Math.min(1, slingBannerTimer * 1.4);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(15, 37, 74, 0.88)';
+      ctx.strokeStyle = '#FFE066'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.roundRect(W / 2 - 175, H * 0.22, 350, 52, 18); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFE066'; ctx.font = '900 18px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🚀🌍 GRAVITY SLINGSHOT!! +12 ⭐', W / 2, H * 0.22 + 24);
+      ctx.fillStyle = '#52D18F'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('HYPER-BOOST + SHIELD + SHOCKWAVE!', W / 2, H * 0.22 + 43);
+      ctx.restore();
+    }
 
     if (hitFlash > 0) {
       ctx.fillStyle = `rgba(230, 57, 70, ${hitFlash * 0.45})`;
