@@ -1501,6 +1501,19 @@ dialog::backdrop {
   justify-content: center;
   font-size: 1.25rem;
 }
+.cb-slot.exact {
+  background: #7EE0A3;
+  border-color: #1E7E4A;
+}
+.cb-slot.close {
+  background: #FFE580;
+  border-color: #B87600;
+}
+.cb-slot.miss {
+  background: #DCE2EC;
+  border-color: #7D8799;
+  opacity: 0.72;
+}
 .cb-pegs {
   display: flex;
   gap: 4px;

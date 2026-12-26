@@ -78,19 +78,25 @@ G.Screens.venus = function (root) {
 
     function evaluateGuess(guess, code) {
       let exact = 0, close = 0;
-      const remCode = [], remGuess = [];
+      const pegs = Array(code.length).fill('miss');
+      const remCode = [];
       for (let i = 0; i < code.length; i++) {
-        if (guess[i] === code[i]) exact++;
-        else { remCode.push(code[i]); remGuess.push(guess[i]); }
+        if (guess[i] === code[i]) {
+          pegs[i] = 'exact';
+          exact++;
+        } else {
+          remCode.push(code[i]);
+        }
       }
-      remGuess.forEach(g => {
-        const idx = remCode.indexOf(g);
-        if (idx !== -1) { close++; remCode.splice(idx, 1); }
-      });
-      const pegs = [];
-      for (let i = 0; i < exact; i++) pegs.push('exact');
-      for (let i = 0; i < close; i++) pegs.push('close');
-      while (pegs.length < code.length) pegs.push('miss');
+      for (let i = 0; i < code.length; i++) {
+        if (pegs[i] === 'exact') continue;
+        const idx = remCode.indexOf(guess[i]);
+        if (idx !== -1) {
+          pegs[i] = 'close';
+          close++;
+          remCode.splice(idx, 1);
+        }
+      }
       return { exact, close, pegs };
     }
 
@@ -109,11 +115,11 @@ G.Screens.venus = function (root) {
             <span style="font-size:0.78rem; font-weight:900; color:var(--ink-soft); width:20px;">#${r + 1}</span>
             <div class="cb-slots">
               ${Array.from({ length: cfg.len }, (_, s) => `
-                <div class="cb-slot">${slots[s] !== undefined ? ALL_SYMS[slots[s]].e : ''}</div>
+                <div class="cb-slot ${past ? pegs[s] : ''}">${slots[s] !== undefined ? ALL_SYMS[slots[s]].e : ''}</div>
               `).join('')}
             </div>
             <div class="cb-pegs" aria-label="Guess clues">
-              ${past ? pegs.map(p => `<span class="cb-peg ${p}" title="${p === 'exact' ? 'Right symbol & spot!' : (p === 'close' ? 'Right symbol, wrong spot' : 'Not in code')}"></span>`).join('') : '<span style="font-size:0.72rem; color:var(--ink-soft); font-weight:800;">Clues</span>'}
+              ${past ? pegs.map((p, idx) => `<span class="cb-peg ${p}" title="Slot #${idx + 1}: ${p === 'exact' ? 'Right symbol & spot!' : (p === 'close' ? 'Right symbol, wrong spot' : 'Not in code')}"></span>`).join('') : '<span style="font-size:0.72rem; color:var(--ink-soft); font-weight:800;">Clues</span>'}
             </div>
           </div>
         `;
